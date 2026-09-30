@@ -1,6 +1,6 @@
 (ExpressProject "TurtleSubmersibles_Schematics"
   (ProjectVersion "19981106")
-  (SoftwareVersion "25.1 S050 (4459063)  [7/18/2026]-[09/24/26]")
+  (SoftwareVersion "25.1 S050 (4459063)  [7/18/2026]-[09/29/26]")
   (ProjectType "Analog or A/D Mixed Mode")
   (Folder "Design Resources"
     (Folder "Library"
@@ -28,6 +28,11 @@
   (Folder "Logs")
   (MPSSessionName "strin")
   (PartMRUSelector
+    ("MOTOR AC"
+      (FullPartName "MOTOR AC.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\ELECTROMECHANICAL.OLB")
+      (DeviceIndex "0"))
     (SEN0598
       (FullPartName "SEN0598.Normal")
       (LibraryName
@@ -49,21 +54,18 @@
       (Path "Design Resources"
          "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn"
          "Design Cache")
-      (Path "Design Resources" "Library")
-      (Select "Design Resources"
-         "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn"
-         "Design Cache" "NetGroup Definitions"))
+      (Path "Design Resources" "Library"))
     (HierarchyView)
     (Doc
       (Type "COrCapturePMDoc")
       (Frame
-        (Placement "44 0 1 -1 -1 -1 -1 0 445 0 1267"))
+        (Placement "44 0 1 -1 -1 -1 -1 0 326 0 1267"))
       (Tab 0))
     (Doc
       (Type "COrSchematicDoc")
       (Frame
-        (Placement "44 0 1 -1 -1 -1 -1 5 1788 24 1285")
-        (Scroll "-65 -13")
+        (Placement "44 0 1 -1 -1 -1 -1 5 1907 24 1285")
+        (Scroll "-124 -13")
         (Zoom "167")
         (Occurrence "/"))
       (Path
@@ -73,10 +75,10 @@
     (Doc
       (Type "COrPrmBrowserDoc")
       (Frame
-        (Placement "44 0 1 -1 -1 -8 -31 5 1788 24 1285"))
+        (Placement "44 0 1 -1 -1 -1 -1 5 1907 24 1285"))
       (Path
-         "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\Libraries\SEN0598.OLB")
+         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\SEN0598.OLB")
       (Package "SEN0598")
       (PartType "1")))
   (LastUsedLibraryBrowseDirectory
-     "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\Libraries"))
+     "C:\Cadence\OrCADX_25.1\tools\capture\library"))
