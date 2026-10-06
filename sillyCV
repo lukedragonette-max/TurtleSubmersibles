@@ -1,0 +1,70 @@
+import cv2
+import numpy as np
+
+def detect_white_ring(frame):
+    # 1. CONVERT TO HSV COLOR SPACE
+    # HSV (Hue, Saturation, Value) makes it much easier to isolate "white" regardless of shadows.
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    
+    # Define thresholds for the color WHITE underwater/floating
+    # Lower bound: Low saturation (close to gray/white), High value (bright)
+    # Upper bound: Any hue, very low saturation, maximum brightness
+    lower_white = np.array([0, 0, 160])   
+    upper_white = np.array([180, 50, 255])
+    
+    # Create a binary mask where white pixels are 255 (white) and everything else is 0 (black)
+    mask = cv2.inRange(hsv, lower_white, upper_white)
+    
+    # 2. SMOOTH AND CLEAN THE IMAGE (Reduce noise/marine snow)
+    # Blur slightly to merge small broken pieces of the thin ring together
+    blurred = cv2.GaussianBlur(mask, (5, 5), 0)
+    
+    # 3. FIND CONTOURS (Trace the outlines of all white shapes)
+    contours, _ = cv2.findContours(blurred, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    
+    detected_rings = []
+
+    for contour in contours:
+        # Calculate the area and perimeter of the traced shape
+        area = cv2.contourArea(contour)
+        perimeter = cv2.arcLength(contour, True)
+        
+        # Skip tiny specks of noise or massive background glare sheets
+        if area < 300 or area > 50000:
+            continue
+            
+        if perimeter == 0:
+            continue
+            
+        # 4. THE MATHEMATICAL CIRCLE TEST (Circularity / Circular Isoperimetric Quotient)
+        # Perfect circle math: (4 * pi * Area) / (Perimeter^2) equals exactly 1.0.
+        # A thin ring or slightly distorted ellipse will usually score between 0.65 and 0.9.
+        circularity = (4 * np.pi * area) / (perimeter ** 2)
+        
+        # Check if the shape closely matches a circular profile
+        if 0.65 < circularity < 1.0:
+            # Calculate the exact center and radius of the detected ring
+            (x, y), radius = cv2.minEnclosingCircle(contour)
+            center = (int(x), int(y))
+            radius = int(radius)
+            
+            detected_rings.append((center, radius, circularity))
+            
+            # Draw a green circle around the detected ring on our original frame
+            cv2.circle(frame, center, radius, (0, 255, 0), 3)
+            # Mark the center with a small red dot
+            cv2.circle(frame, center, 4, (0, 0, 255), -1)
+            
+            cv2.putText(frame, f"Ring: {circularity:.2f}", (center[0] - 40, center[1] - 15),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
+            
+    return frame, detected_rings
+
+# --- EXAMPLE USAGE FOR PI CAMERA STREAM ---
+# cap = cv2.VideoCapture(0)
+# while True:
+#     ret, frame = cap.read()
+#     if not ret: break
+#     processed_frame, rings = detect_white_ring(frame)
+#     cv2.imshow("Detection", processed_frame)
+#     if cv2.waitKey(1) & 0xFF == ord('q'): break
