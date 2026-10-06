@@ -1,0 +1,135 @@
+
+**** 10/01/26 01:38:07 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+
+ ** Profile: "SCHEMATIC2-sim"  [ C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\TurtleSubmer
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "sim.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\Users\strin\AppData\Roaming\SPB_Data\cdssetup\OrCAD_PSpice\25.1.0\PSpice.ini file:
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 10s 0 1m 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC2.net" 
+
+
+
+**** INCLUDING SCHEMATIC2.net ****
+* source TURTLESUBMERSIBLES_SCHEMATICS
+V_V2         N11152 0 7.4
+V_V3         N14169 0  
++PULSE 7.4 0 1s 1n 1n 4s 7s
+M_M1         N13803 N14111 N11152 N11152 MbreakP           
+R_R4         0 N13803  1k TC=0,0 
+R_R5         N14169 N14111  1M TC=0,0 
+C_C1         N14169 N14111  4.7uF  TC=0,0 
+
+**** RESUMING sim.cir ****
+.END
+
+**** 10/01/26 01:38:07 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+
+ ** Profile: "SCHEMATIC2-sim"  [ C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\TurtleSubmer
+
+
+ ****     MOSFET MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               MbreakP         
+               PMOS            
+       LEVEL    1            
+           L  100.000000E-06 
+           W  100.000000E-06 
+         VTO    0            
+          KP   20.000000E-06 
+       GAMMA    0            
+         PHI     .6          
+      LAMBDA    0            
+          IS   10.000000E-15 
+          JS    0            
+          PB     .8          
+        PBSW     .8          
+          CJ    0            
+        CJSW    0            
+        CGSO    0            
+        CGDO    0            
+        CGBO    0            
+         TOX    0            
+          XJ    0            
+       UCRIT   10.000000E+03 
+      DIOMOD    1            
+         VFB    0            
+        LETA    0            
+        WETA    0            
+          U0    0            
+        TEMP    0            
+         VDD    5            
+       XPART    0            
+
+
+**** 10/01/26 01:38:07 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+
+ ** Profile: "SCHEMATIC2-sim"  [ C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\TurtleSubmer
+
+
+ ****     INITIAL TRANSIENT SOLUTION       TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(N11152)    7.4000 (N13803) 7.410E-09 (N14111)    7.4000 (N14169)    7.4000 
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V2        -7.410E-12
+    V_V3         0.000E+00
+
+    TOTAL POWER DISSIPATION   5.48E-11  WATTS
+
+
+
+          JOB CONCLUDED
+
+**** 10/01/26 01:38:07 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+
+ ** Profile: "SCHEMATIC2-sim"  [ C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\TurtleSubmer
+
+
+ ****     JOB STATISTICS SUMMARY
+
+
+******************************************************************************
+
+
+
+  Total job time (using Solver 1)   =         .13
+

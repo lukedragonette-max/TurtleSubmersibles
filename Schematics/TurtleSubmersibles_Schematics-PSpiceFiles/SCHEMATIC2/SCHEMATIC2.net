@@ -1,0 +1,8 @@
+* source TURTLESUBMERSIBLES_SCHEMATICS
+V_V2         N11152 0 7.4
+V_V3         N14169 0  
++PULSE 7.4 0 1s 1n 1n 4s 7s
+M_M1         N13803 N14111 N11152 N11152 MbreakP           
+R_R4         0 N13803  1k TC=0,0 
+R_R5         N14169 N14111  1M TC=0,0 
+C_C1         N14169 N14111  4.7uF  TC=0,0 

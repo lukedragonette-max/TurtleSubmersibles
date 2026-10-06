@@ -1,0 +1,49 @@
+
+**** 10/01/26 01:30:38 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+
+ ** Profile: "SCHEMATIC2-sim"  [ C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\TurtleSubmer
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "sim.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\Users\strin\AppData\Roaming\SPB_Data\cdssetup\OrCAD_PSpice\25.1.0\PSpice.ini file:
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 10s 0 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC2.net" 
+
+
+
+**** INCLUDING SCHEMATIC2.net ****
+* source TURTLESUBMERSIBLES_SCHEMATICS
+V_V2         N11152 0 7.4
+R_R1         N11152 N11376  1M TC=0,0 
+V_V3         N14169 0  
++PULSE 7.4 0 1s 1n 1n 4s 7s
+M_M1         N11376 N14111 N13803 N13803 MbreakP           
+R_R4         0 N13803  1k TC=0,0 
+R_R5         N14173 N14111  100k TC=0,0 
+C_C1         N14169 N14173  1n  TC=0,0 
+
+**** RESUMING sim.cir ****
+.END
+
+ERROR(ORPSIM-15142): Node N14111 is floating
+
+ERROR(ORPSIM-15142): Node N14173 is floating
+

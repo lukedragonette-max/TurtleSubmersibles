@@ -1,23 +1,39 @@
 (ExpressProject "TurtleSubmersibles_Schematics"
   (ProjectVersion "19981106")
-  (SoftwareVersion "25.1 S050 (4459063)  [7/18/2026]-[09/29/26]")
+  (SoftwareVersion "25.1 S050 (4459063)  [7/18/2026]-[10/01/26]")
   (ProjectType "Analog or A/D Mixed Mode")
   (Folder "Design Resources"
     (Folder "Library"
       (File ".\libraries\sen0598.olb"
+        (Type "Schematic Library"))
+      (File ".\libraries\lm298n.olb"
+        (Type "Schematic Library"))
+      (File ".\libraries\sen0140.olb"
+        (Type "Schematic Library"))
+      (File ".\libraries\reed_switch.olb"
         (Type "Schematic Library")))
-    ("Allegro Netlist Directory" "allegro")
+    (Allegro Netlist Directory "allegro")
     (DOCKED "TRUE")
     (DOCKING_POSITION "59420")
     (NoModify)
     (File ".\turtlesubmersibles_schematics.dsn"
       (Type "Schematic Design"))
     (BuildFileAddedOrDeleted "x")
-    (CompileFileAddedOrDeleted "x"))
+    (CompileFileAddedOrDeleted "x")
+    (PSPICE_Regenerate_Netlist_Flag "FALSE"))
   (Folder "Layout")
-  (Folder "Outputs")
+  (Folder "Outputs"
+    (File
+       ".\turtlesubmersibles_schematics-pspicefiles\schematic1\schematic1.net"
+      (Type "Report")))
   (Folder "PSpice Resources"
-    (Folder "Simulation Profiles")
+    (Folder "Simulation Profiles"
+      (ActiveProfile
+         ".\turtlesubmersibles_schematics-pspicefiles\schematic1\sim.sim")
+      (File.PSpice.{09528990-3187-11D2-BC7B-00A0C90CBF91}
+         ".\turtlesubmersibles_schematics-pspicefiles\schematic1\sim.sim"
+        (DisplayName "SCHEMATIC1-sim")
+        (Type "PSpice Profile")))
     (Folder "Model Libraries"
       (Sort User))
     (Folder "Stimulus Files"
@@ -28,7 +44,48 @@
   (Folder "Logs")
   (MPSSessionName "strin")
   (PartMRUSelector
-    ("MOTOR AC"
+    (GND
+      (LibraryName "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
+      (DeviceIndex "0"))
+    (0
+      (LibraryName "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
+      (DeviceIndex "0"))
+    (Reed Switch
+      (FullPartName "Reed Switch.Normal")
+      (LibraryName
+         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\REED_SWITCH.OLB")
+      (DeviceIndex "0"))
+    (MbreakP3
+      (FullPartName "MbreakP3.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\BREAKOUT.OLB")
+      (DeviceIndex "0"))
+    (SC01949
+      (FullPartName "SC01949.Normal")
+      (LibraryName
+         "C:\USERS\STRIN\APPDATA\ROAMING\SPB_DATA\CDSSETUP\ORCAD_CAPTURE\25.1.0\TEMP\DOWNLOADED_PARTS\SNAPEDA_PART_1790824766\SC01949.OLB")
+      (DeviceIndex "0"))
+    (SC0687
+      (FullPartName "SC0687-1.Normal")
+      (LibraryName
+         "C:\USERS\STRIN\APPDATA\ROAMING\SPB_DATA\CDSSETUP\ORCAD_CAPTURE\25.1.0\TEMP\DOWNLOADED_PARTS\SNAPEDA_PART_1790824319\SC0687.OLB")
+      (DeviceIndex "0"))
+    (VDC
+      (FullPartName "VDC.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\SOURCE.OLB")
+      (DeviceIndex "0"))
+    (SEN0140
+      (FullPartName "SEN0140.Normal")
+      (LibraryName
+         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\SEN0140.OLB")
+      (DeviceIndex "0"))
+    (L298N Board
+      (FullPartName "L298N Board.Normal")
+      (LibraryName
+         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\LM298N.OLB")
+      (DeviceIndex "0"))
+    (MOTOR AC
       (FullPartName "MOTOR AC.Normal")
       (LibraryName
          "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\ELECTROMECHANICAL.OLB")
@@ -50,35 +107,75 @@
          "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn")
       (Path "Design Resources"
          "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn"
+         "SCHEMATIC2")
+      (Path "Design Resources"
+         "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn"
          "SCHEMATIC1")
       (Path "Design Resources"
          "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn"
          "Design Cache")
-      (Path "Design Resources" "Library"))
+      (Path "Design Resources" "Library")
+      (Path "Outputs")
+      (Select "Design Resources"
+         "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn"
+         "SCHEMATIC2" "PAGE1"))
     (HierarchyView)
     (Doc
       (Type "COrCapturePMDoc")
       (Frame
-        (Placement "44 0 1 -1 -1 -1 -1 0 326 0 1267"))
+        (Placement "44 0 1 -1 -1 -1 -1 0 200 0 1267"))
       (Tab 0))
+    (Doc
+      (Type "COrPrmBrowserDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 2314 24 1285"))
+      (Path
+         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\SEN0140.OLB")
+      (Package "SEN0140")
+      (PartType "1"))
+    (Doc
+      (Type "COrPrmBrowserDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -8 -31 5 2314 24 1285"))
+      (Path
+         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\REED_SWITCH.OLB")
+      (Package "REED SWITCH")
+      (PartType "1"))
     (Doc
       (Type "COrSchematicDoc")
       (Frame
-        (Placement "44 0 1 -1 -1 -1 -1 5 1907 24 1285")
-        (Scroll "-124 -13")
-        (Zoom "167")
-        (Occurrence "/"))
+        (Placement "44 0 1 -1 -1 5 24 5 2314 24 1285")
+        (Scroll "-255 16")
+        (Zoom "182"))
       (Path
          "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\TURTLESUBMERSIBLES_SCHEMATICS.DSN")
       (Schematic "SCHEMATIC1")
       (Page "PAGE1"))
     (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 2314 24 1285")
+        (Scroll "-216 70")
+        (Zoom "190"))
+      (Path
+         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\TURTLESUBMERSIBLES_SCHEMATICS.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "PAGE2"))
+    (Doc
       (Type "COrPrmBrowserDoc")
       (Frame
-        (Placement "44 0 1 -1 -1 -1 -1 5 1907 24 1285"))
+        (Placement "44 0 1 -1 -1 -8 -31 5 2314 24 1285"))
       (Path
          "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\SEN0598.OLB")
       (Package "SEN0598")
+      (PartType "1"))
+    (Doc
+      (Type "COrPrmBrowserDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -8 -31 5 2314 24 1285"))
+      (Path
+         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\LM298N.OLB")
+      (Package "L298N BOARD")
       (PartType "1")))
   (LastUsedLibraryBrowseDirectory
-     "C:\Cadence\OrCADX_25.1\tools\capture\library"))
+     "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\Libraries"))

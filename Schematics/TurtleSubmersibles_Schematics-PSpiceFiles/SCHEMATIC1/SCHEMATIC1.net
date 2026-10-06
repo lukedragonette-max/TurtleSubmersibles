@@ -1,0 +1,4 @@
+* source TURTLESUBMERSIBLES_SCHEMATICS
+V_V1         VB 7.4V 0 7.4VDC
+M_M1         N11037 GND GND GND MbreakP           
+V_V2         N11037 GND 7.4 V
