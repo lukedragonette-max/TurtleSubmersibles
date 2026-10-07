@@ -1,6 +1,6 @@
 (ExpressProject "TurtleSubmersibles_Schematics"
   (ProjectVersion "19981106")
-  (SoftwareVersion "25.1 S050 (4459063)  [7/18/2026]-[10/01/26]")
+  (SoftwareVersion "25.1 S050 (4459063)  [7/18/2026]-[10/06/26]")
   (ProjectType "Analog or A/D Mixed Mode")
   (Folder "Design Resources"
     (Folder "Library"
@@ -104,21 +104,12 @@
     (FileView
       (Path "Design Resources")
       (Path "Design Resources"
-         "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn")
-      (Path "Design Resources"
-         "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn"
-         "SCHEMATIC2")
-      (Path "Design Resources"
-         "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn"
-         "SCHEMATIC1")
-      (Path "Design Resources"
-         "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn"
-         "Design Cache")
+         "c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubmersibles_schematics.dsn")
       (Path "Design Resources" "Library")
       (Path "Outputs")
       (Select "Design Resources"
-         "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\turtlesubmersibles_schematics.dsn"
-         "SCHEMATIC2" "PAGE1"))
+         "c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubmersibles_schematics.dsn"
+         "SCHEMATIC1"))
     (HierarchyView)
     (Doc
       (Type "COrCapturePMDoc")
@@ -126,56 +117,14 @@
         (Placement "44 0 1 -1 -1 -1 -1 0 200 0 1267"))
       (Tab 0))
     (Doc
-      (Type "COrPrmBrowserDoc")
-      (Frame
-        (Placement "44 0 1 -1 -1 -1 -1 5 2314 24 1285"))
-      (Path
-         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\SEN0140.OLB")
-      (Package "SEN0140")
-      (PartType "1"))
-    (Doc
-      (Type "COrPrmBrowserDoc")
-      (Frame
-        (Placement "44 0 1 -1 -1 -8 -31 5 2314 24 1285"))
-      (Path
-         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\REED_SWITCH.OLB")
-      (Package "REED SWITCH")
-      (PartType "1"))
-    (Doc
       (Type "COrSchematicDoc")
       (Frame
         (Placement "44 0 1 -1 -1 5 24 5 2314 24 1285")
-        (Scroll "-255 16")
+        (Scroll "-255 0")
         (Zoom "182"))
       (Path
          "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\TURTLESUBMERSIBLES_SCHEMATICS.DSN")
       (Schematic "SCHEMATIC1")
-      (Page "PAGE1"))
-    (Doc
-      (Type "COrSchematicDoc")
-      (Frame
-        (Placement "44 0 1 -1 -1 -1 -1 5 2314 24 1285")
-        (Scroll "-216 70")
-        (Zoom "190"))
-      (Path
-         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\TURTLESUBMERSIBLES_SCHEMATICS.DSN")
-      (Schematic "SCHEMATIC1")
-      (Page "PAGE2"))
-    (Doc
-      (Type "COrPrmBrowserDoc")
-      (Frame
-        (Placement "44 0 1 -1 -1 -8 -31 5 2314 24 1285"))
-      (Path
-         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\SEN0598.OLB")
-      (Package "SEN0598")
-      (PartType "1"))
-    (Doc
-      (Type "COrPrmBrowserDoc")
-      (Frame
-        (Placement "44 0 1 -1 -1 -8 -31 5 2314 24 1285"))
-      (Path
-         "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\LM298N.OLB")
-      (Package "L298N BOARD")
-      (PartType "1")))
+      (Page "PAGE1")))
   (LastUsedLibraryBrowseDirectory
      "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\Libraries"))
