@@ -14,9 +14,11 @@ IMU::IMU(uint8_t _interval)
 }
 
 void IMU::init() {
+    Serial.println("IMU init called");
     delay(5);
     sixDOF.init(); // Initialize accelerometer
     delay(5);
+    Serial.println("Six DOF initialized");
 
     if (!bmp280.begin()) {
         Serial.println("Could not find a valid BMP280 sensor");

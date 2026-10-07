@@ -14,20 +14,40 @@ float angles [3]; // yaw pitch roll
 
 // put function declarations here:
 int myFunction(int, int);
+void scanI2C();
 
 IMU imu = IMU(10); // Create IMU object, read every 10 ms
 
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
+  Serial.println("Setting up");
   Wire.begin();
+  Serial.println("Wire begun");
+
+  scanI2C();
+
   imu.init();
+  Serial.println("IMU initialized");
 }
 
 void loop() {
   // put your main code here, to run repeatedly:
+  
   imu.read_angles(angles); // Updates the values of angles
   imu.printYawPitchRoll(angles); // Prints the values of angles
+}
+
+
+void scanI2C() {
+  for (uint8_t address = 1; address < 127; address++) {
+    Wire.beginTransmission(address);
+    uint8_t error = Wire.endTransmission();
+
+    if (error == 0) {
+      Serial.printf("I2C device found at 0x%02X\n", address);
+    }
+  }
 }
 
 

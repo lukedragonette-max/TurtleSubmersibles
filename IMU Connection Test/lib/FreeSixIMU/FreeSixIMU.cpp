@@ -58,7 +58,7 @@ void FreeSixIMU::init(bool fastmode) {
 
 void FreeSixIMU::init(int acc_addr, int gyro_addr, bool fastmode) {
   delay(5);
-  
+  Serial.println("Free Six IMU Init Called");
   // disable internal pullups of the ATMEGA which Wire enable by default
   #if defined(__AVR_ATmega168__) || defined(__AVR_ATmega8__) || defined(__AVR_ATmega328P__)
     // deactivate internal pull-ups for twi
@@ -73,7 +73,9 @@ void FreeSixIMU::init(int acc_addr, int gyro_addr, bool fastmode) {
   #endif
 
   //Wire.begin(); Will be called by the user in void setup
-  
+  Serial.print("Fastmode check: ");
+  Serial.println(fastmode);
+
   if(fastmode) { // switch to 400KHz I2C - eheheh
     Wire.setClock(400000);
     //TWBR = ((16000000L / 400000L) - 16) / 2; // see twi_init in Wire/utility/twi.c
@@ -81,14 +83,18 @@ void FreeSixIMU::init(int acc_addr, int gyro_addr, bool fastmode) {
   }
   
 	// init ADXL345
+  Serial.println("Init Acc");
 	acc.init(acc_addr);
 	
 
   // init ITG3200
+  Serial.println("Init Gyro");
   gyro.init(gyro_addr);
   delay(1000);
   // calibrate the ITG3200
+  Serial.println("Calibrate Gyro");
   gyro.zeroCalibrate(128,5);
+
   
   // init HMC5843
   //magn.init(false); // Don't set mode yet, we'll do that later on.
@@ -98,6 +104,7 @@ void FreeSixIMU::init(int acc_addr, int gyro_addr, bool fastmode) {
   //magn.setMode(0);
   //delay(10);
   //magn.setDOR(B110);
+  Serial.println("Free Six IMU Initialized");
   
 }
 

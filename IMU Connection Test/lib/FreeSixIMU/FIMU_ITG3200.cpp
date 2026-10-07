@@ -55,14 +55,22 @@ void ITG3200::init(unsigned int  address) {
 }
 
 void ITG3200::init(unsigned int address, byte _SRateDiv, byte _Range, byte _filterBW, byte _ClockSrc, bool _ITGReady, bool _INTRawDataReady) {
+  Serial.println("Gyro Init called");
   _dev_address = address;
   setSampleRateDiv(_SRateDiv);
+  Serial.println("Set sample rate done");
   setFSRange(_Range);
+  Serial.println("Set range done");
   setFilterBW(_filterBW);
+  Serial.println("Set filter done");
   setClockSource(_ClockSrc);
+  Serial.println("Set clock source done");
   setITGReady(_ITGReady);
+  Serial.println("ITG ready done");
   setRawDataReady(_INTRawDataReady);  
+  Serial.println("Set raw data ready done");
   delay(GYROSTART_UP_DELAY);  // startup 
+  Serial.println("Gyro Init Done");
 }
 
 byte ITG3200::getDevAddr() {
@@ -91,8 +99,13 @@ byte ITG3200::getFSRange() {
 }
 
 void ITG3200::setFSRange(byte _Range) {
-  readmem(DLPF_FS, 1, &_buff[0]);   
+  Serial.println("set FSRange called");
+  Serial.print("Gyro DLPF_FS: ");
+  Serial.println(DLPF_FS);
+  readmem(DLPF_FS, 1, &_buff[0]);
+  Serial.println("FS Memory Read");   
   writemem(DLPF_FS, ((_buff[0] & ~DLPFFS_FS_SEL) | (_Range << 3)) ); 
+  Serial.println("FS Range set");
 }
 
 byte ITG3200::getFilterBW() {  
@@ -310,17 +323,32 @@ void ITG3200::writemem(uint8_t _addr, uint8_t _val) {
 }
 
 void ITG3200::readmem(uint8_t _addr, uint8_t _nbytes, uint8_t __buff[]) {
+  Serial.print("Reading memory from ITG3200. Device Addr: 0x");
+  Serial.print(_dev_address, HEX);
+  Serial.print(" Memory Addr: 0x");
+  Serial.println(_addr, HEX);
   Wire.beginTransmission(_dev_address); // start transmission to device 
   Wire.write(_addr); // sends register address to read from
-  Wire.endTransmission(); // end transmission
+  uint8_t error = Wire.endTransmission(false); // end transmission
+  if (error != 0) {
+    Serial.print("I2C Register selection error: ");
+    Serial.println(error);
+    for (uint8_t i = 0; i < _nbytes; i++) {
+      _buff[i] = 0;
+    }
+
+    return;
+  }
+
+  uint8_t received = Wire.requestFrom(_dev_address, _nbytes, true);
+
   
-  Wire.beginTransmission(_dev_address); // start transmission to device 
-  Wire.requestFrom(_dev_address, _nbytes);// send data n-bytes read
+ 
   uint8_t i = 0; 
   while (Wire.available()) {
     __buff[i] = Wire.read(); // receive DATA
     i++;
   }
-  Wire.endTransmission(); // end transmission
+  //Wire.endTransmission(); // end transmission
 }
 
