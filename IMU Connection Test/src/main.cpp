@@ -41,9 +41,10 @@ void loop() {
   
 
   imu.read_raw_angles(raw_angles);
-  if (lastRead + 1000 < millis()) {
+  if (lastRead + 500 < millis()) {
     imu.printYawPitchRoll(angles); // Prints the values of angles
     imu.printRawValues(raw_angles);
+
     lastRead = millis();
   }
 }
