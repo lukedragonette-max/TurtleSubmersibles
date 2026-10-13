@@ -47,12 +47,12 @@ void ADXL345::readAccel(int *xyz){
 // Reads the acceleration into three variable x, y and z
 void ADXL345::readAccel(int *x, int *y, int *z) {
   readFrom(ADXL345_DATAX0, TO_READ, _buff); //read the acceleration data from the ADXL345
-
+  //Serial.println("Read from complete in readAccel");
   // each axis reading comes in 10 bit resolution, ie 2 bytes.  Least Significat Byte first!!
   // thus we are converting both bytes in to one int
-  *x = (((int)_buff[1]) << 8) | _buff[0];  
-  *y = (((int)_buff[3]) << 8) | _buff[2];
-  *z = (((int)_buff[5]) << 8) | _buff[4];
+  *x = (int16_t)(((uint16_t)_buff[1]) << 8) | _buff[0];  
+  *y = (int16_t)(((uint16_t)_buff[3]) << 8) | _buff[2];
+  *z = (int16_t)(((uint16_t)_buff[5]) << 8) | _buff[4];
 }
 
 void ADXL345::get_Gxyz(float *xyz){
@@ -76,10 +76,10 @@ void ADXL345::writeTo(byte address, byte val) {
 void ADXL345::readFrom(byte address, int num, byte _buff[]) {
   Wire.beginTransmission(_dev_address); // start transmission to device
   Wire.write(address);             // sends address to read from
-  Wire.endTransmission();         // end transmission
+  Wire.endTransmission(false);         // end transmission
 
-  Wire.beginTransmission(_dev_address); // start transmission to device
-  Wire.requestFrom(_dev_address, num);    // request 6 bytes from device
+  //Wire.beginTransmission(_dev_address); // start transmission to device
+  int received = Wire.requestFrom(_dev_address, num, true);    // request 6 bytes from device
 
   int i = 0;
   while(Wire.available())         // device may send less than requested (abnormal)
@@ -87,11 +87,11 @@ void ADXL345::readFrom(byte address, int num, byte _buff[]) {
     _buff[i] = Wire.read();    // receive a byte
     i++;
   }
-  if(i != num){
+  if(received != num || i != num){
     status = ADXL345_ERROR;
     error_code = ADXL345_READ_ERROR;
   }
-  Wire.endTransmission();         // end transmission
+  //Wire.endTransmission();         // end transmission
 }
 
 // Gets the range setting and return it into rangeSetting
