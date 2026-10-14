@@ -14,7 +14,7 @@ cam.configure(config)
 cam.start()
 time.sleep(2)    # let auto exposure / white balance settle
 
-for i in range(N):
+for i in range(12, N):
     path = OUT / f"img_{i:03d}.jpg"
     cam.capture_file(str(path))
     print(f"{i + 1}/{N} saved {path}")
