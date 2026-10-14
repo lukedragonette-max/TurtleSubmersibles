@@ -73,8 +73,8 @@ void FreeSixIMU::init(int acc_addr, int gyro_addr, bool fastmode) {
   #endif
 
   //Wire.begin(); Will be called by the user in void setup
-  Serial.print("Fastmode check: ");
-  Serial.println(fastmode);
+  //Serial.print("Fastmode check: ");
+  //Serial.println(fastmode);
 
   if(fastmode) { // switch to 400KHz I2C - eheheh
     Wire.setClock(400000);
@@ -119,6 +119,7 @@ void FreeSixIMU::getRawValues(int * raw_values) {
 
 void FreeSixIMU::getValues(float * values) {  
   int accval[3];
+  //Serial.println("In get values, reading accelerometer");
   acc.readAccel(&accval[0], &accval[1], &accval[2]);
   values[0] = ((float) accval[0]);
   values[1] = ((float) accval[1]);
@@ -254,6 +255,7 @@ void FreeSixIMU::AHRSupdate(float gx, float gy, float gz, float ax, float ay, fl
 
 void FreeSixIMU::getQ(float * q) {
   float val[9];
+  //Serial.println("In getQ, getting Val");
   getValues(val);
   
   /*
@@ -286,7 +288,8 @@ void FreeSixIMU::getQ(float * q) {
 // See Sebastian O.H. Madwick report 
 // "An efficient orientation filter for inertial and intertial/magnetic sensor arrays" Chapter 2 Quaternion representation
 void FreeSixIMU::getEuler(float * angles) {
-float q[4]; // quaternion
+  float q[4]; // quaternion
+  //Serial.println("In Euler, getting Q");
   getQ(q);
   angles[0] = atan2(2 * q[1] * q[2] - 2 * q[0] * q[3], 2 * q[0]*q[0] + 2 * q[1] * q[1] - 1) * 180/M_PI; // psi
   angles[1] = -asin(2 * q[1] * q[3] + 2 * q[0] * q[2]) * 180/M_PI; // theta

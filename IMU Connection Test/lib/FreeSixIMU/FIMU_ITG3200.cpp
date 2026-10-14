@@ -195,9 +195,9 @@ void ITG3200::readTemp(float *_Temp) {
 
 void ITG3200::readGyroRaw(int *_GyroX, int *_GyroY, int *_GyroZ){
   readmem(GYRO_XOUT, 6, _buff);
-  *_GyroX = ((_buff[0] << 8) | _buff[1]);
-  *_GyroY = ((_buff[2] << 8) | _buff[3]); 
-  *_GyroZ = ((_buff[4] << 8) | _buff[5]);
+  *_GyroX = (int16_t)((_buff[0] << 8) | _buff[1]);
+  *_GyroY = (int16_t)((_buff[2] << 8) | _buff[3]); 
+  *_GyroZ = (int16_t)((_buff[4] << 8) | _buff[5]);
 }
 
 void ITG3200::readGyroRaw(int *_GyroXYZ){
@@ -323,10 +323,10 @@ void ITG3200::writemem(uint8_t _addr, uint8_t _val) {
 }
 
 void ITG3200::readmem(uint8_t _addr, uint8_t _nbytes, uint8_t __buff[]) {
-  Serial.print("Reading memory from ITG3200. Device Addr: 0x");
+  /*Serial.print("Reading memory from ITG3200. Device Addr: 0x");
   Serial.print(_dev_address, HEX);
   Serial.print(" Memory Addr: 0x");
-  Serial.println(_addr, HEX);
+  Serial.println(_addr, HEX);*/
   Wire.beginTransmission(_dev_address); // start transmission to device 
   Wire.write(_addr); // sends register address to read from
   uint8_t error = Wire.endTransmission(false); // end transmission

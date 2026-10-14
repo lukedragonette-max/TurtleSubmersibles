@@ -21,10 +21,12 @@ class IMU {
         void init();
         void read_angles(float * angles);
         void printYawPitchRoll(float * angles);
+        void printRawValues(int * angles);
+        void read_raw_angles(int * angles);
         float readTemperature();
         int readPressure();
         //int readAltitude();
-
+        
 
 
 };

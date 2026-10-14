@@ -1,6 +1,6 @@
 (ExpressProject "TurtleSubmersibles_Schematics"
   (ProjectVersion "19981106")
-  (SoftwareVersion "25.1 S050 (4459063)  [7/18/2026]-[10/06/26]")
+  (SoftwareVersion "25.1 S050 (4459063)  [7/18/2026]-[10/07/26]")
   (ProjectType "Analog or A/D Mixed Mode")
   (Folder "Design Resources"
     (Folder "Library"
@@ -105,6 +105,9 @@
       (Path "Design Resources")
       (Path "Design Resources"
          "c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubmersibles_schematics.dsn")
+      (Path "Design Resources"
+         "c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubmersibles_schematics.dsn"
+         "SCHEMATIC1")
       (Path "Design Resources" "Library")
       (Path "Outputs")
       (Select "Design Resources"
@@ -120,7 +123,7 @@
       (Type "COrSchematicDoc")
       (Frame
         (Placement "44 0 1 -1 -1 5 24 5 2314 24 1285")
-        (Scroll "-255 0")
+        (Scroll "-255 40")
         (Zoom "182"))
       (Path
          "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\TURTLESUBMERSIBLES_SCHEMATICS.DSN")

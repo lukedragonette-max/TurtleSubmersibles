@@ -67,7 +67,7 @@ bool readSensorFrame(uint16_t &distance_mm) {
   distance_mm = (buf[1] << 8) | buf[2];
   return true;
 }
-}
+
 
 void setup() {
   Serial.begin(115200);                 // USB serial monitor

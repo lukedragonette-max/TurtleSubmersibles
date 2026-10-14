@@ -11,6 +11,9 @@
 // because these are the default SCL and SDA pins for ESP32
 
 float angles [3]; // yaw pitch roll
+int raw_angles [6];
+
+unsigned long lastRead = 0;
 
 // put function declarations here:
 int myFunction(int, int);
@@ -35,7 +38,15 @@ void loop() {
   // put your main code here, to run repeatedly:
   
   imu.read_angles(angles); // Updates the values of angles
-  imu.printYawPitchRoll(angles); // Prints the values of angles
+  
+
+  imu.read_raw_angles(raw_angles);
+  if (lastRead + 500 < millis()) {
+    imu.printYawPitchRoll(angles); // Prints the values of angles
+    imu.printRawValues(raw_angles);
+
+    lastRead = millis();
+  }
 }
 
 

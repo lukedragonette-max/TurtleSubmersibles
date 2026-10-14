@@ -29,17 +29,37 @@ void IMU::init() {
 void IMU::read_angles(float * angles) {
     // If the interval has elapsed, then read the sensor again
     if (last_read + interval < millis()) {
+        //Serial.println("Reading Euler angles");
         sixDOF.getEuler(angles);
         last_read = millis();
     }
 }
 
+void IMU::read_raw_angles(int * angles) {
+    if (last_read + interval < millis()) {
+        //Serial.println("Reading Euler angles");
+        sixDOF.getRawValues(angles);
+        last_read = millis();
+    }
+}
+
 void IMU::printYawPitchRoll(float * angles) {
-    Serial.print(angles[0]);
-    Serial.print(" | ");
-    Serial.print(angles[1]);
-    Serial.print(" | ");
-    Serial.println(angles[2]);
+    Serial.print("Yaw:");
+    //sprintf(buffer, "%05d", angles[0]);
+    Serial.print(angles[0], 5);
+    Serial.print(" | Pitch: ");
+    Serial.print(angles[1], 5);
+    Serial.print(" | Roll: ");
+    Serial.println(angles[2], 5);
+
+}
+
+void IMU::printRawValues(int * angles) {
+    Serial.printf(
+    "ACC: %d %d %d | GYRO: %d %d %d\n",
+        (int) angles[0], (int) angles[1], (int) angles[2],
+        (int) angles[3], (int) angles[4], (int) angles[5]
+    );
 }
 
 float IMU::readTemperature() {
