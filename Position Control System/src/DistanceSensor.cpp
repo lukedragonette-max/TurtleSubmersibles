@@ -6,24 +6,20 @@
 #define TRIGGER_BYTE 0x55
 
 DistanceSensor::DistanceSensor(uint8_t rx_pin, uint8_t tx_pin, uint8_t id_num) 
-    :   sensorSerial(rx_pin, 16),
-        triggerSerial(2),
+    :   sensorSerial(2),
+        triggerSerial(-1, tx_pin),
         rx_pin(rx_pin),
         tx_pin(tx_pin),
         id_num(id_num)
 {
-    pinMode(tx_pin, OUTPUT);
-    pinMode(rx_pin, INPUT);
     last_read = 0;
-    sensorSerial.begin(115200);
-    triggerSerial.begin(115200, SERIAL_8N1, -1, tx_pin);   
+    triggerSerial.begin(115200);
+    sensorSerial.begin(115200, SERIAL_8N1, rx_pin, -1);   
 }
 
 
 bool DistanceSensor::readSensor(uint16_t &distance_mm, uint16_t interval) {
-    //Serial.println("readSensor called");
     if (last_read + interval < millis()) {
-        //Serial.println("Sending trigger byte");
         // Send trigger byte
         triggerSerial.write(TRIGGER_BYTE);
         unsigned long start = millis();
@@ -31,13 +27,10 @@ bool DistanceSensor::readSensor(uint16_t &distance_mm, uint16_t interval) {
             // waiting for response
         }
 
-        if (sensorSerial.available() == 0) {
-            //Serial.println("Sensor timeout");
-            return false;
-        }
-        Serial.println("Serial available");
+        if (sensorSerial.available() == 0) return false;
+        //Serial.println("Serial available");
         if (sensorSerial.read() != 0xFF) return false;
-        Serial.println("Found 0xFF");
+        //Serial.println("Found 0xFF");
         uint8_t buf[4] = {0xFF, 0, 0, 0};
         int idx = 1;
         start = millis();

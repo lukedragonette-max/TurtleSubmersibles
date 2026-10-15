@@ -16,8 +16,8 @@
 
 const int numSensors = 3;
 DistanceSensor sensor1(4, 17, 1);  // Not hooked up yet, need to cannibalize one more
-//DistanceSensor sensor2(2, 17, 2);  
-//DistanceSensor sensor3(0, 17, 3); 
+DistanceSensor sensor2(2, 17, 2);  
+DistanceSensor sensor3(0, 17, 3); 
 uint16_t distance_mm[numSensors] = {0, 0, 0};
 
 // Make motor objects
@@ -50,7 +50,7 @@ float kd = 0.4;
 
 
 // put function declarations here:
-void printInfo();
+
 
 void setup() {
   // put your setup code here, to run once:
@@ -64,15 +64,9 @@ void loop() {
   // TODO: Implement raspberry pi serial interface
   // Second, read all the sensors to get the current state
   imu.read_angles(angles);
-  /*Serial.print(angles[0]);
-  Serial.print(" Pitch: ");
-  Serial.print(angles[1]);
-  Serial.print(" Roll: ");
-  Serial.println(angles[2]);*/
-  if (sensor1.readSensor(distance_mm[0], 1000) /*|| sensor2.readSensor(distance_mm[1], 100) || sensor3.readSensor(distance_mm[2], 100)*/) 
-  {
-    printInfo();
-  }
+  sensor1.readSensor(distance_mm[0], 10);
+  sensor2.readSensor(distance_mm[1], 10);
+  sensor3.readSensor(distance_mm[2], 10);
   yaw = angles[0];
   pitch = angles[1];
   roll = angles[2];
@@ -88,7 +82,7 @@ void loop() {
   errorPitch = setPitch - pitch;
   errorRoll = setRoll - roll;
 
-  
+
   
   // Third, use the PID controller to determine how to actuate the motors
   // to move closer to desired state
@@ -111,7 +105,7 @@ void loop() {
 
 // put function definitions here:
 
-
+void 
 
 void printInfo() {
   Serial.print("Sensor 2 Distance: ");
