@@ -8,17 +8,18 @@
 
 
 // Make Distance Sensor Objects
-//DistanceSensor sensor1 = DistanceSensor(16, 18, 1) // Not hooked up yet, need to cannibalize one more
+
 const int numSensors = 3;
-DistanceSensor sensor2(16, 4, 2);
-DistanceSensor sensor3(16, 5, 3);
+DistanceSensor sensor1(16, 0, 2);  // Not hooked up yet, need to cannibalize one more
+DistanceSensor sensor2(16, 4, 2);  
+DistanceSensor sensor3(16, 2, 3); 
 uint16_t distance_mm[numSensors] = {0, 0, 0};
 
 // Make motor objects
 Motor motor1 = Motor(13, 12, 14, 1);
 Motor motor2 = Motor(25, 26, 27, 2); // White wire is having trobule carrying signal for this motor
 Motor motor3 = Motor(23, 32, 33, 3);
-Motor motor4 = Motor(0, 2, 15, 4);  // Going to need to flip some pins around so that this motor does not start spinning every time we upload code
+Motor motor4 = Motor(19, 18, 5, 4);  // Going to need to flip some pins around so that this motor does not start spinning every time we upload code
 
 // Make IMU Object
 IMU imu(100);
