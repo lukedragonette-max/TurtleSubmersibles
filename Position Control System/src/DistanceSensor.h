@@ -11,8 +11,8 @@ class DistanceSensor {
         uint8_t rx_pin;
         uint8_t tx_pin;
         uint8_t id_num;
-        HardwareSerial sensorSerial;
-        SoftwareSerial triggerSerial;
+        SoftwareSerial sensorSerial;
+        HardwareSerial triggerSerial;
         
         unsigned long last_read;
         
