@@ -15,9 +15,9 @@
 // Make Distance Sensor Objects
 
 const int numSensors = 3;
-DistanceSensor sensor1(16, 0, 2);  // Not hooked up yet, need to cannibalize one more
-DistanceSensor sensor2(16, 4, 2);  
-DistanceSensor sensor3(16, 2, 3); 
+DistanceSensor sensor1(4, 17, 1);  // Not hooked up yet, need to cannibalize one more
+DistanceSensor sensor2(2, 17, 2);  
+DistanceSensor sensor3(0, 17, 3); 
 uint16_t distance_mm[numSensors] = {0, 0, 0};
 
 // Make motor objects
