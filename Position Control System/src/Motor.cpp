@@ -15,66 +15,20 @@ Motor::Motor(uint8_t enable_pin, uint8_t in1, uint8_t in2, uint8_t channel) {
 }
 
 void Motor::forward(uint8_t pwm) {
-    // If the motor was already spinning this direction, then update the speed.
-    if (current_forward) {
-        ledcWrite(channel, pwm);
-        digitalWrite(in1, HIGH);
-        digitalWrite(in2, LOW);
-        // If the pwm signal is too low, then the motor will stop
-        // so we need the software to know that the motor is stopped. 
-        if (pwm < MIN_PWM_THRESHOLD) {
-            current_forward = false;
-        } else {
-            last_direction = true;
-            current_forward = true;
-            current_backward = false; // Motor can only spin one direction at a time.
-        }
-        return;
-    }
-    // If the motor has not changed direction too recently spin the motor. 
-    // Otherwise, ignore the command
-
-    if (!last_direction && last_direction_change + DIRECTION_CHANGE_TIMEOUT < millis()) {
-        ledcWrite(channel, pwm);
-        digitalWrite(in1, HIGH);
-        digitalWrite(in2, LOW);
-        current_forward = true;
-        current_backward = false;
-        last_direction = true;
-    }
     
+    ledcWrite(channel, pwm);
+    digitalWrite(in1, HIGH);
+    digitalWrite(in2, LOW);
 }
 
 void Motor::backward(uint8_t pwm) {
-    if (current_backward) {
-        ledcWrite(channel, pwm);
-        digitalWrite(in1, LOW);
-        digitalWrite(in2, HIGH);
-        if (pwm < MIN_PWM_THRESHOLD) {
-            current_backward = false;
-        } else {
-            last_direction = false;
-            current_backward = true;
-            current_forward = false;
-        }
-        return;
-    }
-
-    if (last_direction && last_direction_change + DIRECTION_CHANGE_TIMEOUT < millis()) {
-        ledcWrite(channel, pwm);
-        digitalWrite(in1, HIGH);
-        digitalWrite(in2, LOW);
-        current_forward = false;
-        current_backward = true;
-        last_direction = false;
-    }
-    
+    ledcWrite(channel, pwm);
+    digitalWrite(in1, LOW);
+    digitalWrite(in2, HIGH);
 }
 
 void Motor::stop() {
     ledcWrite(channel, 0);
     digitalWrite(in1, LOW);
     digitalWrite(in2, LOW);
-    current_forward = false;
-    current_backward = false;
 }
