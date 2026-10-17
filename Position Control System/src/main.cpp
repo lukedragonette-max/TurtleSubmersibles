@@ -14,6 +14,14 @@
 #define pitch_threshold 3
 // Make Distance Sensor Objects
 
+// Define stages of objective
+#define maintain_position 1
+#define find_loop 2
+#define find_testudo 3
+uint8_t stage = 1;
+uint8_t start = 1;
+
+// Make Distance Sensor Objects
 const int numSensors = 3;
 DistanceSensor sensor1(16, 0, 1);  // Not hooked up yet, need to cannibalize one more
 DistanceSensor sensor2(16, 4, 2);  
@@ -41,6 +49,10 @@ float setYaw, setPitch, setRoll = 0.0; // setPitch and setRoll may be unecessary
 // Error variables
 int16_t errorX, errorY, errorZ = 0;
 float errorYaw, errorPitch, errorRoll = 0;
+
+// PID coefficients
+
+float closeEnoughForIntegral = 10.0; //set really high to disable
 
 // PID coefficients
 float kp = 3; // Guesses for now, will have to update these with testing
@@ -90,6 +102,19 @@ void loop() {
   
   // Third, use the PID controller to determine how to actuate the motors
   // to move closer to desired state
+  double zintegral = 0;
+  if (start == 1){
+    zintegral = 0;
+    start = 0;
+  }
+  double zspeed = 0;
+  // if (stage == 1){
+    zspeed = calculatePI(errorZ, &zintegral, 0,0,1.0);
+    Serial.print(zspeed);
+  // }
+  
+  // Third, use the PID controller to determine how to actuate the motors
+  // to move closer to desired state
   
   
   
@@ -114,7 +139,6 @@ void loop() {
 // put function definitions here:
 
 
-
 void printInfo() {
   Serial.print("Sensor 2 Distance: ");
   Serial.print(distance_mm[1]);
@@ -130,5 +154,36 @@ void printInfo() {
   Serial.println((int) abs(errorZ*kp));
 
 
+  Serial.println(angles[2]);
+}
+
+double calculatePI(double error, double *integral, double setpoint, double pv, double dt) { //pv = measured value, just set dt for 1 in all calls 
+    // Controller Gains
+    double kp = 0.5;  //needs revision
+    double ki = 0.3; //needs revision
+    // double kd = 0.1; // Derivative parts disabled
+
+    // Static variables preserve their values between function calls
+    // static double integral = 0.0;
+    // static double previous_error = 0.0; // Derivative parts disabled
+
+    // 1. Calculate the current error
+    // double error = setpoint - pv;
+
+    // 2. Calculate the integral term
+    if (error < closeEnoughForIntegral){
+      *integral += error * dt;
+    }
+
+    // 3. Calculate the derivative term (Disabled)
+    // double derivative = (error - previous_error) / dt;
+
+    // 4. Calculate total control output
+    double control_output = (kp * error) + (ki * *integral); // Derivative parts disabled
+
+    // 5. Save current error for the next cycle (Disabled)
+    // previous_error = error;
+
+    return control_output;
 }
 
