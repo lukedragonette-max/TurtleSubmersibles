@@ -21,6 +21,7 @@
 uint8_t stage = 1;
 uint8_t start = 1;
 
+
 // Make Distance Sensor Objects
 const int numSensors = 3;
 DistanceSensor sensor1(16, 0, 1);  // Not hooked up yet, need to cannibalize one more
@@ -29,10 +30,17 @@ DistanceSensor sensor3(16, 15, 3);
 uint16_t distance_mm[numSensors] = {0, 0, 0};
 
 // Make motor objects
+// Positions are tenative for now, can be changed later as necessary. This enables us to make the functions to actually move the sub
+// Right vertical motor
 Motor motor1 = Motor(13, 12, 14, 1);
+// Left vertical motor
 Motor motor2 = Motor(25, 26, 27, 2); // White wire is having trobule carrying signal for this motor
+// Right horizontal motor
 Motor motor3 = Motor(23, 32, 33, 3);
-Motor motor4 = Motor(19, 18, 5, 4);  // Going to need to flip some pins around so that this motor does not start spinning every time we upload code
+// Left horizontal motor
+Motor motor4 = Motor(19, 18, 5, 4);  
+
+
 
 // Make IMU Object
 IMU imu(100);
@@ -64,6 +72,18 @@ float kd = 0.4;
 // put function declarations here:
 
 void printInfo();
+float calculatePI(float error, float *integral, float setpoint, float pv, float dt); // Cannot use doubles on ESP32 because they are not natively supported.
+
+void sub_forward(uint8_t speed);
+void sub_backward(uint8_t speed);
+void sub_turn_left(uint8_t speed);
+void sub_turn_right(uint8_t speed);
+void sub_up(uint8_t speed);
+void sub_down(uint8_t speed);
+// Not implemented for now, but can in future if necessary
+//void sub_roll_right(uint8_t speed); // Shouldn't need to use this, but technically can correct this if necessary
+//void sub_roll_left(uint8_t speed); // Same as above
+void sub_stop();
 
 void setup() {
   // put your setup code here, to run once:
@@ -102,12 +122,12 @@ void loop() {
   
   // Third, use the PID controller to determine how to actuate the motors
   // to move closer to desired state
-  double zintegral = 0;
+  float zintegral = 0;
   if (start == 1){
     zintegral = 0;
     start = 0;
   }
-  double zspeed = 0;
+  float zspeed = 0;
   // if (stage == 1){
     zspeed = calculatePI(errorZ, &zintegral, 0,0,1.0);
     Serial.print(zspeed);
@@ -157,18 +177,18 @@ void printInfo() {
   Serial.println(angles[2]);
 }
 
-double calculatePI(double error, double *integral, double setpoint, double pv, double dt) { //pv = measured value, just set dt for 1 in all calls 
+float calculatePI(float error, float *integral, float setpoint, float pv, float dt) { //pv = measured value, just set dt for 1 in all calls 
     // Controller Gains
-    double kp = 0.5;  //needs revision
-    double ki = 0.3; //needs revision
-    // double kd = 0.1; // Derivative parts disabled
+    float kp = 0.5;  //needs revision
+    float ki = 0.3; //needs revision
+    // float kd = 0.1; // Derivative parts disabled
 
     // Static variables preserve their values between function calls
-    // static double integral = 0.0;
-    // static double previous_error = 0.0; // Derivative parts disabled
+    // static float integral = 0.0;
+    // static float previous_error = 0.0; // Derivative parts disabled
 
     // 1. Calculate the current error
-    // double error = setpoint - pv;
+    // float error = setpoint - pv;
 
     // 2. Calculate the integral term
     if (error < closeEnoughForIntegral){
@@ -176,10 +196,10 @@ double calculatePI(double error, double *integral, double setpoint, double pv, d
     }
 
     // 3. Calculate the derivative term (Disabled)
-    // double derivative = (error - previous_error) / dt;
+    // float derivative = (error - previous_error) / dt;
 
     // 4. Calculate total control output
-    double control_output = (kp * error) + (ki * *integral); // Derivative parts disabled
+    float control_output = (kp * error) + (ki * *integral); // Derivative parts disabled
 
     // 5. Save current error for the next cycle (Disabled)
     // previous_error = error;
@@ -187,3 +207,87 @@ double calculatePI(double error, double *integral, double setpoint, double pv, d
     return control_output;
 }
 
+void sub_forward(uint8_t speed) {
+  // Move the sub forward. Speed is a variable between 0 and 100, which maps to the pwm values between 155 and 255.
+  if (speed > 100) {
+    speed = 100;
+    motor3.forward(speed + MIN_PWM_THRESHOLD);
+    motor4.forward(speed + MIN_PWM_THRESHOLD);
+  } else if (speed == 0) {
+    // If speed is 0, stop the motors rather than setting the pwm so low they do not spin.
+    motor3.stop();
+    motor4.stop();
+  }
+}
+
+void sub_backward(uint8_t speed) {
+  // Move the sub backward. Speed is a variable between 0 and 100, which maps to the pwm values between 155 and 255.
+  if (speed > 100) {
+    speed = 100;
+    motor3.backward(speed + MIN_PWM_THRESHOLD);
+    motor4.backward(speed + MIN_PWM_THRESHOLD);
+  } else if (speed == 0) {
+    // If speed is 0, stop the motors rather than setting the pwm so low they do not spin.
+    motor3.stop();
+    motor4.stop();
+  }
+}
+
+void sub_turn_left(uint8_t speed) {
+  // Turn the sub to the left in place by spinning the motors in opposite directions at the same speed.
+  // Once in the water, may need to add an offset value because the motors are more powerful forwards than backwards.
+  if (speed > 100) {
+    speed = 100;
+    motor3.forward(speed + MIN_PWM_THRESHOLD); // Right motor goes forwards
+    motor4.backward(speed + MIN_PWM_THRESHOLD); // Left motor goes backwards
+  } else if (speed == 0) {
+    // If speed is 0, stop the motors rather than setting the pwm so low they do not spin.
+    motor3.stop();
+    motor4.stop();
+  }
+}
+
+void sub_turn_right(uint8_t speed) {
+  // Turn the sub to the left in place by spinning the motors in opposite directions at the same speed.
+  // Once in the water, may need to add an offset value because the motors are more powerful forwards than backwards.
+  if (speed > 100) {
+    speed = 100;
+    motor3.backward(speed + MIN_PWM_THRESHOLD); // Right motor goes backwards
+    motor4.forward(speed + MIN_PWM_THRESHOLD); // Left motor goes forwards
+  } else if (speed == 0) {
+    // If speed is 0, stop the motors rather than setting the pwm so low they do not spin.
+    motor3.stop();
+    motor4.stop();
+  }
+}
+
+void sub_up(uint8_t speed) {
+  if (speed > 100) {
+    speed = 100;
+    motor1.backward(speed + MIN_PWM_THRESHOLD); 
+    motor2.backward(speed + MIN_PWM_THRESHOLD); 
+  } else if (speed == 0) {
+    // If speed is 0, stop the motors rather than setting the pwm so low they do not spin.
+    motor1.stop();
+    motor2.stop();
+  }
+}
+
+void sub_down(uint8_t speed) {
+  if (speed > 100) {
+    speed = 100;
+    motor1.forward(speed + MIN_PWM_THRESHOLD); 
+    motor2.forward(speed + MIN_PWM_THRESHOLD);
+  } else if (speed == 0) {
+    // If speed is 0, stop the motors rather than setting the pwm so low they do not spin.
+    motor1.stop();
+    motor2.stop();
+  }
+}
+
+void sub_stop() {
+  motor1.stop()
+  motor2.stop()
+  motor3.stop()
+  motor4.stop()
+}
