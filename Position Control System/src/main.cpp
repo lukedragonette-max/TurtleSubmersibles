@@ -286,8 +286,8 @@ void sub_down(uint8_t speed) {
 }
 
 void sub_stop() {
-  motor1.stop()
-  motor2.stop()
-  motor3.stop()
-  motor4.stop()
+  motor1.stop();
+  motor2.stop();
+  motor3.stop();
+  motor4.stop();
 }

@@ -9,15 +9,15 @@ Motor::Motor(uint8_t enable_pin, uint8_t in1, uint8_t in2, uint8_t channel) {
     this->channel = channel;
     pinMode(in1, OUTPUT);
     pinMode(in2, OUTPUT);
-    ledcSetup(channel, 10000, 8); // 10 kHz, 8 bits of PWM resolution
-    ledcAttachPin(enable_pin, channel);
+    ledcAttachChannel(enable_pin, 10000, 8, channel); // 10 kHz, 8 bits of PWM resolution
+    ledcWriteChannel(channel, 0); // Start the motor stopped.
 
 }
 
 void Motor::forward(uint8_t pwm) {
     // If the motor was already spinning this direction, then update the speed.
     if (current_forward) {
-        ledcWrite(channel, pwm);
+        ledcWriteChannel(channel, pwm);
         digitalWrite(in1, HIGH);
         digitalWrite(in2, LOW);
         // If the pwm signal is too low, then the motor will stop
@@ -35,7 +35,7 @@ void Motor::forward(uint8_t pwm) {
     // Otherwise, ignore the command
 
     if (!last_direction && last_direction_change + DIRECTION_CHANGE_TIMEOUT < millis()) {
-        ledcWrite(channel, pwm);
+        ledcWriteChannel(channel, pwm);
         digitalWrite(in1, HIGH);
         digitalWrite(in2, LOW);
         current_forward = true;
@@ -47,7 +47,7 @@ void Motor::forward(uint8_t pwm) {
 
 void Motor::backward(uint8_t pwm) {
     if (current_backward) {
-        ledcWrite(channel, pwm);
+        ledcWriteChannel(channel, pwm);
         digitalWrite(in1, LOW);
         digitalWrite(in2, HIGH);
         if (pwm < MIN_PWM_THRESHOLD) {
@@ -61,7 +61,7 @@ void Motor::backward(uint8_t pwm) {
     }
 
     if (last_direction && last_direction_change + DIRECTION_CHANGE_TIMEOUT < millis()) {
-        ledcWrite(channel, pwm);
+        ledcWriteChannel(channel, pwm);
         digitalWrite(in1, HIGH);
         digitalWrite(in2, LOW);
         current_forward = false;
@@ -72,7 +72,7 @@ void Motor::backward(uint8_t pwm) {
 }
 
 void Motor::stop() {
-    ledcWrite(channel, 0);
+    ledcWriteChannel(channel, 0);
     digitalWrite(in1, LOW);
     digitalWrite(in2, LOW);
     current_forward = false;
