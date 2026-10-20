@@ -67,6 +67,8 @@ float kp = 3; // Guesses for now, will have to update these with testing
 float ki = 0.3; 
 float kd = 0.4; 
 
+float zintegral = 0;
+float zspeed = 0;
 
 
 // put function declarations here:
@@ -122,20 +124,16 @@ void loop() {
   
   // Third, use the PID controller to determine how to actuate the motors
   // to move closer to desired state
-  float zintegral = 0;
+  
   if (start == 1){
     zintegral = 0;
     start = 0;
   }
-  float zspeed = 0;
+  
   // if (stage == 1){
     zspeed = calculatePI(errorZ, &zintegral, 0,0,1.0);
     Serial.print(zspeed);
-  // }
-  
-  // Third, use the PID controller to determine how to actuate the motors
-  // to move closer to desired state
-  
+  // } 
   
   
   if (errorZ < 0) {
