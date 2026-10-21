@@ -70,6 +70,11 @@ float kd = 0.4;
 float zintegral = 0;
 float zspeed = 0;
 
+float yintegral = 0;
+float yspeed = 0;
+
+float xintegral = 0;
+float xspeed = 0;
 
 // put function declarations here:
 
@@ -179,7 +184,7 @@ float calculatePI(float error, float *integral, float setpoint, float pv, float 
     // Controller Gains
     float kp = 0.5;  //needs revision
     float ki = 0.3; //needs revision
-    // float kd = 0.1; // Derivative parts disabled
+    float kd = 0.1; // Derivative parts disabled
 
     // Static variables preserve their values between function calls
     // static float integral = 0.0;
