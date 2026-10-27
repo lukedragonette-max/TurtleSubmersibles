@@ -51,7 +51,7 @@ float angles[3];
 uint16_t X, Y, Z = 0;
 float yaw, pitch, roll = 0.0;
 // Desired position
-uint16_t setX, setY, setZ = 0;
+uint16_t setX, setY, setZ = 100;
 float setYaw, setPitch, setRoll = 0.0; // setPitch and setRoll may be unecessary, they should stay at 0 the whole time
 
 // Error variables
@@ -137,14 +137,27 @@ void loop() {
   
   // if (stage == 1){
     zspeed = calculatePI(errorZ, &zintegral, 0,0,1.0);
+<<<<<<< HEAD
     Serial.print(zspeed);
   // } 
+=======
+    //Serial.print(zspeed);
+  // }
+  
+  // Third, use the PID controller to determine how to actuate the motors
+  // to move closer to desired state
+  
+>>>>>>> 34d25ef (Small changes to motor control code)
   
   
   if (errorZ < 0) {
     // Move down
-    motor1.forward((int) abs(errorZ*kp));
-    motor2.forward((int) abs(errorZ*kp));
+    int pwm = (int) abs(errorZ*kp);
+    if (pwm > 255) {
+      pwm = 255;
+    }
+    motor1.forward(pwm);
+    motor2.forward(pwm);
   }
   
 
@@ -177,7 +190,7 @@ void printInfo() {
   Serial.println((int) abs(errorZ*kp));
 
 
-  Serial.println(angles[2]);
+  //Serial.println(angles[2]);
 }
 
 float calculatePI(float error, float *integral, float setpoint, float pv, float dt) { //pv = measured value, just set dt for 1 in all calls 

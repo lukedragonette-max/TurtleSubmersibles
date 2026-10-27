@@ -16,7 +16,10 @@ Motor::Motor(uint8_t enable_pin, uint8_t in1, uint8_t in2, uint8_t channel) {
 
 void Motor::forward(uint8_t pwm) {
     // If the motor was already spinning this direction, then update the speed.
-    if (current_forward) {
+    ledcWriteChannel(channel, pwm);
+    digitalWrite(in1, HIGH);
+    digitalWrite(in2, LOW);
+    /*if (current_forward) {
         ledcWriteChannel(channel, pwm);
         digitalWrite(in1, HIGH);
         digitalWrite(in2, LOW);
@@ -41,7 +44,7 @@ void Motor::forward(uint8_t pwm) {
         current_forward = true;
         current_backward = false;
         last_direction = true;
-    }
+    }*/
     
 }
 
