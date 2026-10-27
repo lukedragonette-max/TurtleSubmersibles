@@ -26,10 +26,12 @@
 #define BAR_MAX_CHARS      50      // widest a bar can print
 #define DB_FLOOR           30.0f    // dB value that maps to an empty bar
 #define DB_CEIL            100.0f   // dB value that maps to a full-width bar
+#define PRINT_PERIOD       100       // Define the ms between printing the spectrum to the serial monitor
 
 // One ADC "frame" = FFT_SIZE samples. ESP32 (original) continuous mode
 // packs each sample into 2 bytes (type1 format).
 #define FRAME_BYTES (FFT_SIZE * SOC_ADC_DIGI_RESULT_BYTES)
+
 
 // ---------------- Globals ----------------
 static adc_continuous_handle_t adc_handle = NULL;
@@ -50,6 +52,10 @@ static int frame_count = 0;
 
 // Convert a linear magnitude bar into a fixed-width ASCII bar, logarithmic (dB) scale.
 static void print_spectrum() {
+
+    float peak_mag = 0.0f;
+    int peak_bin = bin_low;
+
     Serial.print("\033[H\033[2J");
     for (int b = 0; b < NUM_BARS; b++) {
         // Average magnitude of all bins that fall in this bar's frequency range
@@ -80,6 +86,12 @@ static void print_spectrum() {
         bar_line[bar_len] = '\0';
         Serial.printf("%6.0f Hz | %-*s %.1f dB\n", freq_center, BAR_MAX_CHARS, bar_line, db);
     }
+
+    // Report the peak (loudest single bin) in the displayed band
+    float peak_freq = (float)peak_bin * SAMPLE_RATE_HZ / FFT_SIZE;
+    float peak_db = 20.0f * log10f(peak_mag + 1e-6f);
+    Serial.printf("Peak: %.0f Hz (%.1f dB)\n", peak_freq, peak_db);
+
     Serial.println();
 }
 
@@ -125,7 +137,7 @@ static void adc_init() {
 }
 
 #if COSINE_OUT_ENABLE
-#define COSINE_FREQ_MIN_HZ 20000.0f
+#define COSINE_FREQ_MIN_HZ 10000.0f
 #define COSINE_FREQ_MAX_HZ 40000.0f
 // GPIO25 is tied to DAC_CHAN_0 on the classic ESP32. The DAC's built-in
 // cosine generator runs free in hardware once started -- no CPU, no DMA,
@@ -232,7 +244,7 @@ static void fft_task(void *pvParameters) {
         }
 
         // --- Print a rough ASCII-bar spectrum for the 10-50 kHz band ---
-        if (++frame_count >= 100) {
+        if (++frame_count >= PRINT_PERIOD) {
             frame_count = 0;
             print_spectrum();
         }
@@ -241,7 +253,7 @@ static void fft_task(void *pvParameters) {
 }
 
 void setup() {
-    Serial.begin(921600);
+    Serial.begin(115200);
     delay(500);
 
     bin_low  = (int)roundf(FREQ_BAND_LOW_HZ  * FFT_SIZE / SAMPLE_RATE_HZ);
