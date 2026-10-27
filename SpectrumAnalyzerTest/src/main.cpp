@@ -1,8 +1,6 @@
 #include <Arduino.h>
 #include "esp_adc/adc_continuous.h"
 #include "esp_dsp.h"
-#include "driver/dac_cosine.h"
-
 
 // ---------------- Configuration ----------------
 #define ADC_CHANNEL        ADC_CHANNEL_6      // GPIO34 on ADC1
@@ -14,31 +12,31 @@
 #define FREQ_BAND_LOW_HZ   10000.0f
 #define FREQ_BAND_HIGH_HZ  50000.0f
 
-// --- Test cosine output on GPIO25 (DAC_CHAN_0), via the DAC's hardware
-//     cosine generator -- runs entirely in hardware, no CPU/DMA cost. ---
-#define COSINE_OUT_ENABLE   1
-#define COSINE_FREQ_HZ      30000   // pick anything within your 10-50kHz band to test
-#define COSINE_ATTEN        DAC_COSINE_ATTEN_DEFAULT // amplitude: DEFAULT/DB_6/DB_12/DB_18 (each halves amplitude)
-
+// --- Test square-wave output on GPIO17, via the LEDC (PWM) peripheral at
+//     50% duty cycle. Runs in hardware off the LEDC timer -- no CPU/DMA
+//     cost, and unlike the DAC cosine generator, LEDC supports retuning
+//     frequency live with a single call (no stop/delete/recreate needed). ---
+#define SQUARE_OUT_ENABLE   1
+#define SQUARE_OUT_PIN      17
+#define SQUARE_FREQ_HZ      20000   // pick anything within your 10-50kHz band to test
+#define SQUARE_LEDC_CHANNEL 0
+#define SQUARE_LEDC_RES_BITS 8      // duty resolution; 50% duty = 128/256 regardless of freq
 
 // --- Rough ASCII spectrum display settings ---
 #define NUM_BARS           20      // number of bars across the 10-50kHz band
 #define BAR_MAX_CHARS      50      // widest a bar can print
-#define DB_FLOOR           30.0f    // dB value that maps to an empty bar
-#define DB_CEIL            100.0f   // dB value that maps to a full-width bar
-#define PRINT_PERIOD       100       // Define the ms between printing the spectrum to the serial monitor
+#define DB_FLOOR           30.0f   // dB value that maps to an empty bar (set just below your noise floor)
+#define DB_CEIL            100.0f  // dB value that maps to a full-width bar (set above your loudest expected signal)
+#define PRINT_PERIOD       100
+
 
 // One ADC "frame" = FFT_SIZE samples. ESP32 (original) continuous mode
 // packs each sample into 2 bytes (type1 format).
 #define FRAME_BYTES (FFT_SIZE * SOC_ADC_DIGI_RESULT_BYTES)
 
-
 // ---------------- Globals ----------------
 static adc_continuous_handle_t adc_handle = NULL;
 static TaskHandle_t fft_task_handle = NULL;
-static dac_cosine_handle_t dac_cos_handle = NULL;
-
-
 
 __attribute__((aligned(16))) static float fft_buf[FFT_SIZE * 2]; // interleaved re/im
 static float window[FFT_SIZE];
@@ -48,15 +46,15 @@ static float mag[FFT_SIZE / 2 + 1];
 static int bin_low, bin_high;
 static int bar_bin_start[NUM_BARS + 1]; // bin edges for each bar's frequency group
 static char bar_line[BAR_MAX_CHARS + 1];
+
 static int frame_count = 0;
 
 // Convert a linear magnitude bar into a fixed-width ASCII bar, logarithmic (dB) scale.
 static void print_spectrum() {
-
+    // Track the single loudest bin across the whole displayed band
     float peak_mag = 0.0f;
     int peak_bin = bin_low;
 
-    Serial.print("\033[H\033[2J");
     for (int b = 0; b < NUM_BARS; b++) {
         // Average magnitude of all bins that fall in this bar's frequency range
         int k0 = bar_bin_start[b];
@@ -68,6 +66,10 @@ static void print_spectrum() {
         for (int k = k0; k < k1; k++) {
             sum += mag[k];
             count++;
+            if (mag[k] > peak_mag) {   // track loudest individual bin, not the bar average
+                peak_mag = mag[k];
+                peak_bin = k;
+            }
         }
         float avg_mag = (count > 0) ? (sum / count) : 0.0f;
 
@@ -136,40 +138,27 @@ static void adc_init() {
     ESP_ERROR_CHECK(adc_continuous_start(adc_handle));
 }
 
-#if COSINE_OUT_ENABLE
-#define COSINE_FREQ_MIN_HZ 10000.0f
-#define COSINE_FREQ_MAX_HZ 40000.0f
-// GPIO25 is tied to DAC_CHAN_0 on the classic ESP32. The DAC's built-in
-// cosine generator runs free in hardware once started -- no CPU, no DMA,
-// no interaction with the ADC/FFT path at all.
-static void dac_cosine_out_start(uint32_t freq_hz) {
-    dac_cosine_config_t cos_cfg = {
-        .chan_id = DAC_CHAN_0,          // GPIO25
-        .freq_hz = freq_hz,
-        .clk_src = DAC_COSINE_CLK_SRC_DEFAULT,
-        .atten = COSINE_ATTEN,
-        .phase = DAC_COSINE_PHASE_0,
-        .offset = 0,
-        .flags = { .force_set_freq = false },
-    };
-    ESP_ERROR_CHECK(dac_cosine_new_channel(&cos_cfg, &dac_cos_handle));
-    ESP_ERROR_CHECK(dac_cosine_start(dac_cos_handle));
+#if SQUARE_OUT_ENABLE
+// GPIO17 has no DAC hardware, so we generate the test tone with the LEDC
+// (PWM) peripheral instead: a 50%-duty PWM signal *is* a square wave.
+// LEDC runs off its own hardware timer -- no CPU/DMA cost once configured,
+// and (unlike the DAC cosine generator) it supports changing frequency
+// live via ledcChangeFrequency(), no stop/delete/recreate needed.
+#define SQUARE_FREQ_MIN_HZ  20000.0f
+#define SQUARE_FREQ_MAX_HZ  40000.0f
+
+static void square_out_init() {
+    // Arduino-ESP32 core 3.x LEDC API: attach directly to a pin (no manual
+    // channel numbers, no ledcSetup) -- the core picks/manages the channel.
+    ledcAttach(SQUARE_OUT_PIN, SQUARE_FREQ_HZ, SQUARE_LEDC_RES_BITS);
+    // 50% duty cycle regardless of resolution: half of (2^RES_BITS - 1)
+    ledcWrite(SQUARE_OUT_PIN, (1 << (SQUARE_LEDC_RES_BITS - 1)));
 }
 
-
-static void dac_cosine_out_init() {
-    dac_cosine_out_start(COSINE_FREQ_HZ);
-}
-
-// Retune the cosine output to a new frequency. Safe to call repeatedly
-// from loop() -- recreates the hardware channel under the hood.
-static void dac_cosine_set_freq(uint32_t freq_hz) {
-    if (dac_cos_handle != NULL) {
-        ESP_ERROR_CHECK(dac_cosine_stop(dac_cos_handle));
-        ESP_ERROR_CHECK(dac_cosine_del_channel(dac_cos_handle));
-        dac_cos_handle = NULL;
-    }
-    dac_cosine_out_start(freq_hz);
+// Retune the square wave to a new frequency. Safe to call repeatedly
+// from loop() -- LEDC handles this live, duty is untouched (still 50%).
+static void square_out_set_freq(uint32_t freq_hz) {
+    ledcChangeFrequency(SQUARE_OUT_PIN, freq_hz, SQUARE_LEDC_RES_BITS);
 }
 
 // --- Serial command handling: type a number (Hz) + Enter to retune ---
@@ -184,12 +173,12 @@ static void handle_serial_commands() {
             if (line_len > 0) {
                 line_buf[line_len] = '\0';
                 float freq = atof(line_buf);
-                if (freq >= COSINE_FREQ_MIN_HZ && freq <= COSINE_FREQ_MAX_HZ) {
-                    dac_cosine_set_freq((uint32_t)freq);
-                    Serial.printf("Cosine frequency set to %.0f Hz\n", freq);
+                if (freq >= SQUARE_FREQ_MIN_HZ && freq <= SQUARE_FREQ_MAX_HZ) {
+                    square_out_set_freq((uint32_t)freq);
+                    Serial.printf("Square wave frequency set to %.0f Hz\n", freq);
                 } else {
                     Serial.printf("Ignored '%s' -- enter a value between %.0f and %.0f Hz\n",
-                                  line_buf, COSINE_FREQ_MIN_HZ, COSINE_FREQ_MAX_HZ);
+                                  line_buf, SQUARE_FREQ_MIN_HZ, SQUARE_FREQ_MAX_HZ);
                 }
                 line_len = 0;
             }
@@ -199,7 +188,6 @@ static void handle_serial_commands() {
     }
 }
 #endif
-
 
 // ---------------- FFT / processing task ----------------
 // Runs on core 0, blocked on a task notification until DMA has a frame ready.
@@ -247,13 +235,12 @@ static void fft_task(void *pvParameters) {
         if (++frame_count >= PRINT_PERIOD) {
             frame_count = 0;
             print_spectrum();
-        }
-        
+        }   
     }
 }
 
 void setup() {
-    Serial.begin(115200);
+    Serial.begin(921600);
     delay(500);
 
     bin_low  = (int)roundf(FREQ_BAND_LOW_HZ  * FFT_SIZE / SAMPLE_RATE_HZ);
@@ -282,8 +269,8 @@ void setup() {
 
     adc_init();
 
-#if COSINE_OUT_ENABLE
-        dac_cosine_out_init();
+#if SQUARE_OUT_ENABLE
+    square_out_init();
 #endif
 }
 
@@ -291,7 +278,7 @@ void loop() {
     // Your other control logic goes here, running on core 1.
     // It can be as slow/blocking as it needs to be -- the ADC capture
     // and FFT processing on core 0 are unaffected.
-#if COSINE_OUT_ENABLE
+#if SQUARE_OUT_ENABLE
     handle_serial_commands();
 #endif
     delay(10);
