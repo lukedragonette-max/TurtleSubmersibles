@@ -23,15 +23,15 @@
 // ---------------- Link configuration (tune these) ----------------
 // Overall band your front end / hardware can actually pass cleanly.
 // Used only for the optional spectrum display + a harmonic sanity check.
-#define HW_BAND_LOW_HZ     10000.0f
-#define HW_BAND_HIGH_HZ    35000.0f
+#define HW_BAND_LOW_HZ     1000.0f
+#define HW_BAND_HIGH_HZ    50000.0f
 
 // Data band actually used for FSK tones -- a 16 kHz slice inside the HW band.
 #define DATA_LOW_HZ        12000.0f
 #define DATA_HIGH_HZ       28000.0f
 
 // 1-4 bits per symbol -> 2, 4, 8, or 16 tones. Must match the transmitter.
-#define BITS_PER_SYMBOL    2
+#define BITS_PER_SYMBOL    1
 static_assert(BITS_PER_SYMBOL >= 1 && BITS_PER_SYMBOL <= 4,
               "BITS_PER_SYMBOL must be 1-4");
 #define NUM_TONES (1 << BITS_PER_SYMBOL)   // M
@@ -462,7 +462,8 @@ void setup() {
     // Sync-low must stay at/above HW_BAND_LOW_HZ (propagation floor) even if
     // DATA_LOW_HZ - spacing would otherwise land lower. Add a small margin so
     // bin-snapping can't drop it back under the floor.
-    sync_low_freq  = fmaxf(DATA_LOW_HZ - spacing, HW_BAND_LOW_HZ + 500.0f);
+    //sync_low_freq  = fmaxf(DATA_LOW_HZ - spacing, HW_BAND_LOW_HZ + 500.0f);
+    sync_low_freq = 10000.0;
     sync_high_freq = DATA_HIGH_HZ + spacing;
     sync_low_bin  = freq_to_bin(sync_low_freq);
     sync_high_bin = freq_to_bin(sync_high_freq);
