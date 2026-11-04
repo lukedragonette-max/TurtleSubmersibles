@@ -1,284 +1,5 @@
 #include <Arduino.h>
 
-// Output pin (GPIO 18 works on most ESP32 variants)
-#define OUTPUT_PIN 17
-#define LEDC_RES_BITS 8
-#define SQUARE_DUTY 128  // 50% duty cycle
-
-// Sync tones
-#define SYNC_LOW_FREQ 11000.0
-#define SYNC_HIGH_FREQ 27000.0
-
-// Preamble definition
-#define PREAMBLE_SYMBOLS 16
-static int preamble[PREAMBLE_SYMBOLS] = {1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0};
-
-// Symbol timing (in microseconds)
-#define SYMBOL_PERIOD_US 1000000  // 1000 ms per symbol for testing
-
-// --------- Tone control ---------
-static void set_tone(float freq_hz) {
-    ledcChangeFrequency(OUTPUT_PIN, (uint32_t)freq_hz, LEDC_RES_BITS);
-}
-
-static void tone_on() {
-    ledcWrite(OUTPUT_PIN, SQUARE_DUTY);
-}
-
-static void tone_off() {
-    ledcWrite(OUTPUT_PIN, 0);
-}
-
-// --------- Preamble transmission ---------
-static void send_preamble() {
-    Serial.println("\n>>> SENDING PREAMBLE <<<");
-    for (int i = 0; i < PREAMBLE_SYMBOLS; i++) {
-        float freq = (preamble[i] == 1) ? SYNC_LOW_FREQ : SYNC_HIGH_FREQ;
-        Serial.printf("Symbol %d: %.0f Hz\n", i, freq);
-        
-        set_tone(freq);
-        tone_on();
-        delayMicroseconds(SYMBOL_PERIOD_US);
-        tone_off();
-    }
-    Serial.println(">>> PREAMBLE COMPLETE <<<\n");
-}
-
-// --------- Serial input ---------
-static void handle_serial_input() {
-    while (Serial.available() > 0) {
-        char c = Serial.read();
-        if (c == '\n' || c == '\r') {
-            send_preamble();
-        }
-    }
-}
-
-// --------- Setup & Loop ---------
-void setup() {
-    Serial.begin(115200);
-    delay(500);
-    
-    // Initialize PWM output
-    ledcAttach(OUTPUT_PIN, 11000, LEDC_RES_BITS);
-    tone_off();
-    
-    Serial.println("=== FSK Preamble Test ===");
-    Serial.printf("Output pin: GPIO %d\n", OUTPUT_PIN);
-    Serial.printf("Sync tones: %.0f Hz / %.0f Hz\n", SYNC_LOW_FREQ, SYNC_HIGH_FREQ);
-    Serial.printf("Symbol period: %u us\n", SYMBOL_PERIOD_US);
-    Serial.printf("Preamble symbols: %d\n", PREAMBLE_SYMBOLS);
-    Serial.println("Press Enter to send preamble");
-    Serial.println("========================\n");
-}
-
-void loop() {
-    handle_serial_input();
-    delay(10);
-}
-
-
-/*#include <Arduino.h>
-
-// ---------------- Output pin ----------------
-#define SQUARE_OUT_PIN      17
-#define SQUARE_LEDC_RES_BITS 8   // 8-bit duty resolution
-#define SQUARE_DUTY         128  // 50% of 2^8 -> clean square wave
-
-#define PREAMBLE_SYMBOLS 16
-#define FFT_SIZE 1 //1024
-#define SAMPLE_RATE_HZ 1 //200000
-#define SYMBOL_PERIOD_FRAMES 1 //8
-#define MAX_PAYLOAD_BYTES 64
-
-#define BITS_PER_SYMBOL 1
-#define NUM_TONES (1 << BITS_PER_SYMBOL)
-
-
-#define SYMBOL_PERIOD_US ((uint32_t)(10000000.0 * FFT_SIZE / SAMPLE_RATE_HZ * SYMBOL_PERIOD_FRAMES))
-
-
-
-// ---------------- Globals ----------------
-static float sync_low_freq = 11000.0;
-static float sync_high_freq = 27000.0;
-
-static float tone_freq[NUM_TONES];
-
-
-static char line_buf[MAX_PAYLOAD_BYTES + 1];
-static size_t line_len = 0;
-
-// ---- Continuous single-tone test mode (press 't', type freq, Enter) ----
-enum InputMode { MODE_IDLE, MODE_TONE_FREQ_ENTRY };
-static InputMode input_mode = MODE_IDLE;
-static char freq_buf[16];
-static size_t freq_len = 0;
-
-static int preamble[] = {1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0};
-static bool continuous_tone_active = false;
-
-
-
-static void set_tone(float freq_hz) {
-    ledcChangeFrequency(SQUARE_OUT_PIN, (uint32_t)freq_hz, SQUARE_LEDC_RES_BITS);
-}
-
-static void tone_off() {
-    ledcWrite(SQUARE_OUT_PIN, 0);
-}
-
-static void tone_on() {
-    ledcWrite(SQUARE_OUT_PIN, SQUARE_DUTY);
-}
-
-// Start (or retune) a continuous, unmodulated test tone at an
-// arbitrary frequency. It stays on indefinitely -- until a new
-// message is sent (send_message stops it) or another 't' command
-// retunes it.
-static void start_continuous_tone(float freq_hz) {
-    set_tone(freq_hz);
-    tone_on();
-    continuous_tone_active = true;
-    Serial.printf("Continuous tone ON at %.1f Hz. Type a message to stop it, "
-                  "or 't' again to retune.\n", freq_hz);
-}
-
-// Hold a given frequency on the output for exactly one symbol period.
-static void send_tone_symbol(float freq_hz) {
-    set_tone(freq_hz);
-    tone_on();
-    delayMicroseconds(SYMBOL_PERIOD_US);
-}
-
-
-// ---------------- Frame transmission ----------------
-static void send_preamble() {
-    Serial.println("Sending preamble...");
-    // Alternating sync_low/sync_high, PREAMBLE_SYMBOLS tones total.
-    // Receiver locks timing after seeing (PREAMBLE_SYMBOLS - 1) transitions,
-    // referenced from the start of the LAST preamble symbol -- so the first
-    // data symbol must begin immediately when this function returns.
-    for (int i = 0; i < PREAMBLE_SYMBOLS; i++) {
-        float f = (preamble[i]) ? sync_low_freq : sync_high_freq;
-        Serial.printf("Sending %f\n", f);
-        send_tone_symbol(f);
-    }
-    Serial.println("Done");
-}
-
-// ---------------- Serial command handling ----------------
-// Default mode: type a message and press Enter to transmit it.
-// Press 't' (as the first character of a line) to enter tone-test mode:
-// then type a frequency in Hz and press Enter to transmit that single
-// tone continuously until the next message or 't' command.
-static void handle_serial_input() {
-    while (Serial.available() > 0) {
-        char c = (char)Serial.read();
-
-        if (input_mode == MODE_IDLE) {
-            /*if (line_len == 0 && (c == 't' || c == 'T')) {
-                // Enter frequency-entry mode instead of treating 't' as
-                // the start of a message.
-                input_mode = MODE_TONE_FREQ_ENTRY;
-                freq_len = 0;
-                Serial.println("Enter tone frequency (Hz) and press Enter:");
-                continue;
-            }
-
-            if (c == '\n' || c == '\r') {
-                if (line_len > 0) {
-                    //send_message(line_buf, line_len);
-                    send_preamble();
-                    Serial.println("Sending Preamble");
-                    line_len = 0;
-                }
-            } else if (line_len < MAX_PAYLOAD_BYTES) {
-                line_buf[line_len++] = c;
-            }
-            // silently drop extra characters beyond MAX_PAYLOAD_BYTES
-
-        } else { // MODE_TONE_FREQ_ENTRY
-            /*if (c == '\n' || c == '\r') {
-                if (freq_len > 0) {
-                    freq_buf[freq_len] = '\0';
-                    float freq_hz = atof(freq_buf);
-                    if (freq_hz >= HW_BAND_LOW_HZ && freq_hz <= HW_BAND_HIGH_HZ) {
-                        start_continuous_tone(freq_hz);
-                    } else {
-                        Serial.printf("Ignored '%s' -- enter a value between "
-                                      "%.0f and %.0f Hz\n",
-                                      freq_buf, HW_BAND_LOW_HZ, HW_BAND_HIGH_HZ);
-                    }
-                    freq_len = 0;
-                }
-                input_mode = MODE_IDLE;
-            } else if (freq_len < sizeof(freq_buf) - 1) {
-                freq_buf[freq_len++] = c;
-            }
-        }
-    }
-}
-
-
-void setup() {
-    Serial.begin(115200);
-    delay(500);
-
-    // ---- Tone table setup (must mirror the receiver's logic exactly) ----
-    /*float spacing = (DATA_HIGH_HZ - DATA_LOW_HZ) / (float)(NUM_TONES - 1);
-    for (int i = 0; i < NUM_TONES; i++) {
-        tone_freq[i] = DATA_LOW_HZ + i * spacing;
-    }
-    // Sync-low must stay at/above HW_BAND_LOW_HZ (propagation floor) even if
-    // DATA_LOW_HZ - spacing would otherwise land lower. Must match receiver.
-    //sync_low_freq  = fmaxf(DATA_LOW_HZ - spacing, HW_BAND_LOW_HZ + 500.0f);
-    sync_low_freq = 10000.0;
-    sync_high_freq = DATA_HIGH_HZ + spacing;
-
-    // ---- Harmonic / band sanity checks (same as receiver) ----
-    float min_freq_used = sync_low_freq;
-    float max_freq_used = sync_high_freq;
-    if (max_freq_used >= 3.0f * min_freq_used) {
-        Serial.println("WARNING: tone set may collide with 3rd harmonic of "
-                        "lowest tone -- consider narrowing the band or "
-                        "raising DATA_LOW_HZ.");
-    }
-    if (sync_low_freq < HW_BAND_LOW_HZ || sync_high_freq > HW_BAND_HIGH_HZ) {
-        Serial.println("WARNING: sync tones fall outside HW_BAND_LOW/HIGH_HZ "
-                        "-- widen the HW band or narrow the data band.");
-    }
-
-    // ---- LEDC square-wave output setup ----
-    ledcAttach(SQUARE_OUT_PIN, (uint32_t) sync_low_freq, SQUARE_LEDC_RES_BITS);
-    tone_off();
-
-    Serial.println("==== FSK Transmitter Config ====");
-    //Serial.printf("Data band: %.0f - %.0f Hz, %d tones (%d bits/symbol)\n",
-    //              DATA_LOW_HZ, DATA_HIGH_HZ, NUM_TONES, BITS_PER_SYMBOL);
-    /*for (int i = 0; i < NUM_TONES; i++) {
-        Serial.printf("  tone[%d] = %.0f Hz -> symbol value %u\n",
-                      i, tone_freq[i], gray_value(i));
-    }
-    Serial.printf("Sync tones: %.0f Hz / %.0f Hz\n", sync_low_freq, sync_high_freq);
-    Serial.printf("Symbol period: %u us (%d frames), preamble: %d symbols\n",
-                  SYMBOL_PERIOD_US, SYMBOL_PERIOD_FRAMES, PREAMBLE_SYMBOLS);
-    Serial.printf("Effective data rate: ~%.1f bits/sec\n",
-                  1000000.0f * BITS_PER_SYMBOL / SYMBOL_PERIOD_US);
-    Serial.println("Type a message and press Enter to transmit it.");
-    /*Serial.printf("Press 't' + Enter, then enter a frequency (%.0f-%.0f Hz) "
-                  "to transmit a continuous test tone until the next message.\n",
-                  HW_BAND_LOW_HZ, HW_BAND_HIGH_HZ);
-    Serial.println("=================================");
-}
-
-void loop() {
-    handle_serial_input();
-    delay(2);
-}
-
-
-
 // =====================================================================
 //  M-ARY FSK TRANSMITTER
 //  - Square-wave tone generator on GPIO17 via LEDC (50% duty).
@@ -294,11 +15,11 @@ void loop() {
 #define SQUARE_DUTY         128  // 50% of 2^8 -> clean square wave
 
 // ---------------- Link configuration (MUST MATCH RECEIVER) ----------------
-#define HW_BAND_LOW_HZ      1000.0f
+#define HW_BAND_LOW_HZ      5000.0f
 #define HW_BAND_HIGH_HZ     50000.0f
 
-#define DATA_LOW_HZ         12000.0f
-#define DATA_HIGH_HZ        28000.0f
+#define DATA_LOW_HZ         18000.0f
+#define DATA_HIGH_HZ        25000.0f
 
 #define BITS_PER_SYMBOL     1      // 1-4, must match receiver
 static_assert(BITS_PER_SYMBOL >= 1 && BITS_PER_SYMBOL <= 4,
@@ -520,8 +241,9 @@ void setup() {
     // Sync-low must stay at/above HW_BAND_LOW_HZ (propagation floor) even if
     // DATA_LOW_HZ - spacing would otherwise land lower. Must match receiver.
     //sync_low_freq  = fmaxf(DATA_LOW_HZ - spacing, HW_BAND_LOW_HZ + 500.0f);
-    sync_low_freq = 10000.0;
-    sync_high_freq = DATA_HIGH_HZ + spacing;
+    sync_low_freq = 11000;
+    //sync_high_freq = DATA_HIGH_HZ + spacing;
+    sync_high_freq = 27000;
 
     // ---- Harmonic / band sanity checks (same as receiver) ----
     float min_freq_used = sync_low_freq;
@@ -562,4 +284,4 @@ void setup() {
 void loop() {
     handle_serial_input();
     delay(2);
-}*/
+}

@@ -23,12 +23,12 @@
 // ---------------- Link configuration (tune these) ----------------
 // Overall band your front end / hardware can actually pass cleanly.
 // Used only for the optional spectrum display + a harmonic sanity check.
-#define HW_BAND_LOW_HZ     1000.0f
+#define HW_BAND_LOW_HZ     5000.0f
 #define HW_BAND_HIGH_HZ    50000.0f
 
 // Data band actually used for FSK tones -- a 16 kHz slice inside the HW band.
-#define DATA_LOW_HZ        12000.0f
-#define DATA_HIGH_HZ       28000.0f
+#define DATA_LOW_HZ        18000.0f
+#define DATA_HIGH_HZ       25000.0f
 
 // 1-4 bits per symbol -> 2, 4, 8, or 16 tones. Must match the transmitter.
 #define BITS_PER_SYMBOL    1
@@ -48,14 +48,14 @@ static_assert(BITS_PER_SYMBOL >= 1 && BITS_PER_SYMBOL <= 4,
 // Detection thresholds -- tune against your measured noise floor (~40 dB
 // per your bench testing). Winning tone must clear the noise floor AND
 // beat the runner-up tone by the margin to count as a confident read.
-#define NOISE_FLOOR_DB      42.0f
-#define DETECT_MARGIN_DB    2.0f
+#define NOISE_FLOOR_DB      62.0f
+#define DETECT_MARGIN_DB    8.0f
 
 // Set to 1 to print diagnostic info: a periodic "best sync candidate" line
 // while idle (so you can see raw dB levels even if nothing ever locks), plus
 // every decoded symbol value once a frame is in progress. Turn off once the
 // link is working -- it's chatty and will visibly slow the serial output.
-#define DEBUG_RX            1
+#define DEBUG_RX            0
 #define DEBUG_IDLE_PERIOD_FRAMES  40   // print idle debug every ~200ms
 
 // ---------------- Spectrum display (unchanged from before) ----------------
@@ -87,6 +87,16 @@ static int   sync_low_bin, sync_high_bin;
 
 static float frame_period_ms;
 static int   symbol_period_frames;
+
+static int sync_run_idx = -1;
+static int sync_run_frames = 0;
+static int sync_invalid_frames = 0;
+static int preamble_tone_count = 0;
+static uint32_t sync_run_start_frame = 0;
+
+#define MIN_SYNC_RUN_FRAMES  4
+#define MAX_SYNC_RUN_FRAMES  12
+#define MAX_SYNC_INVALID     2
 
 // ---------------- Receiver state machine ----------------
 enum RxState { RX_IDLE, RX_PREAMBLE, RX_WAIT_START, RX_LENGTH, RX_PAYLOAD, RX_CHECKSUM };
@@ -121,6 +131,22 @@ static inline uint8_t gray_value(int tone_slot) {
     return (uint8_t)(tone_slot ^ (tone_slot >> 1));
 }
 
+
+static float tone_power(int center_bin) {
+    float power = 0.0f;
+
+    for (int offset = -2; offset <= 2; offset++) {
+        int k = center_bin + offset;
+        if (k >= 0 && k <= FFT_SIZE / 2) {
+            power += mag[k] * mag[k];
+        }
+    }
+
+    return power;
+}
+
+
+
 struct Detection { int idx; float db; bool valid; };
 
 // Pick the loudest bin among `count` candidate bins; require it to clear
@@ -128,8 +154,10 @@ struct Detection { int idx; float db; bool valid; };
 static Detection classify(const int *bins, int count) {
     float best_db = -1000.0f, second_db = -1000.0f;
     int best_idx = -1;
+
     for (int i = 0; i < count; i++) {
-        float db = 20.0f * log10f(mag[bins[i]] + 1e-6f);
+        float power = tone_power(bins[i]);
+        float db = 10.0f * log10f(power + 1e-12f);
         if (db > best_db) {
             second_db = best_db;
             best_db = db;
@@ -403,7 +431,7 @@ static void fft_task(void *pvParameters) {
     static uint8_t raw_buf[FRAME_BYTES];
 
     while (true) {
-        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        ulTaskNotifyTake(pdFALSE, portMAX_DELAY);
 
         uint32_t bytes_read = 0;
         esp_err_t ret = adc_continuous_read(adc_handle, raw_buf, FRAME_BYTES, &bytes_read, 0);
@@ -463,8 +491,9 @@ void setup() {
     // DATA_LOW_HZ - spacing would otherwise land lower. Add a small margin so
     // bin-snapping can't drop it back under the floor.
     //sync_low_freq  = fmaxf(DATA_LOW_HZ - spacing, HW_BAND_LOW_HZ + 500.0f);
-    sync_low_freq = 10000.0;
-    sync_high_freq = DATA_HIGH_HZ + spacing;
+    //sync_high_freq = DATA_HIGH_HZ + spacing;
+    sync_low_freq = 11000;
+    sync_high_freq = 27000;
     sync_low_bin  = freq_to_bin(sync_low_freq);
     sync_high_bin = freq_to_bin(sync_high_freq);
 

@@ -14,7 +14,7 @@
             "name": "PIO Debug",
             "executable": "/home/jkinsing/TurtleSubmersibles/CommTxTest/.pio/build/upesy_wroom/firmware.elf",
             "projectEnvName": "upesy_wroom",
-            "toolchainBinDir": "/home/jkinsing/.platformio/packages/toolchain-xtensa-esp-elf/bin",
+            "toolchainBinDir": "/opt/platformio/packages/toolchain-xtensa-esp-elf/bin",
             "internalConsoleOptions": "openOnSessionStart",
             "preLaunchTask": {
                 "type": "PlatformIO",
@@ -27,7 +27,7 @@
             "name": "PIO Debug (skip Pre-Debug)",
             "executable": "/home/jkinsing/TurtleSubmersibles/CommTxTest/.pio/build/upesy_wroom/firmware.elf",
             "projectEnvName": "upesy_wroom",
-            "toolchainBinDir": "/home/jkinsing/.platformio/packages/toolchain-xtensa-esp-elf/bin",
+            "toolchainBinDir": "/opt/platformio/packages/toolchain-xtensa-esp-elf/bin",
             "internalConsoleOptions": "openOnSessionStart"
         },
         {
@@ -36,7 +36,7 @@
             "name": "PIO Debug (without uploading)",
             "executable": "/home/jkinsing/TurtleSubmersibles/CommTxTest/.pio/build/upesy_wroom/firmware.elf",
             "projectEnvName": "upesy_wroom",
-            "toolchainBinDir": "/home/jkinsing/.platformio/packages/toolchain-xtensa-esp-elf/bin",
+            "toolchainBinDir": "/opt/platformio/packages/toolchain-xtensa-esp-elf/bin",
             "internalConsoleOptions": "openOnSessionStart",
             "loadMode": "manual"
         }
