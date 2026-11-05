@@ -2,7 +2,7 @@ import time
 from pathlib import Path
 from picamera2 import Picamera2  # Fixed: Imported correct library name
 
-OUT = Path("dataset/welcomeArducam")
+OUT = Path("dataset/waydownwego")
 OUT.mkdir(parents=True, exist_ok=True)
 
 N = 30          # total pictures

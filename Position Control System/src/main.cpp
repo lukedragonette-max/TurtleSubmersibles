@@ -98,78 +98,78 @@ void setup() {
   imu.init();
 }
 
-void loop() {
+void loop(){
   // put your main code here, to run repeatedly:
   // First, check for commands from the raspberry pi serial interface
   // TODO: Implement raspberry pi serial interface
   // Second, read all the sensors to get the current state
-  imu.read_angles(angles);
-  sensor1.readSensor(distance_mm[0], 50);
-  if (sensor2.readSensor(distance_mm[1], 50) &&  sensor3.readSensor(distance_mm[2], 50))
-  {
-    printInfo();
-  }
-  
-  yaw = angles[0];
-  pitch = angles[1];
-  roll = angles[2];
-  X = distance_mm[0];
-  Y = distance_mm[1];
-  Z = distance_mm[2];
 
-  // Compute the errors
-  errorX = setX - X;
-  errorY = setY - Y;
-  errorZ = setZ - Z;
-  errorYaw = setYaw - yaw;
-  errorPitch = setPitch - pitch;
-  errorRoll = setRoll - roll;
-
-
-  
-  // Third, use the PID controller to determine how to actuate the motors
-  // to move closer to desired state
-  
-  if (start == 1){
-    zintegral = 0;
-    start = 0;
-  }
-  
-  // if (stage == 1){
-    zspeed = calculatePI(errorZ, &zintegral, 0,0,1.0);
-<<<<<<< HEAD
-    Serial.print(zspeed);
-  // } 
-=======
-    //Serial.print(zspeed);
-  // }
-  
-  // Third, use the PID controller to determine how to actuate the motors
-  // to move closer to desired state
-  
->>>>>>> 34d25ef (Small changes to motor control code)
-  
-  
-  if (errorZ < 0) {
-    // Move down
-    int pwm = (int) abs(errorZ*kp);
-    if (pwm > 255) {
-      pwm = 255;
+  while(1){ // replace with some sort of on thresholds being met
+    imu.read_angles(angles);
+    sensor1.readSensor(distance_mm[0], 50);
+    if (sensor2.readSensor(distance_mm[1], 50) &&  sensor3.readSensor(distance_mm[2], 50))
+    {
+      printInfo();
     }
-    motor1.forward(pwm);
-    motor2.forward(pwm);
-  }
-  
+    
+    yaw = angles[0];
+    pitch = angles[1];
+    roll = angles[2];
+    X = distance_mm[0];
+    Y = distance_mm[1];
+    Z = distance_mm[2];
 
-  
-  /*motor4.forward(255);
-  delay(1000);
-  motor4.stop();
-  delay(1000);
-  motor4.backward(255);
-  delay(1000);
-  motor4.stop();
-  delay(1000);*/
+    // Compute the errors
+    errorX = setX - X;
+    errorY = setY - Y;
+    errorZ = setZ - Z;
+    errorYaw = setYaw - yaw;
+    errorPitch = setPitch - pitch;
+    errorRoll = setRoll - roll;
+
+
+    
+    // Third, use the PID controller to determine how to actuate the motors
+    // to move closer to desired state
+    
+    if (start == 1){
+      zintegral = 0;
+      start = 0;
+    }
+    
+    // if (stage == 1){
+      zspeed = calculatePI(errorZ, &zintegral, 0,0,1.0);
+      Serial.print(zspeed);
+    // } 
+      //Serial.print(zspeed);
+    // }
+    
+    // Third, use the PID controller to determine how to actuate the motors
+    // to move closer to desired state
+    
+    
+    
+    if (errorZ < 0) {
+      // Move down
+      int pwm = (int) abs(errorZ*kp);
+      if (pwm > 255) {
+        pwm = 255;
+      }
+      motor1.forward(pwm);
+      motor2.forward(pwm);
+    }
+    
+
+    
+    /*motor4.forward(255);
+    delay(1000);
+    motor4.stop();
+    delay(1000);
+    motor4.backward(255);
+    delay(1000);
+    motor4.stop();
+    delay(1000);*/
+  }
 }
 
 // put function definitions here:
@@ -299,6 +299,38 @@ void sub_down(uint8_t speed) {
     motor1.stop();
     motor2.stop();
   }
+}
+
+void sub_translate_right(uint8_t speed){ // in case have to directly oppose a change in y. Likely to be very weak
+  if (speed > 100){
+    speed = 100;
+    motor1.forward(speed);
+    motor2.backward(speed);
+  }
+  else if (speed <= 0){
+    motor1.stop();
+    motor2.stop();
+  }
+}
+
+void sub_shimmy_right(uint8_t speed){ //general way to go right by turning right, going forward, turning left
+
+}
+
+void sub_translate_left (uint8_t speed){ //in case have to directly oppose change in y. Likely to be very weak.
+  if (speed > 100){
+    speed = 100;
+    motor1.backward(speed);
+    motor2.forward(speed);
+  }
+  else if (speed <= 0){
+    motor1.stop();
+    motor2.stop();
+  }
+}
+
+void sub_shimmy_left (uint8_t speed){ //general way to go left by turning left, going forward, turning right
+
 }
 
 void sub_stop() {
