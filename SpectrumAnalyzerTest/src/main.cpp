@@ -240,7 +240,7 @@ static void fft_task(void *pvParameters) {
 }
 
 void setup() {
-    Serial.begin(921600);
+    Serial.begin(115200);
     delay(500);
 
     bin_low  = (int)roundf(FREQ_BAND_LOW_HZ  * FFT_SIZE / SAMPLE_RATE_HZ);
