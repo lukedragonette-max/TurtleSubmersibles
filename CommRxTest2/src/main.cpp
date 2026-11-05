@@ -3,22 +3,19 @@
 #include "esp_dsp.h"
 
 // =====================================================================
-//  4-FSK RECEIVER: TWO BITS PER SYMBOL
+// FLEXIBLE M-FSK RECEIVER
 //
-//  GPIO34 / ADC1 receives the biased analog signal. The receiver classifies
-//  one of four tones. A tone change emits a new 2-bit symbol; if no tone
-//  change occurs before the symbol deadline, the current symbol is repeated.
+// Set BITS_PER_SYMBOL from 1 through 4. The first NUM_TONES entries in
+// TONE_FREQ_HZ are used, where NUM_TONES = 2^BITS_PER_SYMBOL.
 //
-//  No preamble is used. This is therefore a timed test receiver, not a
-//  self-synchronizing packet receiver.
+// Tone slots are Gray decoded:
+//   tone_slot -> symbol value = tone_slot ^ (tone_slot >> 1)
 //
-//  Serial commands:
-//      p 0011111001100101   set repeating BER pattern and acquire phase
-//      r                    print BER report
-//      c                    clear BER counters, keep pattern
+// No preamble is used. The receiver emits the detected tone once when it
+// changes and repeats the current tone at each symbol deadline when there
+// is no edge. This preserves the existing edge-based test architecture.
 // =====================================================================
 
-// ---------------- ADC / FFT ----------------
 #define ADC_CHANNEL       ADC_CHANNEL_6
 #define ADC_UNIT_USED     ADC_UNIT_1
 #define SAMPLE_RATE_HZ    200000
@@ -26,28 +23,45 @@
 #define FRAMES_IN_RING    8
 #define FRAME_BYTES       (FFT_SIZE * SOC_ADC_DIGI_RESULT_BYTES)
 
-// ---------------- Link configuration ----------------
-static const float TONE_FREQ_HZ[4] = {
-    18164.0f,
-    20833.0f,
-    22917.0f,
-    25000.0f
+#define BITS_PER_SYMBOL 2
+static_assert(BITS_PER_SYMBOL >= 1 && BITS_PER_SYMBOL <= 4,
+              "BITS_PER_SYMBOL must be 1..4");
+
+constexpr int NUM_TONES = 1 << BITS_PER_SYMBOL;
+
+// Must exactly match the transmitter, in increasing-frequency order.
+static const float TONE_FREQ_HZ[16] = {
+    18164.0f,  // tone 0
+    20833.0f,  // tone 1
+    22917.0f,  // tone 2
+    25000.0f,  // tone 3
+    27000.0f,  // tone 4
+    29000.0f,  // tone 5
+    31000.0f,  // tone 6
+    33000.0f,  // tone 7
+    35000.0f,  // tone 8
+    37000.0f,  // tone 9
+    39000.0f,  // tone 10
+    41000.0f,  // tone 11
+    43000.0f,  // tone 12
+    45000.0f,  // tone 13
+    47000.0f,  // tone 14
+    49000.0f   // tone 15
 };
 
-#define NUM_TONES             4
-#define SEARCH_BINS           3
-#define SYMBOL_RATE_HZ        75
-#define SYMBOL_PERIOD_US      (1000000UL / SYMBOL_RATE_HZ)
+#define SYMBOL_RATE_HZ         75
+#define SYMBOL_PERIOD_US       (1000000UL / SYMBOL_RATE_HZ)
 #define REQUIRED_STABLE_FRAMES 1
-#define MIN_TONE_DB           48.0f
-#define MIN_MARGIN_DB         3.0f
-#define EDGE_GUARD_US         3000UL
+#define SEARCH_BINS            3
+#define MIN_TONE_DB            48.0f
+#define MIN_MARGIN_DB          3.0f
+#define EDGE_GUARD_US          3000UL
 
 // ---------------- BER ----------------
-#define MAX_EXPECTED_PATTERN  256
-#define BER_ACQUISITION_PERIODS 3
-#define BER_REPORT_INTERVAL_BITS 0
-#define PRINT_BER_MISMATCHES 0
+#define MAX_EXPECTED_PATTERN       256
+#define BER_ACQUISITION_PERIODS    3
+#define BER_REPORT_INTERVAL_BITS   0
+#define PRINT_BER_MISMATCHES       0
 
 static adc_continuous_handle_t adc_handle = nullptr;
 static TaskHandle_t fft_task_handle = nullptr;
@@ -58,7 +72,6 @@ static float samples[FFT_SIZE];
 static float magnitude[FFT_SIZE / 2 + 1];
 static int tone_bin[NUM_TONES];
 
-// ---------------- Tone tracking ----------------
 static int current_tone = -1;
 static int candidate_tone = -1;
 static int candidate_count = 0;
@@ -66,22 +79,23 @@ static bool transition_pending = false;
 
 static uint32_t next_repeat_us = 0;
 static bool repeat_timer_armed = false;
-static uint8_t last_symbol_value = 0;
 static bool have_symbol = false;
 
-static uint8_t bits_on_line = 0;
-
-// ---------------- BER state ----------------
 static char expected_pattern[MAX_EXPECTED_PATTERN + 1] = "";
 static size_t expected_length = 0;
 static size_t expected_index = 0;
 static bool ber_enabled = false;
 static bool ber_acquired = false;
+static bool print_received_bits = true;
 static uint64_t ber_total_bits = 0;
 static uint64_t ber_error_bits = 0;
 static uint64_t ber_reported_bits = 0;
 static uint8_t acquisition_buffer[MAX_EXPECTED_PATTERN * BER_ACQUISITION_PERIODS];
 static size_t acquisition_count = 0;
+
+static uint8_t gray_value(uint8_t tone_slot) {
+    return (uint8_t)(tone_slot ^ (tone_slot >> 1));
+}
 
 static inline bool time_reached(uint32_t now, uint32_t deadline) {
     return (int32_t)(now - deadline) >= 0;
@@ -113,7 +127,6 @@ static void print_ber_report() {
                   ber, 100.0 * ber);
 }
 
-// Called once for each decoded bit, MSB first within each 2-bit symbol.
 static void compare_bit(uint8_t bit) {
     if (!ber_enabled || expected_length == 0) return;
 
@@ -124,7 +137,6 @@ static void compare_bit(uint8_t bit) {
         if (acquisition_count < acquisition_length) {
             acquisition_buffer[acquisition_count++] = bit;
         }
-
         if (acquisition_count < acquisition_length) return;
 
         size_t best_phase = 0;
@@ -148,18 +160,7 @@ static void compare_bit(uint8_t bit) {
         acquisition_count = 0;
 
         Serial.printf("BER aligned: phase=%u, acquisition errors=%u\n",
-                      (unsigned)best_phase,
-                      (unsigned)best_errors);
-        Serial.print("BER received: ");
-        for (size_t i = 0; i < acquisition_length; i++) {
-            Serial.print(acquisition_buffer[i]);
-        }
-        Serial.println();
-        Serial.print("BER expected: ");
-        for (size_t i = 0; i < acquisition_length; i++) {
-            Serial.print(expected_pattern[(best_phase + i) % expected_length]);
-        }
-        Serial.println();
+                      (unsigned)best_phase, (unsigned)best_errors);
         return;
     }
 
@@ -187,25 +188,23 @@ static void compare_bit(uint8_t bit) {
 }
 
 static void emit_bit(uint8_t bit) {
-    Serial.print(bit ? '1' : '0');
-    bits_on_line++;
-    if (bits_on_line >= 8) {
-        Serial.println();
-        bits_on_line = 0;
+    if (print_received_bits) {
+        Serial.print(bit ? '1' : '0');
     }
     compare_bit(bit);
 }
 
-static void emit_symbol(uint8_t tone) {
-    // Gray mapping: tone 0=00, tone 1=01, tone 2=11, tone 3=10.
-    static const uint8_t tone_to_pair[NUM_TONES] = {
-        0b00, 0b01, 0b11, 0b10
-    };
+static void emit_symbol(uint8_t tone_slot) {
+    uint8_t symbol = gray_value(tone_slot);
 
-    uint8_t pair = tone_to_pair[tone];
-    emit_bit((pair >> 1) & 1);
-    emit_bit(pair & 1);
-    last_symbol_value = pair;
+    // Emit most-significant bit first, matching the transmitter.
+    for (int shift = BITS_PER_SYMBOL - 1; shift >= 0; shift--) {
+        emit_bit((symbol >> shift) & 1U);
+    }
+
+    if (print_received_bits) {
+        Serial.print(' ');  // visual separator between symbols
+    }
     have_symbol = true;
 }
 
@@ -221,19 +220,18 @@ static float tone_power(int center_bin) {
 }
 
 static int classify_tone() {
-    float powers[NUM_TONES];
     float best = -1.0f;
     float second = -1.0f;
     int best_tone = -1;
 
     for (int i = 0; i < NUM_TONES; i++) {
-        powers[i] = tone_power(tone_bin[i]);
-        if (powers[i] > best) {
+        float power = tone_power(tone_bin[i]);
+        if (power > best) {
             second = best;
-            best = powers[i];
+            best = power;
             best_tone = i;
-        } else if (powers[i] > second) {
-            second = powers[i];
+        } else if (power > second) {
+            second = power;
         }
     }
 
@@ -255,11 +253,10 @@ static void service_repeat_timer() {
     uint32_t now = micros();
     if (!time_reached(now, next_repeat_us + EDGE_GUARD_US)) return;
 
-    // No edge arrived: repeat the last absolute tone/symbol.
     emit_symbol(current_tone);
     next_repeat_us += SYMBOL_PERIOD_US;
 
-    // Never print a burst of catch-up symbols if processing was delayed.
+    // Never emit a burst of catch-up symbols.
     if (time_reached(now, next_repeat_us + EDGE_GUARD_US)) {
         next_repeat_us = now + SYMBOL_PERIOD_US;
     }
@@ -302,7 +299,6 @@ static void process_classified_tone(int detected_tone) {
     current_tone = candidate_tone;
     candidate_tone = -1;
     candidate_count = 0;
-
     emit_symbol(current_tone);
     next_repeat_us = micros() + SYMBOL_PERIOD_US;
     repeat_timer_armed = true;
@@ -388,9 +384,7 @@ static void adc_init() {
 static void fft_task(void *parameter) {
     while (true) {
         ulTaskNotifyTake(pdFALSE, portMAX_DELAY);
-        while (process_one_frame()) {
-            taskYIELD();
-        }
+        while (process_one_frame()) taskYIELD();
     }
 }
 
@@ -400,7 +394,6 @@ static void handle_serial_commands() {
 
     while (Serial.available() > 0) {
         char c = (char)Serial.read();
-
         if (c != '\n' && c != '\r') {
             if (length < sizeof(line) - 1) line[length++] = c;
             continue;
@@ -409,14 +402,21 @@ static void handle_serial_commands() {
         if (length == 0) continue;
         line[length] = '\0';
 
-        if (line[0] == 'p' || line[0] == 'P') {
-            size_t start = 1;
+        // Accept commands with optional leading whitespace.
+        size_t command_start = 0;
+        while (line[command_start] == ' ' || line[command_start] == '\t') {
+            command_start++;
+        }
+        char command = line[command_start];
+
+        if (command == 'p' || command == 'P') {
+            size_t start = command_start + 1;
             while (line[start] == ' ' || line[start] == '\t') start++;
 
             size_t n = 0;
             bool valid = true;
             for (size_t i = start; line[i] != '\0'; i++) {
-                if (line[i] != '0' && line[i] != '1' ||
+                if ((line[i] != '0' && line[i] != '1') ||
                     n >= MAX_EXPECTED_PATTERN) {
                     valid = false;
                     break;
@@ -424,7 +424,7 @@ static void handle_serial_commands() {
                 expected_pattern[n++] = line[i];
             }
 
-            if (valid && n > 0 && (n % 2) == 0) {
+            if (valid && n > 0 && (n % BITS_PER_SYMBOL) == 0) {
                 expected_pattern[n] = '\0';
                 expected_length = n;
                 ber_enabled = true;
@@ -432,15 +432,29 @@ static void handle_serial_commands() {
                 Serial.printf("BER pattern set (%u bits): %s\n",
                               (unsigned)n, expected_pattern);
             } else {
-                Serial.println("Usage: p <even-length bit pattern>");
+                Serial.printf("Usage: p <pattern length divisible by %d>\n",
+                              BITS_PER_SYMBOL);
             }
-        } else if (line[0] == 'r' || line[0] == 'R') {
+        } else if (command == 'r' || command == 'R') {
             print_ber_report();
-        } else if (line[0] == 'c' || line[0] == 'C') {
+        } else if (command == 'c' || command == 'C') {
             reset_ber_counters();
             Serial.println("BER counters cleared");
+        } else if (command == 'b' || command == 'B') {
+            print_received_bits = !print_received_bits;
+            Serial.printf("Received-bit printing %s\n",
+                          print_received_bits ? "ON" : "OFF");
+        } else if (command == 'h' || command == 'H' || command == '?') {
+            Serial.println();
+            Serial.println("Commands:");
+            Serial.printf("  p <bits>  Set BER pattern; length divisible by %d\n",
+                          BITS_PER_SYMBOL);
+            Serial.println("  r         Print BER report");
+            Serial.println("  c         Clear BER counters and reacquire");
+            Serial.println("  b         Toggle received-bit printing");
+            Serial.println("  h or ?    Show this help");
         } else {
-            Serial.println("Commands: p <even bit pattern>, r = report, c = clear");
+            Serial.println("Unknown command. Type h for help.");
         }
 
         length = 0;
@@ -455,17 +469,26 @@ void setup() {
         tone_bin[i] = freq_to_bin(TONE_FREQ_HZ[i]);
     }
 
-    Serial.println("==== 4-FSK 2-bit receiver ====");
+    Serial.println("==== Flexible M-FSK receiver ====");
+    Serial.printf("Bits/symbol: %d, tones: %d\n",
+                  BITS_PER_SYMBOL, NUM_TONES);
     Serial.printf("FFT: %d samples, %.2f ms/frame\n",
                   FFT_SIZE, 1000.0f * FFT_SIZE / SAMPLE_RATE_HZ);
     Serial.printf("Symbol rate: %d symbols/s, period: %lu us\n",
                   SYMBOL_RATE_HZ, (unsigned long)SYMBOL_PERIOD_US);
-    Serial.println("Mapping: tone0=00, tone1=01, tone2=11, tone3=10");
+
     for (int i = 0; i < NUM_TONES; i++) {
-        Serial.printf("tone[%d] = %.1f Hz, bin %d\n",
-                      i, TONE_FREQ_HZ[i], tone_bin[i]);
+        Serial.printf("tone[%d] = %.1f Hz, bin %d, symbol value %u\n",
+                      i, TONE_FREQ_HZ[i], tone_bin[i], gray_value(i));
     }
-    Serial.println("Commands: p <even bit pattern>, r = report, c = clear");
+
+    Serial.println("Commands:");
+    Serial.printf("  p <bits>  Set BER pattern; length divisible by %d\n",
+                  BITS_PER_SYMBOL);
+    Serial.println("  r         Print BER report");
+    Serial.println("  c         Clear BER counters and reacquire");
+    Serial.println("  b         Toggle received-bit printing");
+    Serial.println("  h or ?    Show this help");
     Serial.println("Waiting for a tone; no preamble is used.");
 
     ESP_ERROR_CHECK(dsps_fft2r_init_fc32(nullptr, FFT_SIZE));
@@ -479,5 +502,5 @@ void setup() {
 
 void loop() {
     handle_serial_commands();
-    delay(100);
+    delay(1);
 }
