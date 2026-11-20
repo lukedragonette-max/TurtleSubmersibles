@@ -1,163 +1,52 @@
 #include <Arduino.h>
 
-/*
-  Single IP68 ultrasonic sensor test
-
-  Sensor TX -> ESP32 GPIO16
-  Sensor RX -> ESP32 GPIO4
-  Sensor GND -> ESP32 GND
-
-  Test only ONE sensor at a time. Do not connect multiple sensor TX lines
-  together on GPIO16 unless you use a UART multiplexer.
-*/
-
-#define RXD2 16
-#define TXD2 4
-#define TRIGGER_BYTE 0x55
+#define SENSOR_RX 16
+#define SENSOR_TX 4
 
 HardwareSerial SensorSerial(2);
-
-const unsigned long triggerInterval = 150;
-const unsigned long printInterval = 250;
-
-unsigned long lastTrigger = 0;
-unsigned long lastPrint = 0;
-
-uint8_t buf[4] = {0, 0, 0, 0};
-uint8_t idx = 0;
-
-unsigned long totalBytes = 0;
-unsigned long validFrames = 0;
-unsigned long badFrames = 0;
-unsigned long incompleteResponses = 0;
-
-uint8_t lastByte = 0;
-uint8_t lastFrame[4] = {0, 0, 0, 0};
-uint16_t lastDistanceMm = 0;
-bool haveValidDistance = false;
-bool responsePending = false;
-
-void resetFrameParser() {
-  idx = 0;
-}
-
-void processByte(uint8_t value) {
-  totalBytes++;
-  lastByte = value;
-
-  if (idx == 0) {
-    if (value == 0xFF) {
-      buf[0] = value;
-      idx = 1;
-    }
-    return;
-  }
-
-  buf[idx++] = value;
-
-  if (idx < 4) {
-    return;
-  }
-
-  uint8_t expectedChecksum =
-      (uint8_t)(buf[0] + buf[1] + buf[2]);
-
-  if (buf[3] == expectedChecksum) {
-    memcpy(lastFrame, buf, sizeof(lastFrame));
-
-    lastDistanceMm =
-        ((uint16_t)buf[1] << 8) | buf[2];
-
-    haveValidDistance = true;
-    validFrames++;
-    responsePending = false;
-    resetFrameParser();
-    return;
-  }
-
-  badFrames++;
-
-  // Preserve a possible 0xFF inside the failed candidate.
-  idx = 0;
-  for (uint8_t i = 1; i < 4; i++) {
-    if (buf[i] == 0xFF) {
-      buf[0] = 0xFF;
-      idx = 1;
-      break;
-    }
-  }
-}
-
-void printStatus() {
-  Serial.printf(
-      "RX=%lu | Last=0x%02X | Frame=%02X %02X %02X %02X | "
-      "Valid=%lu | Bad=%lu | Incomplete=%lu | ",
-      totalBytes,
-      lastByte,
-      lastFrame[0],
-      lastFrame[1],
-      lastFrame[2],
-      lastFrame[3],
-      validFrames,
-      badFrames,
-      incompleteResponses);
-
-  if (haveValidDistance) {
-    Serial.printf(
-        "Distance=%u mm (%.1f cm)\n",
-        lastDistanceMm,
-        lastDistanceMm / 10.0f);
-  } else {
-    Serial.println("Distance=none yet");
-  }
-}
 
 void setup() {
   Serial.begin(115200);
   delay(500);
 
-  // Hardware UART2: RX on GPIO16, TX on GPIO4.
-  SensorSerial.begin(115200, SERIAL_8N1, RXD2, TXD2);
+  // No internal pull-up or pull-down
+  pinMode(SENSOR_RX, INPUT);
 
-  Serial.println();
-  Serial.println("Single ultrasonic sensor UART test");
-  Serial.println("Sensor TX -> GPIO16, Sensor RX -> GPIO4");
+  SensorSerial.begin(
+    115200,
+    SERIAL_8N1,
+    SENSOR_RX,
+    SENSOR_TX
+  );
+
+  delay(1000);
+
+  // Discard startup garbage
+  while (SensorSerial.available()) {
+    SensorSerial.read();
+  }
+
+  Serial.println("UART initialized");
 }
 
 void loop() {
-  unsigned long now = millis();
+  static uint32_t lastPrint = 0;
 
-  // Always drain the UART first so incoming bytes are not lost.
-  while (SensorSerial.available() > 0) {
-    processByte((uint8_t)SensorSerial.read());
+  while (SensorSerial.available()) {
+    uint8_t b = SensorSerial.read();
+    Serial.printf("RX: %02X\n", b);
   }
 
-  // Send one trigger at a time.
-  if (now - lastTrigger >= triggerInterval) {
-    lastTrigger = now;
+  if (millis() - lastPrint >= 500) {
+    lastPrint = millis();
 
-    SensorSerial.write(TRIGGER_BYTE);
+    Serial.printf(
+      "GPIO16 level=%d, UART bytes available=%d\n",
+      digitalRead(SENSOR_RX),
+      SensorSerial.available()
+    );
+
+    SensorSerial.write(0x55);
     SensorSerial.flush();
-    responsePending = true;
-  }
-
-  // If a partial frame remains too long, discard it and resynchronize.
-  static unsigned long partialFrameStarted = 0;
-
-  if (idx != 0 && partialFrameStarted == 0) {
-    partialFrameStarted = now;
-  }
-
-  if (idx == 0) {
-    partialFrameStarted = 0;
-  } else if (now - partialFrameStarted > 30) {
-    incompleteResponses++;
-    resetFrameParser();
-    partialFrameStarted = 0;
-  }
-
-  if (now - lastPrint >= printInterval) {
-    lastPrint = now;
-    printStatus();
   }
 }
