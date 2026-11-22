@@ -1,11 +1,35 @@
 #include <Arduino.h>
 
-#define SENSOR_RX 16
-#define SENSOR_TX 4
+/*
+  Single IP68 ultrasonic sensor test
+
+  Sensor TX -> ESP32 GPIO16
+  Sensor RX -> ESP32 GPIO4
+  Sensor GND -> ESP32 GND
+
+  Test only ONE sensor at a time. Do not connect multiple sensor TX lines
+  together on GPIO16 unless you use a UART multiplexer.
+*/
+
+#define RXD2 16
+#define TXD2 2
+#define TRIGGER_BYTE 0x55
 
 HardwareSerial SensorSerial(2);
 
 void setup() {
+  pinMode(0, OUTPUT);
+  pinMode(2, OUTPUT);
+  pinMode(4, OUTPUT);
+
+  digitalWrite(0, HIGH);
+  digitalWrite(2, HIGH);
+  digitalWrite(4, HIGH);
+
+  delay(500);
+
+  pinMode(RXD2, INPUT);
+  delay(100);
   Serial.begin(115200);
   delay(500);
 
