@@ -16,6 +16,8 @@ IMU::IMU(uint8_t _interval)
 void IMU::init() {
     Serial.println("IMU init called");
     delay(5);
+    Wire.begin(); //gemini said to add this and works way better now (ACC was all zeroes beforehand)
+    delay(5);
     sixDOF.init(); // Initialize accelerometer
     delay(5);
     Serial.println("Six DOF initialized");
@@ -44,6 +46,7 @@ void IMU::read_raw_angles(int * angles) {
 }
 
 void IMU::printYawPitchRoll(float * angles) {
+    // sixDOF.getYawPitchRoll(angles); //Luke added this out of curiosity
     Serial.print("Yaw:");
     //sprintf(buffer, "%05d", angles[0]);
     Serial.print(angles[0], 5);

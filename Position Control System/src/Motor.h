@@ -27,6 +27,7 @@ class Motor {
 
         // Constructor
         Motor(uint8_t enable_pin, uint8_t in1, uint8_t in2, uint8_t channel);
+        void begin();
         void forward(uint8_t pwm);
         void backward(uint8_t pwm);
         void stop();

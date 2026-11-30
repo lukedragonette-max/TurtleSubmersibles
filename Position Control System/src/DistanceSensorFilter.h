@@ -7,11 +7,12 @@
 class DistanceSensorFilter { //ping "size" times before using
     private:
         uint8_t size;
-        uint16_t readings[5]; // Added missing semicolon
+        uint16_t readings[5];
         uint8_t curr = 0;
 
     public:
         DistanceSensorFilter(uint8_t size);
-        int addReadingGetAverage(uint16_t reading);
+        void addReading(uint16_t reading);
+        float getAverage();
     }; 
 #endif

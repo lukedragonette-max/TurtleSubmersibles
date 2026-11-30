@@ -2,60 +2,64 @@ import time
 import serial
 import sys
 
-# Standard USB serial port targets for an ESP32 connected to a Pi
-# We will check both common names automatically
 POSSIBLE_PORTS = ['/dev/ttyUSB0', '/dev/ttyACM0', '/dev/ttyUSB1']
 BAUD_RATE = 115200
-
 ser = None
 
-# Automatically find which port the ESP32 grabbed
+# Find the ESP32 port
 for port in POSSIBLE_PORTS:
     try:
-        ser = serial.Serial(port, BAUD_RATE, timeout=2)
+        ser = serial.Serial(port, BAUD_RATE, timeout=1)
         print(f"Connected successfully to ESP32 on port: {port}")
         break
     except (serial.SerialException, FileNotFoundError):
         continue
 
 if not ser:
-    print("Error: Could not find the ESP32 on any expected USB port.")
-    print("Check your physical connection or run 'ls /dev/tty*' to find it.")
+    print("Error: Could not find the ESP32.")
     sys.exit(1)
 
-# Allow the ESP32 a moment to boot/reset after the connection opens
 time.sleep(2)
 ser.reset_input_buffer()
 
-print("Starting transmission loop. Press Ctrl+C to stop.\n")
+print("\n=== Interactive Serial Test ===")
+print("Type a message or hit a key, then press ENTER to send.")
+print("Type 'exit' to quit.\n")
 
-counter = 0
 try:
     while True:
-        # Construct a simple payload string
-        payload = f"Ping {counter}\n"
-        print(f"Pi Sending: {payload.strip()}")
+        # Prompt the user for input
+        user_input = input("You type: ")
         
-        # Send to ESP32 (must be encoded to bytes)
+        if user_input.strip().lower() == 'exit':
+            break
+            
+        if not user_input:
+            continue
+
+        # Append a newline character so the ESP32 knows the line ended
+        payload = user_input + "\n"
+        
+        # Send data to ESP32
         ser.write(payload.encode('utf-8'))
         
-        # Wait a brief moment for the ESP32 to compute and respond
-        time.sleep(0.1)
+        # Give the ESP32 a brief moment to process and reply
+        time.sleep(0.05)
         
         # Read the echo response back from the ESP32
         if ser.in_waiting > 0:
-            response = ser.readline().decode('utf-8').strip()
-            print(f"Pi Received: {response}")
+            # while(True):
+            # while(ser.in_waiting > 0):
+                response = ser.readline().decode('utf-8', errors='replace').strip()
+                print(f"Pi Received: {response}")
         else:
             print("Pi Received: No response back from ESP32.")
             
         print("-" * 30)
-        counter += 1
-        time.sleep(2) # Send a ping every 2 seconds
 
 except KeyboardInterrupt:
-    print("\nStopping script...")
+    pass
 finally:
     if ser:
         ser.close()
-        print("Serial port closed cleanly.")
+        print("\nSerial port closed cleanly.")
