@@ -48,7 +48,7 @@ try:
         
         # Read the echo response back from the ESP32
         if ser.in_waiting > 0:
-            # while(True):
+            while(True):
             # while(ser.in_waiting > 0):
                 response = ser.readline().decode('utf-8', errors='replace').strip()
                 print(f"Pi Received: {response}")

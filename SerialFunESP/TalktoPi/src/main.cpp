@@ -2,7 +2,7 @@
 #include "../../../Position Control System/src/Motor.h"
 #include "../../../Position Control System/src/IMU.h"
 #include "../../../Position Control System/lib/FreeSixIMU/FreeSixIMU.h"
-#include "../../../Position Control System/src/DistanceSensor.h"
+#include "DistanceSensor.h"
 #include "../../../Position Control System/src/DistanceSensorFilter.h"
 #include "../../../Position Control System/src/PID.h"
 #include "SoftwareSerial.h"
@@ -10,7 +10,7 @@
 #include <string>
 // #include "../../../Position Control System/src/Motor.cpp"
 
-void moveZ(u_int16_t target);
+// void moveZ(u_int16_t target);
 
 // Built-in LED pin for visual confirmation (usually GPIO 2 on most ESP32s)
 const int LED_PIN = 2; 
@@ -34,9 +34,9 @@ int rawAngles[3];
 int imuFilterIndex = 0;
 
 const int numSensors = 3;
-DistanceSensor sensor1(16, 0, 1);  // Not hooked up yet, need to cannibalize one more
+DistanceSensor sensor1(16, 0, 1);  // Not hooked up yet, need to cannibalize one more // side sensors
 DistanceSensor sensor2(16, 4, 2);  
-DistanceSensor sensor3(16, 15, 3); 
+DistanceSensor sensor3(16, 2, 3); 
 uint16_t distance_mm[numSensors] = {0, 0, 0};
 DistanceSensorFilter dsfilter1(5);
 DistanceSensorFilter dsfilter2(5);
@@ -95,9 +95,9 @@ void loop() {
         // else{
         //     motor3.forward(240);
         // }
-        if ((intdata >= 1000 + MIN_PWM_THRESHOLD) && (intdata <= 1255)){
-            motor1.forward(intdata % 1000);
-        }
+        // if ((intdata >= 1000 + MIN_PWM_THRESHOLD) && (intdata <= 1255)){
+        //     motor1.forward(intdata % 1000);
+        // }
 
         // if (dataFromPi.equals("1")){
         //     motor1.forward(250);
@@ -109,10 +109,10 @@ void loop() {
             motor4.forward(255);
         }
 
-        if(dataFromPi.substring(5).equals("moveZ")){ //to run moveZ, sendmoveZ###
-            delay(10000); //give us a chance to submerge the dang thing
-            moveZ(dataFromPi.substring(5).toInt()); //first 5 letters are the moveZ command, anything after that better be numbers
-        }
+        // if(dataFromPi.substring(5).equals("moveZ")){ //to run moveZ, sendmoveZ###
+        //     delay(10000); //give us a chance to submerge the dang thing
+        //     moveZ(dataFromPi.substring(5).toInt()); //first 5 letters are the moveZ command, anything after that better be numbers
+        // }
 
         if(dataFromPi.equals("l")){//I think 2 is front left, 4 is front right
             motor2.forward(250);
@@ -166,19 +166,47 @@ void loop() {
         }
 
         if (dataFromPi.equals("ds1")){
-            sensor1.readSensor(dist1);
-            Serial.print(dist1);
+            Serial.print("testing ds 1 ");
+            for (int i = 0; i<100; i++){
+                bool s = sensor1.readSensor(dist1, 0);
+                if (s){
+                    Serial.print(dist1);
+                }
+                else{
+                    Serial.print(" read failed");
+                }
+                delay(10);
+            }
         }
 
         if (dataFromPi.equals("ds2")){
-            sensor1.readSensor(dist2);
-            Serial.print(dist2);
-
+            Serial.print("testing ds2 ");
+            for (int i = 0; i<100; i++){
+                bool s = sensor1.readSensor(dist2, 0);
+                if (s){
+                    sensor1.readSensor(dist2, 0);
+                    Serial.print(dist2);
+                }
+                else{
+                    Serial.print("read failed");
+                }
+                delay(10);
+            }            
         }
 
-        if (dataFromPi.equals("ds1")){
-            sensor1.readSensor(dist3);
-            Serial.print(dist3);
+        if (dataFromPi.equals("ds3")){
+            Serial.print("testing ds 3");
+            for (int i = 0; i<100; i++){
+                bool s = sensor1.readSensor(dist3, 0);
+                if (s){
+                    sensor1.readSensor(dist3, 0);
+                    Serial.print(dist3);
+                }
+                else{
+                    Serial.print("read failed");
+                }
+                delay(10);
+            }
         }
 
         // if (dataFromPi.equals("pingimu")){
@@ -197,14 +225,14 @@ void loop() {
             // imu.printRawValues(rawAngles);
         // }
 
-        if (dataFromPi.equals("rawimu")){
-            unsigned long start = millis();
-            while(millis() - start < 100000){
-                imu.read_raw_angles(rawAngles);
-                imu.printRawValues(rawAngles); //arrays are pointers by default in cpp
-                delay(50);
-            }
-        }
+        // if (dataFromPi.equals("rawimu")){
+        //     unsigned long start = millis();
+        //     while(millis() - start < 100000){
+        //         imu.read_raw_angles(rawAngles);
+        //         imu.printRawValues(rawAngles); //arrays are pointers by default in cpp
+        //         delay(50);
+        //     }
+        // }
 
         // Turn off the LED after a brief moment
         // delay(100);
@@ -219,44 +247,44 @@ void loop() {
     }
 }
 
-void moveZ(u_int16_t target){
-    bool success = 0;
-    while(!success){
-        //keep Imu fresh because why not
-        imu.read_raw_angles(rawAngles);
+// void moveZ(u_int16_t target){
+//     bool success = 0;
+//     while(!success){
+//         //keep Imu fresh because why not
+//         imu.read_raw_angles(rawAngles);
 
-        //read dist sensor several times
-        float avgReading = 0;
-        int goodReadings = 0;
-        u_int16_t reading = 0;
-        while (goodReadings < 5){
-            //print(" good reading ");
-            // bool notBogusReading = 1; //filter out infinites and zeros
-            if (sensor1.readSensor(reading, 0)){//which sensor is it idek. Interval set to 0 because idk what to put
-                goodReadings++;
-                dsfilter1.addReading(reading);
-            } 
-        }
-        avgReading = dsfilter1.getAverage();
+//         //read dist sensor several times
+//         float avgReading = 0;
+//         int goodReadings = 0;
+//         u_int16_t reading = 0;
+//         while (goodReadings < 5){
+//             //print(" good reading ");
+//             // bool notBogusReading = 1; //filter out infinites and zeros
+//             if (sensor1.readSensor(reading, 0)){//which sensor is it idek. Interval set to 0 because idk what to put
+//                 goodReadings++;
+//                 dsfilter1.addReading(reading);
+//             } 
+//         }
+//         avgReading = dsfilter1.getAverage();
 
-        //calculate distance - split by positive and negative
-        float error = target - avgReading;
-        if (std::abs(error) <= ZcloseEnough) {
-            motor1.stop();
-            motor3.stop();
-            success = 1;
-            break;
-        }
+//         //calculate distance - split by positive and negative
+//         float error = target - avgReading;
+//         if (std::abs(error) <= ZcloseEnough) {
+//             motor1.stop();
+//             motor3.stop();
+//             success = 1;
+//             break;
+//         }
 
-        //in each case, set speed to a Proportional amount of the error for a brief period of time
-        if (error < 0){ //we are above target
-            motor1.forward(170 + 0); //add some amount based on error
-            motor3.forward(170 + 0); //add some amount based on error
-        }
-        else{
-            motor1.backward(170 + 0); // add some amount based on error
-            motor3.backward(170 + 0); // add some amount based on error
-        }
-        delay(10);
-    }
-}
+//         //in each case, set speed to a Proportional amount of the error for a brief period of time
+//         if (error < 0){ //we are above target
+//             motor1.forward(170 + 0); //add some amount based on error
+//             motor3.forward(170 + 0); //add some amount based on error
+//         }
+//         else{
+//             motor1.backward(170 + 0); // add some amount based on error
+//             motor3.backward(170 + 0); // add some amount based on error
+//         }
+//         delay(10);
+//     }
+// }
