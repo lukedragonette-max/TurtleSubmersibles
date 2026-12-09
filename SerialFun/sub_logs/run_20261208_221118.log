@@ -1,0 +1,32 @@
+2026-12-08 22:11:18,116 connected to ESP32 on /dev/ttyUSB0
+2026-12-08 22:11:20,117 ESP > ets Jun  8 2016 00:22:57
+2026-12-08 22:11:20,117 ESP > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-08 22:11:20,118 ESP > configsip: 0, SPIWP:0xee
+2026-12-08 22:11:20,118 ESP > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-08 22:11:20,119 ESP > mode:DIO, clock div:1
+2026-12-08 22:11:20,119 ESP > load:0x3fff0030,len:4876
+2026-12-08 22:11:20,119 ESP > ho 0 tail 12 room 4
+2026-12-08 22:11:20,120 ESP > load:0x40078000,len:16532
+2026-12-08 22:11:20,120 ESP > load:0x40080400,len:3500
+2026-12-08 22:11:20,120 ESP > entry 0x400805b4
+2026-12-08 22:11:20,120 ESP > ==== Flexible M-FSK receiver ====
+2026-12-08 22:11:20,121 ESP > Bits/symbol: 2, tones: 4
+2026-12-08 22:11:20,121 ESP > FFT: 512 samples, 2.56 ms/frame
+2026-12-08 22:11:20,121 ESP > Symbol rate: 75 symbols/s, period: 13333 us
+2026-12-08 22:11:20,121 ESP > tone[0] = 18164.0 Hz, bin 46, symbol value 0
+2026-12-08 22:11:20,122 ESP > tone[1] = 20833.0 Hz, bin 53, symbol value 1
+2026-12-08 22:11:20,122 ESP > tone[2] = 22917.0 Hz, bin 59, symbol value 3
+2026-12-08 22:11:20,122 ESP > tone[3] = 25000.0 Hz, bin 64, symbol value 2
+2026-12-08 22:11:20,122 ESP > Commands:
+2026-12-08 22:11:20,122 ESP > p <bits>  Set BER pattern; length divisible by 2
+2026-12-08 22:11:20,123 ESP > r         Print BER report
+2026-12-08 22:11:20,123 ESP > c         Clear BER counters and reacquire
+2026-12-08 22:11:20,123 ESP > b         Toggle received-bit printing
+2026-12-08 22:11:20,124 ESP > h or ?    Show this help
+2026-12-08 22:11:20,124 ESP > Waiting for a tone; no preamble is used.
+2026-12-08 22:11:25,117 did not receive INFO ready; continuing anyway
+2026-12-08 22:11:25,117 mission step 1: ('record',)
+2026-12-08 22:11:25,118 recording ESP32 output; press Ctrl-C to stop
+2026-12-08 22:13:39,279 received signal 2; shutting down
+2026-12-08 22:13:39,280 PI  > stop
+2026-12-08 22:13:39,826 done

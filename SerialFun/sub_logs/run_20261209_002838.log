@@ -1,0 +1,226 @@
+2026-12-09 00:28:38,484 connected to ESP32 on /dev/ttyUSB0
+2026-12-09 00:28:40,485 ESP > ets Jun  8 2016 00:22:57
+2026-12-09 00:28:40,486 ESP > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-09 00:28:40,487 ESP > configsip: 0, SPIWP:0xee
+2026-12-09 00:28:40,488 ESP > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-09 00:28:40,488 ESP > mode:DIO, clock div:1
+2026-12-09 00:28:40,489 ESP > load:0x3fff0030,len:4876
+2026-12-09 00:28:40,489 ESP > ho 0 tail 12 room 4
+2026-12-09 00:28:40,490 ESP > load:0x40078000,len:16532
+2026-12-09 00:28:40,490 ESP > load:0x40080400,len:3500
+2026-12-09 00:28:40,491 ESP > entry 0x400805b4
+2026-12-09 00:28:40,491 ESP > Beginning motor
+2026-12-09 00:28:40,492 ESP > Beginning motor
+2026-12-09 00:28:40,492 ESP > Beginning motor
+2026-12-09 00:28:40,493 ESP > Beginning motor
+2026-12-09 00:28:40,494 ESP > IMU init called
+2026-12-09 00:28:40,494 ESP > Free Six IMU Init Called
+2026-12-09 00:28:40,495 ESP > Init Acc
+2026-12-09 00:28:40,496 ESP > Init Gyro
+2026-12-09 00:28:40,496 ESP > Gyro Init called
+2026-12-09 00:28:40,497 ESP > Set sample rate done
+2026-12-09 00:28:40,497 ESP > set FSRange called
+2026-12-09 00:28:40,498 ESP > Gyro DLPF_FS: 22
+2026-12-09 00:28:40,498 ESP > FS Memory Read
+2026-12-09 00:28:40,499 ESP > FS Range set
+2026-12-09 00:28:40,499 ESP > Set range done
+2026-12-09 00:28:40,500 ESP > Set filter done
+2026-12-09 00:28:40,501 ESP > Set clock source done
+2026-12-09 00:28:40,501 ESP > ITG ready done
+2026-12-09 00:28:40,502 ESP > Set raw data ready done
+2026-12-09 00:28:40,503 ESP > Gyro Init Done
+2026-12-09 00:28:40,503 ESP > Calibrate Gyro
+2026-12-09 00:28:41,029 ESP > Free Six IMU Initialized
+2026-12-09 00:28:41,040 ESP > Six DOF initialized
+2026-12-09 00:28:41,040 ESP > INFO ready baud=115200 protocol=line-v1
+2026-12-09 00:28:41,041 ESP > INFO type=help_for_commands
+2026-12-09 00:28:41,041 ESP32 startup confirmed
+2026-12-09 00:28:41,042 mission step 1: ('spear',)
+2026-12-09 00:28:41,079 Initialization successful.
+2026-12-09 00:28:41,081 Camera now open.
+2026-12-09 00:28:41,088 Camera configuration has been adjusted!
+2026-12-09 00:28:41,090 Configuration successful!
+2026-12-09 00:28:41,112 Camera started
+2026-12-09 00:28:44,939 spear: no Testudo (miss 1/3000); turning
+2026-12-09 00:28:44,950 PI  > motor 2 forward 180
+2026-12-09 00:28:44,951 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:28:45,062 PI  > motor 4 forward 180
+2026-12-09 00:28:45,062 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:28:45,173 PI  > motor 3 forward 180
+2026-12-09 00:28:45,174 ESP > OK command=motor number=3 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:28:49,177 PI  > motor 2 stop
+2026-12-09 00:28:49,188 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:28:49,280 PI  > motor 4 stop
+2026-12-09 00:28:49,291 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:28:51,272 spear: Testudo seen (bbox=(0, 644, 529, 436), frame_frac=0.11)
+2026-12-09 00:28:51,273 spear: charge 1/20
+2026-12-09 00:28:51,281 PI  > motor 2 forward 180
+2026-12-09 00:28:51,292 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:28:51,384 PI  > motor 4 forward 180
+2026-12-09 00:28:51,395 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:28:56,388 PI  > motor 2 stop
+2026-12-09 00:28:56,396 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:28:56,491 PI  > motor 4 stop
+2026-12-09 00:28:56,502 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:28:58,493 spear: Testudo seen (bbox=(0, 636, 549, 444), frame_frac=0.12)
+2026-12-09 00:28:58,493 spear: charge 2/20
+2026-12-09 00:28:58,502 PI  > motor 2 forward 180
+2026-12-09 00:28:58,513 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:28:58,614 PI  > motor 4 forward 180
+2026-12-09 00:28:58,614 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:03,618 PI  > motor 2 stop
+2026-12-09 00:29:03,631 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:03,720 PI  > motor 4 stop
+2026-12-09 00:29:03,734 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:05,767 spear: Testudo seen (bbox=(0, 548, 772, 532), frame_frac=0.20)
+2026-12-09 00:29:05,768 spear: charge 3/20
+2026-12-09 00:29:05,778 PI  > motor 2 forward 180
+2026-12-09 00:29:05,779 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:05,881 PI  > motor 4 forward 180
+2026-12-09 00:29:05,891 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:10,889 PI  > motor 2 stop
+2026-12-09 00:29:10,891 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:10,992 PI  > motor 4 stop
+2026-12-09 00:29:11,003 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:12,928 spear: Testudo seen (bbox=(552, 674, 741, 406), frame_frac=0.15)
+2026-12-09 00:29:12,928 spear: charge 4/20
+2026-12-09 00:29:12,931 PI  > motor 2 forward 180
+2026-12-09 00:29:12,943 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:13,034 PI  > motor 4 forward 180
+2026-12-09 00:29:13,046 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:18,042 PI  > motor 2 stop
+2026-12-09 00:29:18,053 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:18,145 PI  > motor 4 stop
+2026-12-09 00:29:18,156 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:20,163 spear: Testudo seen (bbox=(464, 664, 645, 416), frame_frac=0.13)
+2026-12-09 00:29:20,163 spear: charge 5/20
+2026-12-09 00:29:20,166 PI  > motor 2 forward 180
+2026-12-09 00:29:20,184 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:20,269 PI  > motor 4 forward 180
+2026-12-09 00:29:20,286 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:25,272 PI  > motor 2 stop
+2026-12-09 00:29:25,288 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:25,375 PI  > motor 4 stop
+2026-12-09 00:29:25,390 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:27,370 spear: Testudo seen (bbox=(0, 0, 1139, 1080), frame_frac=0.59)
+2026-12-09 00:29:27,370 spear: charge 6/20
+2026-12-09 00:29:27,379 PI  > motor 2 forward 180
+2026-12-09 00:29:27,391 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:27,482 PI  > motor 4 forward 180
+2026-12-09 00:29:27,493 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:32,490 PI  > motor 2 stop
+2026-12-09 00:29:32,501 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:32,593 PI  > motor 4 stop
+2026-12-09 00:29:32,603 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:34,585 spear: Testudo seen (bbox=(696, 600, 769, 480), frame_frac=0.18)
+2026-12-09 00:29:34,585 spear: charge 7/20
+2026-12-09 00:29:34,595 PI  > motor 2 forward 180
+2026-12-09 00:29:34,595 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:34,706 PI  > motor 4 forward 180
+2026-12-09 00:29:34,707 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:39,715 PI  > motor 2 stop
+2026-12-09 00:29:39,725 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:39,817 PI  > motor 4 stop
+2026-12-09 00:29:39,828 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:42,617 spear: no Testudo (miss 1/3000); turning
+2026-12-09 00:29:42,625 PI  > motor 2 forward 180
+2026-12-09 00:29:42,637 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:42,735 PI  > motor 4 forward 180
+2026-12-09 00:29:42,746 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:42,838 PI  > motor 3 forward 180
+2026-12-09 00:29:42,849 ESP > OK command=motor number=3 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:46,846 PI  > motor 2 stop
+2026-12-09 00:29:46,847 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:46,949 PI  > motor 4 stop
+2026-12-09 00:29:46,961 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:49,712 spear: no Testudo (miss 2/3000); turning
+2026-12-09 00:29:49,721 PI  > motor 2 forward 180
+2026-12-09 00:29:49,732 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:49,831 PI  > motor 4 forward 180
+2026-12-09 00:29:49,841 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:49,942 PI  > motor 3 forward 180
+2026-12-09 00:29:49,943 ESP > OK command=motor number=3 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:53,946 PI  > motor 2 stop
+2026-12-09 00:29:53,959 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:54,049 PI  > motor 4 stop
+2026-12-09 00:29:54,062 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:29:56,876 spear: no Testudo (miss 3/3000); turning
+2026-12-09 00:29:56,886 PI  > motor 2 forward 180
+2026-12-09 00:29:56,887 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:56,998 PI  > motor 4 forward 180
+2026-12-09 00:29:56,998 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:29:57,109 PI  > motor 3 forward 180
+2026-12-09 00:29:57,110 ESP > OK command=motor number=3 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:01,113 PI  > motor 2 stop
+2026-12-09 00:30:01,120 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:01,223 PI  > motor 4 stop
+2026-12-09 00:30:01,234 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:03,975 spear: no Testudo (miss 4/3000); turning
+2026-12-09 00:30:03,983 PI  > motor 2 forward 180
+2026-12-09 00:30:03,993 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:04,098 PI  > motor 4 forward 180
+2026-12-09 00:30:04,099 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:04,210 PI  > motor 3 forward 180
+2026-12-09 00:30:04,210 ESP > OK command=motor number=3 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:08,213 PI  > motor 2 stop
+2026-12-09 00:30:08,225 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:08,316 PI  > motor 4 stop
+2026-12-09 00:30:08,328 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:11,024 spear: no Testudo (miss 5/3000); turning
+2026-12-09 00:30:11,034 PI  > motor 2 forward 180
+2026-12-09 00:30:11,044 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:11,145 PI  > motor 4 forward 180
+2026-12-09 00:30:11,146 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:11,255 PI  > motor 3 forward 180
+2026-12-09 00:30:11,268 ESP > OK command=motor number=3 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:15,258 PI  > motor 2 stop
+2026-12-09 00:30:15,275 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:15,361 PI  > motor 4 stop
+2026-12-09 00:30:15,377 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:18,055 spear: no Testudo (miss 6/3000); turning
+2026-12-09 00:30:18,063 PI  > motor 2 forward 180
+2026-12-09 00:30:18,074 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:18,174 PI  > motor 4 forward 180
+2026-12-09 00:30:18,175 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:18,286 PI  > motor 3 forward 180
+2026-12-09 00:30:18,286 ESP > OK command=motor number=3 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:22,290 PI  > motor 2 stop
+2026-12-09 00:30:22,301 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:22,399 PI  > motor 4 stop
+2026-12-09 00:30:22,410 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:25,171 spear: no Testudo (miss 7/3000); turning
+2026-12-09 00:30:25,174 PI  > motor 2 forward 180
+2026-12-09 00:30:25,184 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:25,277 PI  > motor 4 forward 180
+2026-12-09 00:30:25,288 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:25,386 PI  > motor 3 forward 180
+2026-12-09 00:30:25,397 ESP > OK command=motor number=3 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:29,390 PI  > motor 2 stop
+2026-12-09 00:30:29,396 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:29,493 PI  > motor 4 stop
+2026-12-09 00:30:29,499 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:31,540 spear: Testudo seen (bbox=(0, 0, 705, 781), frame_frac=0.27)
+2026-12-09 00:30:31,541 spear: charge 8/20
+2026-12-09 00:30:31,543 PI  > motor 2 forward 180
+2026-12-09 00:30:31,557 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:31,646 PI  > motor 4 forward 180
+2026-12-09 00:30:31,659 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:36,650 PI  > motor 2 stop
+2026-12-09 00:30:36,666 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:36,761 PI  > motor 4 stop
+2026-12-09 00:30:36,762 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:38,845 spear: Testudo seen (bbox=(0, 706, 282, 374), frame_frac=0.05)
+2026-12-09 00:30:38,845 spear: charge 9/20
+2026-12-09 00:30:38,853 PI  > motor 2 forward 180
+2026-12-09 00:30:38,864 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:38,956 PI  > motor 4 forward 180
+2026-12-09 00:30:38,967 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-09 00:30:43,966 PI  > motor 2 stop
+2026-12-09 00:30:43,967 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:44,078 PI  > motor 4 stop
+2026-12-09 00:30:44,078 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-09 00:30:44,744 received signal 2; shutting down
+2026-12-09 00:30:44,764 Camera stopped
+2026-12-09 00:30:45,166 Camera closed successfully.
+2026-12-09 00:30:45,169 PI  > stop
+2026-12-09 00:30:45,469 done

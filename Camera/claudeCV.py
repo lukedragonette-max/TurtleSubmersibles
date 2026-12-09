@@ -266,36 +266,45 @@ def clean(mask, k_size=5):
     return cv2.morphologyEx(mask, cv2.MORPH_CLOSE, k)
 
 
+# Red-orange cube; no hue wrap (it would pick up the pink plant)
+ORANGE_LO = np.array([0, 100, 60])
+ORANGE_HI = np.array([22, 255, 255])
+MIN_AREA_FRAC = 0.02   # fraction of image area (~1000 px at 1920x1080)
+
+
 def find_orange_cube(hsv, debug=False):
-    mask = clean(cv2.inRange(hsv, ORANGE_LO, ORANGE_HI), k_size=7)
-    cnts, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    h_img, w_img = hsv.shape[:2]
+    mask = cv2.inRange(hsv, ORANGE_LO, ORANGE_HI)
+    mask = clean(mask, k_size=5)
+
+    # Close gaps (seams, shadow lines) with a kernel scaled to the image
+    k_size = max(15, (w_img // 40) | 1)          # ~49 px at 1920 wide
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_size, k_size))
+    closed = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, k)
+
+    cnts, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    min_area = MIN_AREA_FRAC * h_img * w_img
 
     best, best_area = None, 0
     for c in cnts:
         area = cv2.contourArea(c)
-        if area < MIN_AREA:
+        if area < min_area:
             continue
         x, y, w, h = cv2.boundingRect(c)
-        hull_area = cv2.contourArea(cv2.convexHull(c))
-        solidity = area / (hull_area + 1e-6)
-        fill = area / (w * h + 1e-6)
-        aspect = w / (h + 1e-6)
-
-        reason = None
-        if solidity < CUBE_MIN_SOLIDITY:
-            reason = f"solidity {solidity:.2f}"
-        elif fill < CUBE_MIN_FILL:
-            reason = f"fill {fill:.2f}"
-        elif not (CUBE_ASPECT[0] <= aspect <= CUBE_ASPECT[1]):
-            reason = f"aspect {aspect:.2f}"
-        if reason:
+        # Only reject extremely thin slivers (not angle-sensitive)
+        if min(w, h) / max(w, h) < 0.15:
             if debug:
-                print(f"   orange blob at {(x, y, w, h)} rejected: {reason}")
+                print(f"   orange blob {(x, y, w, h)} rejected: sliver")
             continue
         if area > best_area:
-            best, best_area = (x, y, w, h), area
-    return best, mask
+            best, best_area = c, area
 
+    if best is None:
+        return None, closed
+    # Rotated box handles the angled view; return as (x, y, w, h) + box points
+    box = cv2.boxPoints(cv2.minAreaRect(best)).astype(int)
+    x, y, w, h = cv2.boundingRect(best)
+    return (x, y, w, h, box), closed
 
 def arc_coverage_deg(pts, cx, cy):
     """How many degrees around the centre the points span (largest gap removed)."""
@@ -409,11 +418,11 @@ def process(path, out_dir, balance, debug):
 
     annotated = img.copy()
     if cube:
-        x, y, w, h = cube
-        cv2.rectangle(annotated, (x, y), (x + w, y + h), (0, 140, 255), 2)
+        x, y, w, h, box = cube
+        cv2.drawContours(annotated, [box], 0, (0, 140, 255), 3)
         cv2.putText(annotated, "cube", (x, max(15, y - 6)),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 140, 255), 2)
-                    
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 140, 255), 2)
+                        
     for i, ring in enumerate(rings):
         (cx, cy), (ma, MA), angle, arc = ring
         # Draw the precisely adapted ellipse overlay

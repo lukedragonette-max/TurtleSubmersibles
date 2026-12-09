@@ -1,0 +1,165 @@
+2026-12-08 23:17:38,772 connected to ESP32 on /dev/ttyUSB0
+2026-12-08 23:17:40,774 ESP > ets Jun  8 2016 00:22:57
+2026-12-08 23:17:40,774 ESP > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-08 23:17:40,776 ESP > configsip: 0, SPIWP:0xee
+2026-12-08 23:17:40,776 ESP > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-08 23:17:40,777 ESP > mode:DIO, clock div:1
+2026-12-08 23:17:40,778 ESP > load:0x3fff0030,len:4876
+2026-12-08 23:17:40,778 ESP > ho 0 tail 12 room 4
+2026-12-08 23:17:40,779 ESP > load:0x40078000,len:16532
+2026-12-08 23:17:40,779 ESP > load:0x40080400,len:3500
+2026-12-08 23:17:40,780 ESP > entry 0x400805b4
+2026-12-08 23:17:40,781 ESP > Beginning motor
+2026-12-08 23:17:40,781 ESP > Beginning motor
+2026-12-08 23:17:40,782 ESP > Beginning motor
+2026-12-08 23:17:40,782 ESP > Beginning motor
+2026-12-08 23:17:40,782 ESP > IMU init called
+2026-12-08 23:17:40,783 ESP > Free Six IMU Init Called
+2026-12-08 23:17:40,784 ESP > Init Acc
+2026-12-08 23:17:40,784 ESP > Init Gyro
+2026-12-08 23:17:40,785 ESP > Gyro Init called
+2026-12-08 23:17:40,785 ESP > Set sample rate done
+2026-12-08 23:17:40,986 ESP > set FSRange called
+2026-12-08 23:17:40,986 ESP > Gyro DLPF_FS: 22
+2026-12-08 23:17:40,987 ESP > FS Memory Read
+2026-12-08 23:17:40,987 ESP > FS Range set
+2026-12-08 23:17:40,988 ESP > Set range done
+2026-12-08 23:17:40,988 ESP > Set filter done
+2026-12-08 23:17:40,989 ESP > Set clock source done
+2026-12-08 23:17:40,989 ESP > ITG ready done
+2026-12-08 23:17:40,989 ESP > Set raw data ready done
+2026-12-08 23:17:40,990 ESP > Gyro Init Done
+2026-12-08 23:17:40,990 ESP > Calibrate Gyro
+2026-12-08 23:17:41,391 ESP > Free Six IMU Initialized
+2026-12-08 23:17:41,392 ESP > Six DOF initialized
+2026-12-08 23:17:41,392 ESP > INFO ready baud=115200 protocol=line-v1
+2026-12-08 23:17:41,393 ESP > INFO type=help_for_commands
+2026-12-08 23:17:41,393 ESP32 startup confirmed
+2026-12-08 23:17:41,394 mission step 1: ('send', 'autodepth 300')
+2026-12-08 23:17:41,394 PI  > autodepth 300
+2026-12-08 23:17:41,602 mission step 2: ('wait', 20)
+2026-12-08 23:17:41,803 ESP > OK command=autodepth state=waiting_for_water sensor=3
+2026-12-08 23:17:41,804 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:42,004 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:42,205 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:42,406 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:42,606 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:43,007 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:43,208 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:43,409 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:43,610 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:44,011 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:44,212 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:44,413 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:44,614 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:45,015 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:45,216 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:45,417 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:45,618 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:46,020 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:46,255 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:46,456 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:46,657 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:46,857 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:47,259 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:47,460 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:47,661 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:47,862 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:48,264 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:48,465 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:48,665 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:48,866 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:49,268 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:49,468 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:49,669 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:49,871 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:50,272 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:50,473 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:50,674 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:50,875 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:51,277 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:51,477 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:51,678 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:51,879 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:52,281 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:52,482 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:52,682 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:52,883 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:53,285 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:53,486 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:53,686 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:53,887 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:54,289 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:54,490 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:54,690 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:54,891 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:55,293 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:55,494 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:55,695 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:55,896 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:56,297 ESP > DATA autodepth_start reading_mm=0 accepted=false reason=invalid_reading
+2026-12-08 23:17:56,498 ESP > DATA autodepth_start reading_mm=555 accepted=true sample=1/3 state=stabilizing
+2026-12-08 23:17:56,699 ESP > DATA autodepth_start reading_mm=557 accepted=true sample=2/3 state=stabilizing
+2026-12-08 23:17:56,900 ESP > DATA autodepth_start reading_mm=560 accepted=true sample=3/3 state=stabilizing
+2026-12-08 23:17:56,900 ESP > OK command=autodepth state=holding target_mm=300 initial_reading_mm=560 sensor=3
+2026-12-08 23:17:57,101 ESP > DATA autodepth target_mm=300 reading_mm=562 filtered_mm=560.5 error_mm=-260.5 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:57,102 ESP > DATA autodepth target_mm=300 reading_mm=565 filtered_mm=561.6 error_mm=-261.6 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:57,302 ESP > DATA autodepth target_mm=300 reading_mm=565 filtered_mm=562.5 error_mm=-262.5 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:57,303 ESP > DATA autodepth target_mm=300 reading_mm=559 filtered_mm=561.6 error_mm=-261.6 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:57,504 ESP > DATA autodepth target_mm=300 reading_mm=555 filtered_mm=560.0 error_mm=-260.0 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:57,504 ESP > DATA autodepth target_mm=300 reading_mm=557 filtered_mm=559.2 error_mm=-259.2 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:57,705 ESP > DATA autodepth target_mm=300 reading_mm=555 filtered_mm=558.2 error_mm=-258.2 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:57,706 ESP > DATA autodepth target_mm=300 reading_mm=551 filtered_mm=556.4 error_mm=-256.4 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:57,907 ESP > DATA autodepth target_mm=300 reading_mm=551 filtered_mm=555.0 error_mm=-255.0 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:57,908 ESP > DATA autodepth target_mm=300 reading_mm=550 filtered_mm=553.8 error_mm=-253.8 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:58,109 ESP > DATA autodepth target_mm=300 reading_mm=549 filtered_mm=552.6 error_mm=-252.6 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:58,110 ESP > DATA autodepth target_mm=300 reading_mm=548 filtered_mm=551.4 error_mm=-251.4 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:58,311 ESP > DATA autodepth target_mm=300 reading_mm=548 filtered_mm=550.6 error_mm=-250.6 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:58,311 ESP > DATA autodepth target_mm=300 reading_mm=549 filtered_mm=550.2 error_mm=-250.2 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:58,512 ESP > DATA autodepth target_mm=300 reading_mm=555 filtered_mm=551.4 error_mm=-251.4 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:58,512 ESP > DATA autodepth target_mm=300 reading_mm=551 filtered_mm=551.3 error_mm=-251.3 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:58,712 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:17:58,713 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:17:58,913 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:17:58,914 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:17:59,261 ESP > DATA autodepth target_mm=300 reading_mm=561 filtered_mm=553.7 error_mm=-253.7 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:59,262 ESP > DATA autodepth_raw reading_mm=1779 accepted=false filtered_mm=553.7 state=outlier_rejected
+2026-12-08 23:17:59,462 ESP > DATA autodepth target_mm=300 reading_mm=555 filtered_mm=554.0 error_mm=-254.0 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:59,463 ESP > DATA autodepth target_mm=300 reading_mm=556 filtered_mm=554.5 error_mm=-254.5 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:59,663 ESP > DATA autodepth target_mm=300 reading_mm=555 filtered_mm=554.6 error_mm=-254.6 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:59,664 ESP > DATA autodepth target_mm=300 reading_mm=555 filtered_mm=554.7 error_mm=-254.7 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:59,864 ESP > DATA autodepth target_mm=300 reading_mm=554 filtered_mm=554.6 error_mm=-254.6 direction=down pwm=180 state=adjusting
+2026-12-08 23:17:59,865 ESP > DATA autodepth target_mm=300 reading_mm=555 filtered_mm=554.7 error_mm=-254.7 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:00,065 ESP > DATA autodepth target_mm=300 reading_mm=556 filtered_mm=555.0 error_mm=-255.0 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:00,066 ESP > DATA autodepth target_mm=300 reading_mm=557 filtered_mm=555.5 error_mm=-255.5 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:00,266 ESP > DATA autodepth target_mm=300 reading_mm=557 filtered_mm=555.9 error_mm=-255.9 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:00,267 ESP > DATA autodepth target_mm=300 reading_mm=556 filtered_mm=555.9 error_mm=-255.9 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:00,468 ESP > DATA autodepth target_mm=300 reading_mm=552 filtered_mm=554.9 error_mm=-254.9 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:00,469 ESP > DATA autodepth target_mm=300 reading_mm=551 filtered_mm=553.9 error_mm=-253.9 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:00,470 ESP > DATA autodepth target_mm=300 reading_mm=551 filtered_mm=553.2 error_mm=-253.2 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:00,672 ESP > DATA autodepth target_mm=300 reading_mm=549 filtered_mm=552.2 error_mm=-252.2 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:00,673 ESP > DATA autodepth target_mm=300 reading_mm=546 filtered_mm=550.6 error_mm=-250.6 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:00,873 ESP > DATA autodepth target_mm=300 reading_mm=546 filtered_mm=549.5 error_mm=-249.5 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:01,074 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:18:01,075 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:18:01,075 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:18:01,276 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:18:01,277 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:18:01,478 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:18:01,478 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 23:18:01,604 mission step 3: ('send', 'move left 180')
+2026-12-08 23:18:01,606 PI  > move left 180
+2026-12-08 23:18:01,858 ESP > DATA autodepth target_mm=300 reading_mm=546 filtered_mm=548.6 error_mm=-248.6 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:01,859 ESP > DATA autodepth target_mm=300 reading_mm=545 filtered_mm=547.7 error_mm=-247.7 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:01,867 mission step 4: ('send', 'stop')
+2026-12-08 23:18:01,868 PI  > stop
+2026-12-08 23:18:01,975 ESP > DATA autodepth target_mm=300 reading_mm=550 filtered_mm=548.3 error_mm=-248.3 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:01,976 ESP > OK command=move direction=left speed=180 max_runtime_ms=10000
+2026-12-08 23:18:01,978 mission step 5: ('record',)
+2026-12-08 23:18:01,978 recording ESP32 output; press Ctrl-C to stop
+2026-12-08 23:18:02,178 ESP > DATA autodepth target_mm=300 reading_mm=546 filtered_mm=547.7 error_mm=-247.7 direction=down pwm=180 state=adjusting
+2026-12-08 23:18:02,179 ESP > OK command=autodepth state=off
+2026-12-08 23:18:02,180 ESP > OK command=stop
+2026-12-08 23:19:39,353 received signal 2; shutting down
+2026-12-08 23:19:39,357 PI  > stop
+2026-12-08 23:19:39,911 done

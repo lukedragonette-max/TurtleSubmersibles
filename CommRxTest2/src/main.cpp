@@ -49,7 +49,7 @@ static const float TONE_FREQ_HZ[16] = {
     49000.0f   // tone 15
 };
 
-#define SYMBOL_RATE_HZ         75
+#define SYMBOL_RATE_HZ         20
 #define SYMBOL_PERIOD_US       (1000000UL / SYMBOL_RATE_HZ)
 #define REQUIRED_STABLE_FRAMES 1
 #define SEARCH_BINS            3

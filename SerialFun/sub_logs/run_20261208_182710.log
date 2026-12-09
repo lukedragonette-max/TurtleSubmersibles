@@ -1,0 +1,43 @@
+2026-12-08 18:27:10,056 connected to ESP32 on /dev/ttyUSB0
+2026-12-08 18:27:12,057 ESP > ets Jun  8 2016 00:22:57
+2026-12-08 18:27:12,057 ESP > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-08 18:27:12,058 ESP > configsip: 0, SPIWP:0xee
+2026-12-08 18:27:12,058 ESP > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-08 18:27:12,059 ESP > mode:DIO, clock div:1
+2026-12-08 18:27:12,059 ESP > load:0x3fff0030,len:4876
+2026-12-08 18:27:12,059 ESP > ho 0 tail 12 room 4
+2026-12-08 18:27:12,060 ESP > load:0x40078000,len:16532
+2026-12-08 18:27:12,060 ESP > load:0x40080400,len:3500
+2026-12-08 18:27:12,060 ESP > entry 0x400805b4
+2026-12-08 18:27:12,061 ESP > Beginning motor
+2026-12-08 18:27:12,061 ESP > Beginning motor
+2026-12-08 18:27:12,061 ESP > Beginning motor
+2026-12-08 18:27:12,062 ESP > Beginning motor
+2026-12-08 18:27:12,062 ESP > IMU init called
+2026-12-08 18:27:12,062 ESP > Free Six IMU Init Called
+2026-12-08 18:27:12,063 ESP > Init Acc
+2026-12-08 18:27:12,063 ESP > Init Gyro
+2026-12-08 18:27:12,063 ESP > Gyro Init called
+2026-12-08 18:27:12,064 ESP > Set sample rate done
+2026-12-08 18:27:12,264 ESP > set FSRange called
+2026-12-08 18:27:12,265 ESP > Gyro DLPF_FS: 22
+2026-12-08 18:27:12,265 ESP > FS Memory Read
+2026-12-08 18:27:12,266 ESP > FS Range set
+2026-12-08 18:27:12,266 ESP > Set range done
+2026-12-08 18:27:12,266 ESP > Set filter done
+2026-12-08 18:27:12,267 ESP > Set clock source done
+2026-12-08 18:27:12,267 ESP > ITG ready done
+2026-12-08 18:27:12,268 ESP > Set raw data ready done
+2026-12-08 18:27:12,268 ESP > Gyro Init Done
+2026-12-08 18:27:12,269 ESP > Calibrate Gyro
+2026-12-08 18:27:12,670 ESP > Free Six IMU Initialized
+2026-12-08 18:27:12,670 ESP > Six DOF initialized
+2026-12-08 18:27:12,671 ESP > INFO ready baud=115200 protocol=line-v1
+2026-12-08 18:27:12,672 ESP > INFO type=help_for_commands
+2026-12-08 18:27:12,672 ESP32 startup confirmed
+2026-12-08 18:27:12,672 mission step 1: ('send', 'autodepth 400')
+2026-12-08 18:27:12,672 PI  > autodepth 400
+2026-12-08 18:27:12,875 mission complete
+2026-12-08 18:27:12,875 PI  > stop
+2026-12-08 18:27:13,075 ESP > OK command=autodepth state=waiting_for_water sensor=1
+2026-12-08 18:27:13,433 done

@@ -1,0 +1,1106 @@
+2026-12-08 19:29:45,208 connected to ESP32 on /dev/ttyUSB0
+2026-12-08 19:29:47,210 ESP > ets Jun  8 2016 00:22:57
+2026-12-08 19:29:47,210 ESP > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-08 19:29:47,211 ESP > configsip: 0, SPIWP:0xee
+2026-12-08 19:29:47,211 ESP > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-08 19:29:47,211 ESP > mode:DIO, clock div:1
+2026-12-08 19:29:47,212 ESP > load:0x3fff0030,len:4876
+2026-12-08 19:29:47,212 ESP > ho 0 tail 12 room 4
+2026-12-08 19:29:47,212 ESP > load:0x40078000,len:16532
+2026-12-08 19:29:47,213 ESP > load:0x40080400,len:3500
+2026-12-08 19:29:47,213 ESP > entry 0x400805b4
+2026-12-08 19:29:47,213 ESP > Beginning motor
+2026-12-08 19:29:47,213 ESP > Beginning motor
+2026-12-08 19:29:47,214 ESP > Beginning motor
+2026-12-08 19:29:47,214 ESP > Beginning motor
+2026-12-08 19:29:47,214 ESP > IMU init called
+2026-12-08 19:29:47,214 ESP > Free Six IMU Init Called
+2026-12-08 19:29:47,215 ESP > Init Acc
+2026-12-08 19:29:47,215 ESP > Init Gyro
+2026-12-08 19:29:47,215 ESP > Gyro Init called
+2026-12-08 19:29:47,216 ESP > Set sample rate done
+2026-12-08 19:29:47,416 ESP > set FSRange called
+2026-12-08 19:29:47,417 ESP > Gyro DLPF_FS: 22
+2026-12-08 19:29:47,417 ESP > FS Memory Read
+2026-12-08 19:29:47,418 ESP > FS Range set
+2026-12-08 19:29:47,418 ESP > Set range done
+2026-12-08 19:29:47,418 ESP > Set filter done
+2026-12-08 19:29:47,419 ESP > Set clock source done
+2026-12-08 19:29:47,419 ESP > ITG ready done
+2026-12-08 19:29:47,419 ESP > Set raw data ready done
+2026-12-08 19:29:47,420 ESP > Gyro Init Done
+2026-12-08 19:29:47,420 ESP > Calibrate Gyro
+2026-12-08 19:29:47,821 ESP > Free Six IMU Initialized
+2026-12-08 19:29:47,821 ESP > Six DOF initialized
+2026-12-08 19:29:47,822 ESP > INFO ready baud=115200 protocol=line-v1
+2026-12-08 19:29:47,822 ESP > INFO type=help_for_commands
+2026-12-08 19:29:47,822 ESP32 startup confirmed
+2026-12-08 19:29:47,822 mission step 1: ('send', 'autodepth 400')
+2026-12-08 19:29:47,823 PI  > autodepth 400
+2026-12-08 19:29:48,030 mission step 2: ('record',)
+2026-12-08 19:29:48,031 recording ESP32 output; press Ctrl-C to stop
+2026-12-08 19:29:48,231 ESP > OK command=autodepth state=waiting_for_water sensor=3
+2026-12-08 19:29:57,847 ESP > DATA autodepth_raw sensor=3 reading_mm=598 target_mm=400
+2026-12-08 19:29:57,847 ESP > OK command=autodepth state=holding target_mm=400 sensor=3
+2026-12-08 19:29:57,847 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:58,048 ESP > DATA autodepth target_mm=400 reading_mm=594 filtered_mm=594.0 error_mm=-194.0 direction=down pwm=220 state=adjusting
+2026-12-08 19:29:58,049 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:58,249 ESP > DATA autodepth target_mm=400 reading_mm=592 filtered_mm=593.5 error_mm=-193.5 direction=down pwm=220 state=adjusting
+2026-12-08 19:29:58,250 ESP > DATA autodepth target_mm=400 reading_mm=592 filtered_mm=593.1 error_mm=-193.1 direction=down pwm=220 state=adjusting
+2026-12-08 19:29:58,450 ESP > DATA autodepth target_mm=400 reading_mm=592 filtered_mm=592.8 error_mm=-192.8 direction=down pwm=220 state=adjusting
+2026-12-08 19:29:58,451 ESP > DATA autodepth target_mm=400 reading_mm=582 filtered_mm=590.1 error_mm=-190.1 direction=down pwm=220 state=adjusting
+2026-12-08 19:29:58,652 ESP > DATA autodepth target_mm=400 reading_mm=570 filtered_mm=585.1 error_mm=-185.1 direction=down pwm=220 state=adjusting
+2026-12-08 19:29:58,652 ESP > DATA autodepth target_mm=400 reading_mm=564 filtered_mm=579.8 error_mm=-179.8 direction=down pwm=220 state=adjusting
+2026-12-08 19:29:58,853 ESP > DATA autodepth target_mm=400 reading_mm=559 filtered_mm=574.6 error_mm=-174.6 direction=down pwm=220 state=adjusting
+2026-12-08 19:29:58,980 ESP > DATA autodepth target_mm=400 reading_mm=547 filtered_mm=567.7 error_mm=-167.7 direction=down pwm=214 state=adjusting
+2026-12-08 19:29:58,981 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,181 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,182 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,182 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,382 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,383 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,583 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,584 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,785 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,786 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,987 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:29:59,988 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:00,188 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:00,189 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:00,390 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:00,390 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:00,591 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:00,592 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:00,792 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:00,986 ESP > DATA autodepth target_mm=400 reading_mm=405 filtered_mm=527.0 error_mm=-127.0 direction=down pwm=162 state=adjusting
+2026-12-08 19:30:00,987 ESP > DATA autodepth target_mm=400 reading_mm=405 filtered_mm=496.5 error_mm=-96.5 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:01,178 ESP > DATA autodepth target_mm=400 reading_mm=404 filtered_mm=473.4 error_mm=-73.4 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:01,179 ESP > DATA autodepth target_mm=400 reading_mm=400 filtered_mm=455.0 error_mm=-55.0 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:01,380 ESP > DATA autodepth target_mm=400 reading_mm=394 filtered_mm=439.8 error_mm=-39.8 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:01,381 ESP > DATA autodepth target_mm=400 reading_mm=391 filtered_mm=427.6 error_mm=-27.6 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:01,581 ESP > DATA autodepth target_mm=400 reading_mm=377 filtered_mm=414.9 error_mm=-14.9 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:01,582 ESP > DATA autodepth target_mm=400 reading_mm=367 filtered_mm=403.0 error_mm=-3.0 state=held
+2026-12-08 19:30:01,783 ESP > DATA autodepth target_mm=400 reading_mm=358 filtered_mm=391.7 error_mm=8.3 state=held
+2026-12-08 19:30:01,977 ESP > DATA autodepth target_mm=400 reading_mm=351 filtered_mm=381.5 error_mm=18.5 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:01,978 ESP > DATA autodepth target_mm=400 reading_mm=345 filtered_mm=372.4 error_mm=27.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:01,979 ESP > DATA autodepth target_mm=400 reading_mm=340 filtered_mm=364.3 error_mm=35.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:02,179 ESP > DATA autodepth target_mm=400 reading_mm=332 filtered_mm=356.2 error_mm=43.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:02,179 ESP > DATA autodepth target_mm=400 reading_mm=330 filtered_mm=349.7 error_mm=50.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:02,380 ESP > DATA autodepth target_mm=400 reading_mm=327 filtered_mm=344.0 error_mm=56.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:02,381 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:02,582 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:02,582 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:02,583 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:02,783 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:02,784 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:02,985 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:02,986 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:03,187 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:03,381 ESP > DATA autodepth target_mm=400 reading_mm=292 filtered_mm=331.0 error_mm=69.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:03,382 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:03,583 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:03,779 ESP > DATA autodepth target_mm=400 reading_mm=278 filtered_mm=317.8 error_mm=82.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:03,779 ESP > DATA autodepth_raw reading_mm=891 accepted=false filtered_mm=317.8 state=outlier_rejected
+2026-12-08 19:30:03,780 ESP > DATA autodepth target_mm=400 reading_mm=273 filtered_mm=306.6 error_mm=93.4 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:03,980 ESP > DATA autodepth target_mm=400 reading_mm=272 filtered_mm=297.9 error_mm=102.1 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:03,981 ESP > DATA autodepth target_mm=400 reading_mm=271 filtered_mm=291.2 error_mm=108.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:04,181 ESP > DATA autodepth target_mm=400 reading_mm=271 filtered_mm=286.1 error_mm=113.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:04,182 ESP > DATA autodepth target_mm=400 reading_mm=271 filtered_mm=282.4 error_mm=117.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:04,382 ESP > DATA autodepth target_mm=400 reading_mm=272 filtered_mm=279.8 error_mm=120.2 direction=up pwm=152 state=adjusting
+2026-12-08 19:30:04,383 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:04,383 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:04,583 ESP > DATA autodepth_raw reading_mm=1512 accepted=false filtered_mm=279.8 state=outlier_rejected
+2026-12-08 19:30:04,583 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:04,784 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:04,784 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:04,985 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:04,985 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:05,185 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:05,186 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:05,386 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:05,387 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:05,587 ESP > DATA autodepth_raw reading_mm=2117 accepted=false filtered_mm=279.8 state=outlier_rejected
+2026-12-08 19:30:05,588 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:05,788 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:05,789 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:05,989 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:05,989 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:06,190 ESP > DATA autodepth target_mm=400 reading_mm=243 filtered_mm=270.6 error_mm=129.4 direction=up pwm=165 state=adjusting
+2026-12-08 19:30:06,391 ESP > DATA autodepth target_mm=400 reading_mm=243 filtered_mm=263.7 error_mm=136.3 direction=up pwm=175 state=adjusting
+2026-12-08 19:30:06,391 ESP > DATA autodepth target_mm=400 reading_mm=242 filtered_mm=258.3 error_mm=141.7 direction=up pwm=182 state=adjusting
+2026-12-08 19:30:06,577 ESP > DATA autodepth target_mm=400 reading_mm=242 filtered_mm=254.2 error_mm=145.8 direction=up pwm=188 state=adjusting
+2026-12-08 19:30:06,577 ESP > DATA autodepth target_mm=400 reading_mm=246 filtered_mm=252.1 error_mm=147.9 direction=up pwm=192 state=adjusting
+2026-12-08 19:30:06,778 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:06,978 ESP > DATA autodepth target_mm=400 reading_mm=240 filtered_mm=249.1 error_mm=150.9 direction=up pwm=183 state=adjusting
+2026-12-08 19:30:06,979 ESP > DATA autodepth target_mm=400 reading_mm=240 filtered_mm=246.8 error_mm=153.2 direction=up pwm=187 state=adjusting
+2026-12-08 19:30:07,179 ESP > DATA autodepth target_mm=400 reading_mm=240 filtered_mm=245.1 error_mm=154.9 direction=up pwm=190 state=adjusting
+2026-12-08 19:30:07,180 ESP > DATA autodepth target_mm=400 reading_mm=239 filtered_mm=243.6 error_mm=156.4 direction=up pwm=193 state=adjusting
+2026-12-08 19:30:07,380 ESP > DATA autodepth target_mm=400 reading_mm=237 filtered_mm=241.9 error_mm=158.1 direction=up pwm=197 state=adjusting
+2026-12-08 19:30:07,381 ESP > DATA autodepth target_mm=400 reading_mm=237 filtered_mm=240.7 error_mm=159.3 direction=up pwm=199 state=adjusting
+2026-12-08 19:30:07,581 ESP > DATA autodepth target_mm=400 reading_mm=236 filtered_mm=239.5 error_mm=160.5 direction=up pwm=202 state=adjusting
+2026-12-08 19:30:07,582 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:07,778 ESP > DATA autodepth target_mm=400 reading_mm=236 filtered_mm=238.6 error_mm=161.4 direction=up pwm=196 state=adjusting
+2026-12-08 19:30:07,779 ESP > DATA autodepth target_mm=400 reading_mm=237 filtered_mm=238.2 error_mm=161.8 direction=up pwm=197 state=adjusting
+2026-12-08 19:30:07,779 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:07,979 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:07,980 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:08,180 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:08,181 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:08,181 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:08,382 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:08,382 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:08,783 ESP > DATA autodepth target_mm=400 reading_mm=274 filtered_mm=247.2 error_mm=152.8 direction=up pwm=194 state=adjusting
+2026-12-08 19:30:08,783 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:08,783 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:08,784 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:08,984 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:08,985 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:09,185 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:09,186 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:09,387 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:09,588 ESP > DATA autodepth target_mm=400 reading_mm=325 filtered_mm=266.6 error_mm=133.4 direction=up pwm=169 state=adjusting
+2026-12-08 19:30:09,589 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:09,776 ESP > DATA autodepth target_mm=400 reading_mm=319 filtered_mm=279.7 error_mm=120.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:09,777 ESP > DATA autodepth target_mm=400 reading_mm=318 filtered_mm=289.3 error_mm=110.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:09,978 ESP > DATA autodepth target_mm=400 reading_mm=319 filtered_mm=296.7 error_mm=103.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:09,979 ESP > DATA autodepth target_mm=400 reading_mm=324 filtered_mm=303.5 error_mm=96.5 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,179 ESP > DATA autodepth target_mm=400 reading_mm=327 filtered_mm=309.4 error_mm=90.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,180 ESP > DATA autodepth target_mm=400 reading_mm=329 filtered_mm=314.3 error_mm=85.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,381 ESP > DATA autodepth target_mm=400 reading_mm=324 filtered_mm=316.7 error_mm=83.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,382 ESP > DATA autodepth target_mm=400 reading_mm=342 filtered_mm=323.0 error_mm=77.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,583 ESP > DATA autodepth target_mm=400 reading_mm=335 filtered_mm=326.0 error_mm=74.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,583 ESP > DATA autodepth target_mm=400 reading_mm=330 filtered_mm=327.0 error_mm=73.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,784 ESP > DATA autodepth target_mm=400 reading_mm=343 filtered_mm=331.0 error_mm=69.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,785 ESP > DATA autodepth target_mm=400 reading_mm=345 filtered_mm=334.5 error_mm=65.5 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,986 ESP > DATA autodepth target_mm=400 reading_mm=348 filtered_mm=337.9 error_mm=62.1 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,986 ESP > DATA autodepth target_mm=400 reading_mm=354 filtered_mm=341.9 error_mm=58.1 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:10,987 ESP > DATA autodepth target_mm=400 reading_mm=354 filtered_mm=344.9 error_mm=55.1 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:11,188 ESP > DATA autodepth target_mm=400 reading_mm=349 filtered_mm=346.0 error_mm=54.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:11,188 ESP > DATA autodepth target_mm=400 reading_mm=351 filtered_mm=347.2 error_mm=52.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:11,389 ESP > DATA autodepth target_mm=400 reading_mm=354 filtered_mm=348.9 error_mm=51.1 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:11,390 ESP > DATA autodepth target_mm=400 reading_mm=358 filtered_mm=351.2 error_mm=48.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:11,591 ESP > DATA autodepth target_mm=400 reading_mm=366 filtered_mm=354.9 error_mm=45.1 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:11,592 ESP > DATA autodepth target_mm=400 reading_mm=368 filtered_mm=358.2 error_mm=41.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:11,793 ESP > DATA autodepth target_mm=400 reading_mm=370 filtered_mm=361.1 error_mm=38.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:11,793 ESP > DATA autodepth target_mm=400 reading_mm=372 filtered_mm=363.8 error_mm=36.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:11,994 ESP > DATA autodepth target_mm=400 reading_mm=373 filtered_mm=366.1 error_mm=33.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:11,995 ESP > DATA autodepth target_mm=400 reading_mm=370 filtered_mm=367.1 error_mm=32.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:12,196 ESP > DATA autodepth target_mm=400 reading_mm=377 filtered_mm=369.6 error_mm=30.4 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:12,196 ESP > DATA autodepth target_mm=400 reading_mm=378 filtered_mm=371.7 error_mm=28.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:12,397 ESP > DATA autodepth target_mm=400 reading_mm=374 filtered_mm=372.3 error_mm=27.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:12,398 ESP > DATA autodepth target_mm=400 reading_mm=374 filtered_mm=372.7 error_mm=27.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:12,599 ESP > DATA autodepth target_mm=400 reading_mm=377 filtered_mm=373.8 error_mm=26.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:12,600 ESP > DATA autodepth target_mm=400 reading_mm=376 filtered_mm=374.3 error_mm=25.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:12,800 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:12,801 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:13,002 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:13,177 ESP > DATA autodepth target_mm=400 reading_mm=368 filtered_mm=372.7 error_mm=27.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:13,178 ESP > DATA autodepth target_mm=400 reading_mm=362 filtered_mm=370.1 error_mm=29.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:13,378 ESP > DATA autodepth target_mm=400 reading_mm=361 filtered_mm=367.8 error_mm=32.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:13,379 ESP > DATA autodepth target_mm=400 reading_mm=360 filtered_mm=365.8 error_mm=34.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:13,580 ESP > DATA autodepth target_mm=400 reading_mm=360 filtered_mm=364.4 error_mm=35.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:13,581 ESP > DATA autodepth target_mm=400 reading_mm=359 filtered_mm=363.0 error_mm=37.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:13,782 ESP > DATA autodepth target_mm=400 reading_mm=359 filtered_mm=362.0 error_mm=38.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:13,782 ESP > DATA autodepth target_mm=400 reading_mm=360 filtered_mm=361.5 error_mm=38.5 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:13,983 ESP > DATA autodepth target_mm=400 reading_mm=360 filtered_mm=361.1 error_mm=38.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:13,984 ESP > DATA autodepth target_mm=400 reading_mm=361 filtered_mm=361.1 error_mm=38.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:14,184 ESP > DATA autodepth target_mm=400 reading_mm=362 filtered_mm=361.3 error_mm=38.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:14,185 ESP > DATA autodepth target_mm=400 reading_mm=364 filtered_mm=362.0 error_mm=38.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:14,186 ESP > DATA autodepth target_mm=400 reading_mm=366 filtered_mm=363.0 error_mm=37.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:14,386 ESP > DATA autodepth target_mm=400 reading_mm=368 filtered_mm=364.2 error_mm=35.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:14,387 ESP > DATA autodepth target_mm=400 reading_mm=369 filtered_mm=365.4 error_mm=34.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:14,588 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:14,589 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:14,790 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:14,977 ESP > DATA autodepth target_mm=400 reading_mm=374 filtered_mm=367.6 error_mm=32.4 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:14,978 ESP > DATA autodepth target_mm=400 reading_mm=374 filtered_mm=369.2 error_mm=30.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,179 ESP > DATA autodepth target_mm=400 reading_mm=374 filtered_mm=370.4 error_mm=29.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,179 ESP > DATA autodepth target_mm=400 reading_mm=375 filtered_mm=371.5 error_mm=28.5 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,380 ESP > DATA autodepth target_mm=400 reading_mm=374 filtered_mm=372.2 error_mm=27.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,381 ESP > DATA autodepth target_mm=400 reading_mm=373 filtered_mm=372.4 error_mm=27.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,582 ESP > DATA autodepth target_mm=400 reading_mm=367 filtered_mm=371.0 error_mm=29.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,583 ESP > DATA autodepth target_mm=400 reading_mm=366 filtered_mm=369.8 error_mm=30.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,783 ESP > DATA autodepth target_mm=400 reading_mm=365 filtered_mm=368.6 error_mm=31.4 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,784 ESP > DATA autodepth target_mm=400 reading_mm=365 filtered_mm=367.7 error_mm=32.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,985 ESP > DATA autodepth target_mm=400 reading_mm=365 filtered_mm=367.0 error_mm=33.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,986 ESP > DATA autodepth target_mm=400 reading_mm=365 filtered_mm=366.5 error_mm=33.5 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:15,986 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:16,187 ESP > DATA autodepth_raw reading_mm=983 accepted=false filtered_mm=366.5 state=outlier_rejected
+2026-12-08 19:30:16,188 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:16,388 ESP > DATA autodepth_raw reading_mm=981 accepted=false filtered_mm=366.5 state=outlier_rejected
+2026-12-08 19:30:16,389 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:16,590 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:16,591 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:16,791 ESP > DATA autodepth target_mm=400 reading_mm=370 filtered_mm=367.4 error_mm=32.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:16,992 ESP > DATA autodepth target_mm=400 reading_mm=371 filtered_mm=368.3 error_mm=31.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:16,993 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:16,994 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:17,194 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:17,195 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:17,396 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:17,396 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:17,597 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:17,598 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:17,798 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:17,799 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:18,000 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:18,001 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:18,201 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:18,202 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:18,403 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:18,403 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:18,604 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:18,606 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:18,808 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:18,808 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:19,009 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:19,009 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:19,210 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:19,210 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:19,411 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:19,411 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:19,612 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:19,613 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:19,813 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:19,813 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:20,014 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:20,015 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:20,215 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:20,216 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:20,416 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:20,417 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:20,617 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:20,618 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:20,818 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:20,819 ESP > DATA autodepth_raw reading_mm=987 accepted=false filtered_mm=368.3 state=outlier_rejected
+2026-12-08 19:30:21,019 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:21,020 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:21,220 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:21,221 ESP > DATA autodepth_raw reading_mm=998 accepted=false filtered_mm=368.3 state=outlier_rejected
+2026-12-08 19:30:21,421 ESP > DATA autodepth_raw reading_mm=995 accepted=false filtered_mm=368.3 state=outlier_rejected
+2026-12-08 19:30:21,577 ESP > DATA autodepth target_mm=400 reading_mm=367 filtered_mm=368.0 error_mm=32.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:21,577 ESP > DATA autodepth target_mm=400 reading_mm=365 filtered_mm=367.2 error_mm=32.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:21,778 ESP > DATA autodepth target_mm=400 reading_mm=367 filtered_mm=367.2 error_mm=32.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:21,778 ESP > DATA autodepth target_mm=400 reading_mm=359 filtered_mm=365.1 error_mm=34.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:21,978 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:21,979 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:22,179 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:22,180 ESP > DATA autodepth_raw reading_mm=964 accepted=false filtered_mm=365.1 state=outlier_rejected
+2026-12-08 19:30:22,377 ESP > DATA autodepth target_mm=400 reading_mm=341 filtered_mm=359.1 error_mm=40.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:22,377 ESP > DATA autodepth target_mm=400 reading_mm=344 filtered_mm=355.3 error_mm=44.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:22,577 ESP > DATA autodepth target_mm=400 reading_mm=333 filtered_mm=349.7 error_mm=50.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:22,578 ESP > DATA autodepth target_mm=400 reading_mm=330 filtered_mm=344.8 error_mm=55.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:22,778 ESP > DATA autodepth target_mm=400 reading_mm=330 filtered_mm=341.1 error_mm=58.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:22,779 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:22,979 ESP > DATA autodepth target_mm=400 reading_mm=329 filtered_mm=338.1 error_mm=61.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:22,979 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:23,176 ESP > DATA autodepth target_mm=400 reading_mm=329 filtered_mm=335.8 error_mm=64.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:23,176 ESP > DATA autodepth target_mm=400 reading_mm=329 filtered_mm=334.1 error_mm=65.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:23,377 ESP > DATA autodepth target_mm=400 reading_mm=330 filtered_mm=333.1 error_mm=66.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:23,377 ESP > DATA autodepth target_mm=400 reading_mm=330 filtered_mm=332.3 error_mm=67.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:23,577 ESP > DATA autodepth target_mm=400 reading_mm=330 filtered_mm=331.7 error_mm=68.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:23,578 ESP > DATA autodepth target_mm=400 reading_mm=331 filtered_mm=331.5 error_mm=68.5 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:23,778 ESP > DATA autodepth target_mm=400 reading_mm=331 filtered_mm=331.4 error_mm=68.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:23,779 ESP > DATA autodepth target_mm=400 reading_mm=331 filtered_mm=331.3 error_mm=68.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:23,979 ESP > DATA autodepth target_mm=400 reading_mm=331 filtered_mm=331.2 error_mm=68.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:23,980 ESP > DATA autodepth target_mm=400 reading_mm=331 filtered_mm=331.2 error_mm=68.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:24,184 ESP > DATA autodepth target_mm=400 reading_mm=331 filtered_mm=331.1 error_mm=68.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:24,184 ESP > DATA autodepth target_mm=400 reading_mm=331 filtered_mm=331.1 error_mm=68.9 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:24,184 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:24,385 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:24,385 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:24,585 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:24,586 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:24,786 ESP > DATA autodepth target_mm=400 reading_mm=321 filtered_mm=328.6 error_mm=71.4 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:24,980 ESP > DATA autodepth target_mm=400 reading_mm=320 filtered_mm=326.4 error_mm=73.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:24,981 ESP > DATA autodepth target_mm=400 reading_mm=318 filtered_mm=324.3 error_mm=75.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:25,181 ESP > DATA autodepth target_mm=400 reading_mm=316 filtered_mm=322.2 error_mm=77.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:25,182 ESP > DATA autodepth target_mm=400 reading_mm=315 filtered_mm=320.4 error_mm=79.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:25,382 ESP > DATA autodepth target_mm=400 reading_mm=314 filtered_mm=318.8 error_mm=81.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:25,382 ESP > DATA autodepth target_mm=400 reading_mm=314 filtered_mm=317.6 error_mm=82.4 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:25,583 ESP > DATA autodepth target_mm=400 reading_mm=312 filtered_mm=316.2 error_mm=83.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:25,583 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:25,584 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:25,785 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:25,785 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:25,986 ESP > DATA autodepth_raw reading_mm=1559 accepted=false filtered_mm=316.2 state=outlier_rejected
+2026-12-08 19:30:25,986 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:26,187 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:26,187 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:26,388 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:26,576 ESP > DATA autodepth target_mm=400 reading_mm=303 filtered_mm=312.9 error_mm=87.1 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:26,577 ESP > DATA autodepth target_mm=400 reading_mm=302 filtered_mm=310.2 error_mm=89.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:26,777 ESP > DATA autodepth target_mm=400 reading_mm=301 filtered_mm=307.9 error_mm=92.1 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:26,778 ESP > DATA autodepth target_mm=400 reading_mm=301 filtered_mm=306.2 error_mm=93.8 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:26,978 ESP > DATA autodepth target_mm=400 reading_mm=300 filtered_mm=304.6 error_mm=95.4 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:26,978 ESP > DATA autodepth target_mm=400 reading_mm=300 filtered_mm=303.5 error_mm=96.5 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:27,179 ESP > DATA autodepth target_mm=400 reading_mm=299 filtered_mm=302.4 error_mm=97.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:27,179 ESP > DATA autodepth target_mm=400 reading_mm=299 filtered_mm=301.5 error_mm=98.5 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:27,380 ESP > DATA autodepth target_mm=400 reading_mm=303 filtered_mm=301.9 error_mm=98.1 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:27,380 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:27,381 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:27,581 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:27,581 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:27,782 ESP > DATA autodepth_raw reading_mm=1548 accepted=false filtered_mm=301.9 state=outlier_rejected
+2026-12-08 19:30:27,782 ESP > DATA autodepth_raw reading_mm=1539 accepted=false filtered_mm=301.9 state=outlier_rejected
+2026-12-08 19:30:27,983 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:27,983 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:28,184 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:28,184 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:28,385 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:28,385 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:28,586 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:28,775 ESP > DATA autodepth target_mm=400 reading_mm=280 filtered_mm=296.4 error_mm=103.6 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:28,776 ESP > DATA autodepth target_mm=400 reading_mm=278 filtered_mm=291.8 error_mm=108.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:28,976 ESP > DATA autodepth target_mm=400 reading_mm=276 filtered_mm=287.9 error_mm=112.1 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:28,977 ESP > DATA autodepth target_mm=400 reading_mm=275 filtered_mm=284.6 error_mm=115.4 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:29,178 ESP > DATA autodepth target_mm=400 reading_mm=273 filtered_mm=281.7 error_mm=118.3 direction=up pwm=153 state=adjusting
+2026-12-08 19:30:29,375 ESP > DATA autodepth target_mm=400 reading_mm=272 filtered_mm=279.3 error_mm=120.7 direction=up pwm=157 state=adjusting
+2026-12-08 19:30:29,375 ESP > DATA autodepth target_mm=400 reading_mm=271 filtered_mm=277.2 error_mm=122.8 direction=up pwm=161 state=adjusting
+2026-12-08 19:30:29,376 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:29,577 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:29,577 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:29,778 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:29,779 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:29,979 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:29,980 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:30,181 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:30,181 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:30,182 ESP > DATA autodepth_raw reading_mm=1513 accepted=false filtered_mm=277.2 state=outlier_rejected
+2026-12-08 19:30:30,382 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:30,383 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:30,583 ESP > DATA autodepth_raw reading_mm=1498 accepted=false filtered_mm=277.2 state=outlier_rejected
+2026-12-08 19:30:30,584 ESP > DATA autodepth_raw reading_mm=1504 accepted=false filtered_mm=277.2 state=outlier_rejected
+2026-12-08 19:30:30,785 ESP > DATA autodepth_raw reading_mm=2746 accepted=false filtered_mm=277.2 state=outlier_rejected
+2026-12-08 19:30:30,785 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:30,986 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:30,986 ESP > DATA autodepth_raw reading_mm=1488 accepted=false filtered_mm=277.2 state=outlier_rejected
+2026-12-08 19:30:31,187 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:31,188 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:31,388 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:31,389 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:31,589 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:31,590 ESP > DATA autodepth_raw reading_mm=2099 accepted=false filtered_mm=277.2 state=outlier_rejected
+2026-12-08 19:30:31,791 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:31,978 ESP > DATA autodepth target_mm=400 reading_mm=224 filtered_mm=263.9 error_mm=136.1 direction=up pwm=174 state=adjusting
+2026-12-08 19:30:31,979 ESP > DATA autodepth_raw reading_mm=1468 accepted=false filtered_mm=263.9 state=outlier_rejected
+2026-12-08 19:30:32,180 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:32,181 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:32,182 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:32,583 ESP > DATA autodepth target_mm=400 reading_mm=213 filtered_mm=251.2 error_mm=148.8 direction=up pwm=184 state=adjusting
+2026-12-08 19:30:32,584 ESP > DATA autodepth_raw reading_mm=2688 accepted=false filtered_mm=251.2 state=outlier_rejected
+2026-12-08 19:30:32,585 ESP > DATA autodepth target_mm=400 reading_mm=203 filtered_mm=239.1 error_mm=160.9 direction=up pwm=201 state=adjusting
+2026-12-08 19:30:32,785 ESP > DATA autodepth target_mm=400 reading_mm=200 filtered_mm=229.4 error_mm=170.6 direction=up pwm=214 state=adjusting
+2026-12-08 19:30:32,786 ESP > DATA autodepth target_mm=400 reading_mm=196 filtered_mm=221.0 error_mm=179.0 direction=up pwm=220 state=adjusting
+2026-12-08 19:30:32,978 ESP > DATA autodepth target_mm=400 reading_mm=193 filtered_mm=214.0 error_mm=186.0 direction=up pwm=220 state=adjusting
+2026-12-08 19:30:32,979 ESP > DATA autodepth target_mm=400 reading_mm=190 filtered_mm=208.0 error_mm=192.0 direction=up pwm=220 state=adjusting
+2026-12-08 19:30:33,180 ESP > DATA autodepth target_mm=400 reading_mm=188 filtered_mm=203.0 error_mm=197.0 direction=up pwm=220 state=adjusting
+2026-12-08 19:30:33,181 ESP > DATA autodepth_raw reading_mm=810 accepted=false filtered_mm=203.0 state=outlier_rejected
+2026-12-08 19:30:33,182 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:33,383 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:33,385 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:33,586 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:33,587 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:33,788 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:33,789 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:33,990 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:33,991 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:34,191 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:34,192 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:34,392 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:34,393 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:34,593 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:34,594 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:34,794 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:34,795 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:34,995 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:34,996 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:35,196 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:35,197 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:35,398 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:35,398 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:35,599 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:35,599 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:35,800 ESP > DATA autodepth target_mm=400 reading_mm=228 filtered_mm=209.3 error_mm=190.7 direction=up pwm=220 state=adjusting
+2026-12-08 19:30:35,801 ESP > DATA autodepth target_mm=400 reading_mm=230 filtered_mm=214.4 error_mm=185.6 direction=up pwm=220 state=adjusting
+2026-12-08 19:30:36,001 ESP > DATA autodepth target_mm=400 reading_mm=236 filtered_mm=219.8 error_mm=180.2 direction=up pwm=220 state=adjusting
+2026-12-08 19:30:36,002 ESP > DATA autodepth target_mm=400 reading_mm=243 filtered_mm=225.6 error_mm=174.4 direction=up pwm=220 state=adjusting
+2026-12-08 19:30:36,202 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:36,203 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:36,404 ESP > DATA autodepth target_mm=400 reading_mm=282 filtered_mm=239.7 error_mm=160.3 direction=up pwm=196 state=adjusting
+2026-12-08 19:30:36,604 ESP > DATA autodepth target_mm=400 reading_mm=284 filtered_mm=250.8 error_mm=149.2 direction=up pwm=184 state=adjusting
+2026-12-08 19:30:36,605 ESP > DATA autodepth target_mm=400 reading_mm=291 filtered_mm=260.8 error_mm=139.2 direction=up pwm=173 state=adjusting
+2026-12-08 19:30:36,784 ESP > DATA autodepth target_mm=400 reading_mm=298 filtered_mm=270.1 error_mm=129.9 direction=up pwm=163 state=adjusting
+2026-12-08 19:30:36,785 ESP > DATA autodepth target_mm=400 reading_mm=307 filtered_mm=279.3 error_mm=120.7 direction=up pwm=152 state=adjusting
+2026-12-08 19:30:36,977 ESP > DATA autodepth target_mm=400 reading_mm=311 filtered_mm=287.3 error_mm=112.7 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:36,978 ESP > DATA autodepth target_mm=400 reading_mm=321 filtered_mm=295.7 error_mm=104.3 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:37,178 ESP > DATA autodepth target_mm=400 reading_mm=329 filtered_mm=304.0 error_mm=96.0 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:37,179 ESP > DATA autodepth target_mm=400 reading_mm=343 filtered_mm=313.8 error_mm=86.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:37,380 ESP > DATA autodepth target_mm=400 reading_mm=358 filtered_mm=324.8 error_mm=75.2 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:37,380 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:37,381 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:37,581 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:37,582 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:37,782 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:37,783 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:37,984 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:37,984 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:38,185 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:38,185 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:38,386 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:38,386 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:38,587 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:38,588 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:38,788 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:38,789 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:38,989 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:38,990 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:39,191 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:39,385 ESP > DATA autodepth target_mm=400 reading_mm=548 filtered_mm=380.6 error_mm=19.4 direction=up pwm=150 state=adjusting
+2026-12-08 19:30:39,386 ESP > DATA autodepth target_mm=400 reading_mm=549 filtered_mm=422.7 error_mm=-22.7 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:39,578 ESP > DATA autodepth target_mm=400 reading_mm=554 filtered_mm=455.5 error_mm=-55.5 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:39,579 ESP > DATA autodepth target_mm=400 reading_mm=555 filtered_mm=480.4 error_mm=-80.4 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:39,779 ESP > DATA autodepth target_mm=400 reading_mm=553 filtered_mm=498.6 error_mm=-98.6 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:39,780 ESP > DATA autodepth target_mm=400 reading_mm=550 filtered_mm=511.4 error_mm=-111.4 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:39,981 ESP > DATA autodepth target_mm=400 reading_mm=548 filtered_mm=520.6 error_mm=-120.6 direction=down pwm=150 state=adjusting
+2026-12-08 19:30:40,174 ESP > DATA autodepth target_mm=400 reading_mm=544 filtered_mm=526.4 error_mm=-126.4 direction=down pwm=155 state=adjusting
+2026-12-08 19:30:40,175 ESP > DATA autodepth target_mm=400 reading_mm=546 filtered_mm=531.3 error_mm=-131.3 direction=down pwm=162 state=adjusting
+2026-12-08 19:30:40,176 ESP > DATA autodepth target_mm=400 reading_mm=541 filtered_mm=533.7 error_mm=-133.7 direction=down pwm=165 state=adjusting
+2026-12-08 19:30:40,377 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:40,378 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:40,575 ESP > DATA autodepth target_mm=400 reading_mm=537 filtered_mm=534.6 error_mm=-134.6 direction=down pwm=164 state=adjusting
+2026-12-08 19:30:40,576 ESP > DATA autodepth target_mm=400 reading_mm=532 filtered_mm=533.9 error_mm=-133.9 direction=down pwm=164 state=adjusting
+2026-12-08 19:30:40,777 ESP > DATA autodepth target_mm=400 reading_mm=532 filtered_mm=533.4 error_mm=-133.4 direction=down pwm=165 state=adjusting
+2026-12-08 19:30:40,777 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:40,975 ESP > DATA autodepth target_mm=400 reading_mm=529 filtered_mm=532.3 error_mm=-132.3 direction=down pwm=160 state=adjusting
+2026-12-08 19:30:40,976 ESP > DATA autodepth target_mm=400 reading_mm=530 filtered_mm=531.7 error_mm=-131.7 direction=down pwm=161 state=adjusting
+2026-12-08 19:30:41,177 ESP > DATA autodepth target_mm=400 reading_mm=538 filtered_mm=533.3 error_mm=-133.3 direction=down pwm=164 state=adjusting
+2026-12-08 19:30:41,178 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:41,379 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:41,380 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:41,381 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:41,582 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:41,582 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:41,783 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:41,784 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:41,984 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:41,985 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:42,187 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:42,188 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:42,388 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:42,389 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:42,591 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:42,592 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:42,793 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:42,794 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:42,994 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:42,995 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:43,196 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:43,197 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:43,398 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:43,398 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:43,600 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:43,600 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:43,801 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:43,801 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:44,003 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:44,003 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:44,203 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:44,204 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:44,404 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:44,405 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:44,605 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:44,606 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:44,806 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:44,806 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:45,007 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:45,007 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:45,208 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:45,209 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:45,409 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:45,410 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:45,611 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:45,611 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:45,811 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:45,812 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:46,012 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:46,012 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:46,213 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:46,213 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:46,413 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:46,414 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:46,614 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:46,614 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:46,815 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:46,815 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:47,015 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:47,016 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:47,216 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:47,216 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:47,417 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:47,417 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:47,617 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:47,618 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:47,818 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:47,818 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:48,019 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:48,019 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:48,219 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:48,220 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:48,420 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:48,421 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:48,621 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:48,621 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:48,821 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:48,822 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:49,022 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:49,023 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:49,223 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:49,224 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:49,425 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:49,425 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:49,626 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:49,626 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:49,827 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:49,828 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:50,028 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:50,029 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:50,229 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:50,230 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:50,431 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:50,431 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:50,632 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:50,632 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:50,833 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:50,834 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:51,034 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:51,035 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:51,236 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:51,236 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:51,437 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:51,438 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:51,638 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:51,639 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:51,839 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:51,840 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:52,041 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:52,041 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:52,242 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:52,243 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:52,443 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:52,444 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:52,645 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:52,645 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:52,846 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:52,846 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:53,047 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:53,048 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:53,249 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:53,250 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:53,451 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:53,452 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:53,653 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:53,654 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:53,855 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:53,856 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:54,057 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:54,057 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:54,258 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:54,258 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:54,458 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:54,459 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:54,659 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:54,660 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:54,860 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:54,861 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:55,061 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:55,061 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:55,262 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:55,262 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:55,463 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:55,463 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:55,664 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:55,665 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:55,865 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:55,866 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:56,067 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:56,067 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:56,268 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:56,268 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:56,469 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:56,470 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:56,670 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:56,670 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:56,871 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:56,872 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:57,072 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:57,073 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:57,274 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:57,274 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:57,474 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:57,475 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:57,675 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:57,675 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:57,876 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:57,876 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,076 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,077 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,277 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,277 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,478 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,478 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,679 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,679 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,679 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,880 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:58,880 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:59,081 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:59,081 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:59,282 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:59,283 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:59,484 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:59,485 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:59,686 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:59,687 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:59,887 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:30:59,888 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:00,089 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:00,090 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:00,291 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:00,291 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:00,491 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:00,492 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:00,696 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:00,696 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:00,897 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:00,897 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:01,097 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:01,098 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:01,298 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:01,298 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:01,499 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:01,499 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:01,700 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:01,700 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:01,900 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:01,901 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:02,101 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:02,101 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:02,302 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:02,303 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:02,504 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:02,505 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:02,706 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:02,707 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:02,909 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:02,910 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:03,111 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:03,112 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:03,313 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:03,314 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:03,514 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:03,514 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:03,715 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:03,715 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:03,916 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:03,916 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:04,117 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:04,118 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:04,318 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:04,319 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:04,519 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:04,519 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:04,720 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:04,720 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:04,920 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:04,921 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:05,121 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:05,122 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:05,322 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:05,322 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:05,523 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:05,524 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:05,734 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:05,734 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:05,935 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:05,935 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:06,136 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:06,137 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:06,338 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:06,339 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:06,540 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:06,540 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:06,741 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:06,741 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:06,942 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:06,943 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:07,143 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:07,144 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:07,345 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:07,345 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:07,546 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:07,547 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:07,747 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:07,748 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:07,949 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:07,950 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:08,151 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:08,152 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:08,356 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:08,356 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:08,557 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:08,558 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:08,758 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:08,759 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:08,959 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:08,960 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:09,160 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:09,161 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:09,361 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:09,362 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:09,562 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:09,563 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:09,763 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:09,763 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:09,964 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:09,964 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:10,164 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:10,165 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:10,365 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:10,366 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:10,566 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:10,567 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:10,767 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:10,768 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:10,969 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:10,969 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:11,170 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:11,170 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:11,371 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:11,371 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:11,572 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:11,572 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:11,773 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:11,773 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:11,974 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:11,974 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,175 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,175 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,375 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,376 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,577 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,577 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,778 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,778 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,778 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,978 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:12,979 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:13,179 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:13,180 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:13,380 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:13,381 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:13,582 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:13,582 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:13,784 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:13,785 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:13,986 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:13,987 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:14,188 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:14,192 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:14,393 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:14,393 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:14,594 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:14,595 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:14,796 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:14,797 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:14,998 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:14,999 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:15,200 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:15,200 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:15,401 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:15,401 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:15,602 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:15,602 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:15,802 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:15,803 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:16,003 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:16,004 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:16,204 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:16,205 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:16,405 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:16,405 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:16,606 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:16,606 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:16,807 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:16,807 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:17,008 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:17,008 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:17,208 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:17,209 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:17,409 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:17,410 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:17,610 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:17,610 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:17,811 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:17,811 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:18,012 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:18,012 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:18,212 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:18,213 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:18,413 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:18,414 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:18,614 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:18,614 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:18,815 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:18,815 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:19,016 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:19,016 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:19,217 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:19,218 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:19,418 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:19,419 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:19,620 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:19,620 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:19,821 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:19,822 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:20,023 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:20,023 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:20,224 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:20,225 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:20,425 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:20,426 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:20,627 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:20,628 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:20,829 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:20,830 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:21,034 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:21,034 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:21,236 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:21,237 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:21,438 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:21,439 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:21,640 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:21,640 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:21,841 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:21,842 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:22,042 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:22,043 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:22,243 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:22,244 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:22,444 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:22,445 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:22,646 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:22,646 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:22,847 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:22,848 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:23,048 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:23,049 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:23,250 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:23,251 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:23,452 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:23,452 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:23,653 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:23,654 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:23,855 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:23,856 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:24,056 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:24,057 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:24,258 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:24,259 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:24,459 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:24,460 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:24,661 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:24,662 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:24,863 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:24,864 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:25,066 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:25,066 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:25,267 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:25,267 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:25,467 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:25,468 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:25,668 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:25,669 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:25,869 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:25,869 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:26,070 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:26,070 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:26,271 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:26,272 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:26,473 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:26,473 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:26,675 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:26,675 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:26,876 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:26,876 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,077 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,077 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,078 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,278 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,279 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,479 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,480 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,681 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,681 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,881 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:27,882 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:28,082 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:28,083 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:28,283 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:28,283 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:28,484 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:28,484 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:28,685 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:28,685 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:28,886 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:28,886 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:29,087 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:29,087 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:29,288 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:29,289 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:29,489 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:29,490 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:29,690 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:29,691 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:29,891 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:29,892 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:30,092 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:30,093 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:30,294 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:30,294 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:30,495 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:30,496 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:30,696 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:30,697 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:30,898 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:30,899 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:31,099 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:31,100 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:31,301 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:31,301 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:31,502 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:31,502 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:31,703 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:31,705 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:31,906 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:31,907 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:32,108 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:32,108 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:32,309 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:32,310 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:32,511 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:32,512 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:32,713 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:32,714 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:32,915 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:32,917 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:33,118 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:33,119 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:33,320 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:33,321 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:33,522 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:33,523 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:33,724 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:33,725 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:33,927 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:33,928 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:34,129 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:34,129 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:34,330 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:34,330 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:34,531 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:34,531 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:34,732 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:34,733 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:34,933 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:34,934 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:35,134 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:35,135 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:35,336 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:35,336 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:35,537 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:35,537 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:35,738 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:35,738 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:35,939 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:35,940 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:36,141 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:36,141 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:36,342 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:36,342 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:36,543 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:36,543 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:36,743 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:36,744 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:36,944 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:36,945 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:37,145 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:37,145 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:37,346 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:37,346 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:37,547 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:37,547 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:37,748 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:37,748 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:37,949 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:37,950 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:38,150 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:38,151 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:38,351 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:38,352 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:38,552 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:38,553 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:38,753 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:38,754 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:38,955 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:38,955 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:39,155 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:39,156 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:39,357 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:39,358 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:39,558 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:39,559 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:39,759 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:39,760 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:39,961 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:39,962 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:40,163 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:40,165 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:40,366 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:40,367 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:40,568 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:40,569 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:40,770 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:40,771 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:40,973 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:40,974 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,174 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,175 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,377 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,377 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,378 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,578 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,579 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,780 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,780 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,981 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:41,982 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:42,183 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:42,184 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:42,384 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:42,385 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:42,586 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:42,586 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:42,787 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:42,788 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:42,989 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:42,989 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:43,190 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:43,190 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:43,391 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:43,391 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:43,583 received signal 2; shutting down
+2026-12-08 19:31:43,585 PI  > stop
+2026-12-08 19:31:43,592 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:43,594 ESP > ERR DEPTH_READ sensor=3 message=motors_stopped_waiting_for_valid_reading
+2026-12-08 19:31:43,951 done

@@ -1,0 +1,43 @@
+2026-12-03 23:11:33,750 connected on /dev/ttyUSB0
+2026-12-03 23:11:33,773 ESP> ets Jun  8 2016 00:22:57
+2026-12-03 23:11:33,773 ESP> rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-03 23:11:33,774 ESP> configsip: 0, SPIWP:0xee
+2026-12-03 23:11:33,774 ESP> clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-03 23:11:33,774 ESP> mode:DIO, clock div:1
+2026-12-03 23:11:33,774 ESP> load:0x3fff0030,len:4876
+2026-12-03 23:11:33,774 ESP> ho 0 tail 12 room 4
+2026-12-03 23:11:33,975 ESP> load:0x40078000,len:16532
+2026-12-03 23:11:33,975 ESP> load:0x40080400,len:3500
+2026-12-03 23:11:33,975 ESP> entry 0x400805b4
+2026-12-03 23:11:34,447 ESP> Beginning motor
+2026-12-03 23:11:34,447 ESP> Beginning motor
+2026-12-03 23:11:34,447 ESP> Beginning motor
+2026-12-03 23:11:34,448 ESP> Beginning motor
+2026-12-03 23:11:34,448 ESP> IMU init called
+2026-12-03 23:11:34,448 ESP> Free Six IMU Init Called
+2026-12-03 23:11:34,448 ESP> Init Acc
+2026-12-03 23:11:34,448 ESP> Init Gyro
+2026-12-03 23:11:34,448 ESP> Gyro Init called
+2026-12-03 23:11:34,448 ESP> Set sample rate done
+2026-12-03 23:11:34,449 ESP> set FSRange called
+2026-12-03 23:11:34,449 ESP> Gyro DLPF_FS: 22
+2026-12-03 23:11:34,449 ESP> FS Memory Read
+2026-12-03 23:11:34,449 ESP> FS Range set
+2026-12-03 23:11:34,449 ESP> Set range done
+2026-12-03 23:11:34,649 ESP> Set filter done
+2026-12-03 23:11:34,650 ESP> Set clock source done
+2026-12-03 23:11:34,650 ESP> ITG ready done
+2026-12-03 23:11:34,650 ESP> Set raw data ready done
+2026-12-03 23:11:34,650 ESP> Gyro Init Done
+2026-12-03 23:11:35,652 ESP> Calibrate Gyro
+2026-12-03 23:11:36,453 ESP> Free Six IMU Initialized
+2026-12-03 23:11:36,453 ESP> Six DOF initialized
+2026-12-03 23:11:36,454 ESP> INFO ready baud=115200 protocol=line-v1
+2026-12-03 23:11:36,454 ESP> INFO type=help_for_commands
+2026-12-03 23:11:36,454 PI > dance
+2026-12-03 23:11:36,654 ESP> OK command=DANCE put_in_the_water_now
+2026-12-03 23:11:54,684 ESP> OK command=dance state=complete
+2026-12-03 23:12:01,457 mission complete
+2026-12-03 23:12:01,458 PI > stop
+2026-12-03 23:12:01,494 ESP> OK command=stop
+2026-12-03 23:12:01,760 done

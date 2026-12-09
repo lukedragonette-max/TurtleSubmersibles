@@ -1,0 +1,97 @@
+2026-12-08 23:00:13,772 connected to ESP32 on /dev/ttyUSB0
+2026-12-08 23:00:15,773 ESP > ets Jun  8 2016 00:22:57
+2026-12-08 23:00:15,773 ESP > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-08 23:00:15,774 ESP > configsip: 0, SPIWP:0xee
+2026-12-08 23:00:15,775 ESP > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-08 23:00:15,775 ESP > mode:DIO, clock div:1
+2026-12-08 23:00:15,776 ESP > load:0x3fff0030,len:4876
+2026-12-08 23:00:15,776 ESP > ho 0 tail 12 room 4
+2026-12-08 23:00:15,777 ESP > load:0x40078000,len:16532
+2026-12-08 23:00:15,777 ESP > load:0x40080400,len:3500
+2026-12-08 23:00:15,778 ESP > entry 0x400805b4
+2026-12-08 23:00:15,778 ESP > Beginning motor
+2026-12-08 23:00:15,779 ESP > Beginning motor
+2026-12-08 23:00:15,780 ESP > Beginning motor
+2026-12-08 23:00:15,781 ESP > Beginning motor
+2026-12-08 23:00:15,781 ESP > IMU init called
+2026-12-08 23:00:15,782 ESP > Free Six IMU Init Called
+2026-12-08 23:00:15,783 ESP > Init Acc
+2026-12-08 23:00:15,783 ESP > Init Gyro
+2026-12-08 23:00:15,784 ESP > Gyro Init called
+2026-12-08 23:00:15,785 ESP > Set sample rate done
+2026-12-08 23:00:15,986 ESP > set FSRange called
+2026-12-08 23:00:15,986 ESP > Gyro DLPF_FS: 22
+2026-12-08 23:00:15,987 ESP > FS Memory Read
+2026-12-08 23:00:15,987 ESP > FS Range set
+2026-12-08 23:00:15,988 ESP > Set range done
+2026-12-08 23:00:15,988 ESP > Set filter done
+2026-12-08 23:00:15,988 ESP > Set clock source done
+2026-12-08 23:00:15,989 ESP > ITG ready done
+2026-12-08 23:00:15,989 ESP > Set raw data ready done
+2026-12-08 23:00:15,990 ESP > Gyro Init Done
+2026-12-08 23:00:15,990 ESP > Calibrate Gyro
+2026-12-08 23:00:16,391 ESP > Free Six IMU Initialized
+2026-12-08 23:00:16,392 ESP > Six DOF initialized
+2026-12-08 23:00:16,392 ESP > INFO ready baud=115200 protocol=line-v1
+2026-12-08 23:00:16,393 ESP > INFO type=help_for_commands
+2026-12-08 23:00:16,393 ESP32 startup confirmed
+2026-12-08 23:00:16,393 mission step 1: ('spear',)
+2026-12-08 23:00:16,433 Initialization successful.
+2026-12-08 23:00:16,434 Camera now open.
+2026-12-08 23:00:16,440 Camera configuration has been adjusted!
+2026-12-08 23:00:16,443 Configuration successful!
+2026-12-08 23:00:16,470 Camera started
+2026-12-08 23:00:20,574 spear: no Testudo (try 1/30); turning
+2026-12-08 23:00:20,575 PI  > motor 2 forward 180
+2026-12-08 23:00:21,714 PI  > motor 4 backward 180
+2026-12-08 23:00:21,814 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-08 23:00:22,017 ESP > OK command=motor number=4 direction=backward speed=180 max_runtime_ms=10000
+2026-12-08 23:00:22,217 PI  > motor 2 stop
+2026-12-08 23:00:22,530 PI  > motor 4 stop
+2026-12-08 23:00:22,631 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-08 23:00:22,846 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-08 23:00:25,335 spear: no Testudo (try 2/30); turning
+2026-12-08 23:00:25,335 PI  > motor 2 forward 180
+2026-12-08 23:00:26,766 PI  > motor 4 backward 180
+2026-12-08 23:00:26,866 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-08 23:00:27,078 ESP > OK command=motor number=4 direction=backward speed=180 max_runtime_ms=10000
+2026-12-08 23:00:27,278 PI  > motor 2 stop
+2026-12-08 23:00:27,587 PI  > motor 4 stop
+2026-12-08 23:00:27,687 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-08 23:00:27,890 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-08 23:00:30,386 spear: no Testudo (try 3/30); turning
+2026-12-08 23:00:30,386 PI  > motor 2 forward 180
+2026-12-08 23:00:32,210 PI  > motor 4 backward 180
+2026-12-08 23:00:32,310 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-08 23:00:32,522 ESP > OK command=motor number=4 direction=backward speed=180 max_runtime_ms=10000
+2026-12-08 23:00:32,722 PI  > motor 2 stop
+2026-12-08 23:00:33,826 PI  > motor 4 stop
+2026-12-08 23:00:33,926 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-08 23:00:34,129 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-08 23:00:36,733 spear: no Testudo (try 4/30); turning
+2026-12-08 23:00:36,734 PI  > motor 2 forward 180
+2026-12-08 23:00:43,447 PI  > motor 4 backward 180
+2026-12-08 23:00:43,547 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-08 23:00:43,759 ESP > OK command=motor number=4 direction=backward speed=180 max_runtime_ms=10000
+2026-12-08 23:00:43,958 PI  > motor 2 stop
+2026-12-08 23:00:48,678 PI  > motor 4 stop
+2026-12-08 23:00:48,779 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-08 23:00:48,981 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-08 23:00:50,753 spear: Testudo seen (try 5, bbox=(855, 446, 725, 634)); charging
+2026-12-08 23:00:50,753 PI  > motor 2 forward 180
+2026-12-08 23:00:50,895 PI  > motor 4 forward 180
+2026-12-08 23:00:50,995 ESP > OK command=motor number=2 direction=forward speed=180 max_runtime_ms=10000
+2026-12-08 23:00:51,207 ESP > OK command=motor number=4 direction=forward speed=180 max_runtime_ms=10000
+2026-12-08 23:00:56,007 PI  > motor 2 stop
+2026-12-08 23:01:01,027 ESP > ERR MOTOR_TIMEOUT message=motors_stopped_after_10_seconds
+2026-12-08 23:01:01,130 PI  > motor 4 stop
+2026-12-08 23:01:01,231 ESP > OK command=motor number=2 direction=stop speed=180 max_runtime_ms=10000
+2026-12-08 23:01:01,233 spear: done
+2026-12-08 23:01:01,234 mission step 2: ('record',)
+2026-12-08 23:01:01,234 recording ESP32 output; press Ctrl-C to stop
+2026-12-08 23:01:01,434 ESP > OK command=motor number=4 direction=stop speed=180 max_runtime_ms=10000
+2026-12-08 23:04:31,008 received signal 2; shutting down
+2026-12-08 23:04:31,024 Camera stopped
+2026-12-08 23:04:31,429 Camera closed successfully.
+2026-12-08 23:04:31,430 PI  > stop
+2026-12-08 23:04:31,787 done
