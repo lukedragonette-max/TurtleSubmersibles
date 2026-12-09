@@ -12,11 +12,7 @@
 */
 
 #define RXD2 16
-<<<<<<< HEAD
-#define TXD2 2
-=======
 #define TXD2 0
->>>>>>> ded3aad (Fixed sensor reading)
 #define TRIGGER_BYTE 0x55
 
 HardwareSerial SensorSerial(2);
@@ -117,18 +113,6 @@ void printStatus() {
 }
 
 void setup() {
-  pinMode(0, OUTPUT);
-  pinMode(2, OUTPUT);
-  pinMode(4, OUTPUT);
-
-  digitalWrite(0, HIGH);
-  digitalWrite(2, HIGH);
-  digitalWrite(4, HIGH);
-
-  delay(500);
-
-  pinMode(RXD2, INPUT);
-  delay(100);
   Serial.begin(115200);
   delay(500);
 

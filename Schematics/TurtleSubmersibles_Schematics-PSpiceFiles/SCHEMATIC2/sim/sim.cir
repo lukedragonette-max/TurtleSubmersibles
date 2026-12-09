@@ -1,4 +1,4 @@
-** Profile: "SCHEMATIC2-sim"  [ C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\TurtleSubmersibles_Schematics-PSpiceFiles\SCHEMATIC2\sim.sim ] 
+** Profile: "SCHEMATIC2-sim"  [ c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubmersibles_schematics-PSpiceFiles\SCHEMATIC2\sim.sim ] 
 
 ** Creating circuit file "sim.cir" 
 ** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
@@ -10,7 +10,7 @@
 .lib "nom.lib" 
 
 *Analysis directives: 
-.TRAN  0 10s 0 1m 
+.TRAN  0 100u 0 
 .OPTIONS ADVCONV
 .PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
 .INC "..\SCHEMATIC2.net" 

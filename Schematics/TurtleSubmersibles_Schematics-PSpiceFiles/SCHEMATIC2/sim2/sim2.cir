@@ -1,0 +1,20 @@
+** Profile: "SCHEMATIC2-sim2"  [ c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubmersibles_schematics-pspicefiles\schematic2\sim2.sim ] 
+
+** Creating circuit file "sim2.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+.LIB "C:/Users/strin/Documents/University of Maryland/ENEE 408V/MCP6001_MM_G/MCP6001.lib" 
+* From [PSPICE NETLIST] section of C:\Users\strin\AppData\Roaming\SPB_Data\cdssetup\OrCAD_PSpice\25.1.0\PSpice.ini file:
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 100us 0 1us 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC2.net" 
+
+
+.END

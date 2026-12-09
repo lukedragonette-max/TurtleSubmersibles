@@ -1,8 +1,16 @@
 * source TURTLESUBMERSIBLES_SCHEMATICS
-V_V2         N11152 0 7.4
-V_V3         N14169 0  
-+PULSE 7.4 0 1s 1n 1n 4s 7s
-M_M1         N13803 N14111 N11152 N11152 MbreakP           
-R_R4         0 N13803  1k TC=0,0 
-R_R5         N14169 N14111  1M TC=0,0 
-C_C1         N14169 N14111  4.7uF  TC=0,0 
+V_V3         N23331 0  
++PULSE 1.9V 3.3V 0 0 0 8.8u 17.6u
+V_V4         N22372 0 3.3Vdc
+V_V5         N23510 0 2.721Vdc
+V_V6         0 N23870 0
+X_U2A         N23331 N23510 N22410 N22372 N23870 awbtlc272
+V_V7         N24766 0  
++PULSE 1.9V 3.3V 0 0 0 8.8u 17.6u
+C_C1         N25788 N24766  10n  TC=0,0 
+V_V8         N26038 0 3.3Vdc
+M_M1         N27610 N25788 N26508 N26508 MbreakN           
+R_R2         N27614 N26038  1000k TC=0,0 
+R_R3         0 N26508  1k TC=0,0 
+R_R4         0 N25788  100k TC=0,0 
+R_R5         N27610 N27614  10k TC=0,0 

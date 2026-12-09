@@ -1,0 +1,58 @@
+
+**** 11/24/26 12:17:13 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+
+ ** Profile: "SCHEMATIC2-sim2"  [ c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubme
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "sim2.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+.LIB "C:/Users/strin/Documents/University of Maryland/ENEE 408V/MCP6001_MM_G/MCP6001.lib" 
+* From [PSPICE NETLIST] section of C:\Users\strin\AppData\Roaming\SPB_Data\cdssetup\OrCAD_PSpice\25.1.0\PSpice.ini file:
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 100us 0 1us 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC2.net" 
+
+
+
+**** INCLUDING SCHEMATIC2.net ****
+* source TURTLESUBMERSIBLES_SCHEMATICS
+V_V3         N23331 0  
++PULSE 1.9V 3.3V 0 0 0 8.8u 17.6u
+V_V4         N22372 0 3.3Vdc
+V_V5         N23510 0 2.721Vdc
+V_V6         0 N23870 0
+X_U2A         N23331 N23510 N22410 N22372 N23870 awbtlc272
+V_V7         N24766 0  
++PULSE 1.9V 3.3V 0 0 0 8.8u 17.6u
+C_C1         N25788 N24766  10n  TC=0,0 
+V_V8         N26038 0 3.3Vdc
+M_M1         N27610 N25788 N26508 N26508 MbreakN           
+R_R2         N27614 N26038  1000k TC=0,0 
+R_R3         0 N26508  1k TC=0,0 
+R_R4         0 N25788  100k TC=0,0 
+R_R5         N27610 N27614  1k TC=0,0 
+C_C2         N27614 N27970  1n  TC=0,0 
+
+**** RESUMING sim2.cir ****
+.END
+
+ERROR(ORPSIM-15141): Less than 2 connections at node N27970.
+
+ERROR(ORPSIM-15142): Node N27970 is floating
+

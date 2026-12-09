@@ -46,11 +46,11 @@ static const float TONE_FREQ_HZ[16] = {
     49000.0f   // tone 15
 };
 
-#define SYMBOL_RATE_HZ   75
+#define SYMBOL_RATE_HZ   20
 #define SYMBOL_PERIOD_US (1000000ULL / SYMBOL_RATE_HZ)
 
 // The number of bits must be divisible by BITS_PER_SYMBOL.
-static const char BIT_PATTERN[] = "0011111001100101";
+static const char BIT_PATTERN[] = "101100";
 static constexpr size_t PATTERN_BITS = sizeof(BIT_PATTERN) - 1;
 static constexpr size_t PATTERN_SYMBOLS = PATTERN_BITS / BITS_PER_SYMBOL;
 

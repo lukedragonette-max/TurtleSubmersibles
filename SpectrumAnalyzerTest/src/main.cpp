@@ -144,7 +144,7 @@ static void adc_init() {
 // LEDC runs off its own hardware timer -- no CPU/DMA cost once configured,
 // and (unlike the DAC cosine generator) it supports changing frequency
 // live via ledcChangeFrequency(), no stop/delete/recreate needed.
-#define SQUARE_FREQ_MIN_HZ  20000.0f
+#define SQUARE_FREQ_MIN_HZ  8000.0f
 #define SQUARE_FREQ_MAX_HZ  40000.0f
 
 static void square_out_init() {

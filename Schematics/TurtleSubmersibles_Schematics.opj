@@ -1,6 +1,6 @@
 (ExpressProject "TurtleSubmersibles_Schematics"
   (ProjectVersion "19981106")
-  (SoftwareVersion "25.1 S050 (4459063)  [7/18/2026]-[10/15/26]")
+  (SoftwareVersion "25.1 S050 (4459063)  [7/18/2026]-[11/24/26]")
   (ProjectType "Analog or A/D Mixed Mode")
   (Folder "Design Resources"
     (Folder "Library"
@@ -20,22 +20,35 @@
       (Type "Schematic Design"))
     (BuildFileAddedOrDeleted "x")
     (CompileFileAddedOrDeleted "x")
-    (PSPICE_Regenerate_Netlist_Flag "FALSE"))
+    (PSPICE_Regenerate_Netlist_Flag "FALSE")
+    (RootChangedForceReNetlist "x"))
   (Folder "Layout")
   (Folder "Outputs"
     (File
        ".\turtlesubmersibles_schematics-pspicefiles\schematic1\schematic1.net"
+      (Type "Report"))
+    (File
+       ".\turtlesubmersibles_schematics-pspicefiles\schematic2\schematic2.net"
       (Type "Report")))
   (Folder "PSpice Resources"
     (Folder "Simulation Profiles"
-      (ActiveProfile
-         ".\turtlesubmersibles_schematics-pspicefiles\schematic1\sim.sim")
       (File.PSpice.{09528990-3187-11D2-BC7B-00A0C90CBF91}
          ".\turtlesubmersibles_schematics-pspicefiles\schematic1\sim.sim"
         (DisplayName "SCHEMATIC1-sim")
+        (Type "PSpice Profile"))
+      (ActiveProfile
+         ".\turtlesubmersibles_schematics-pspicefiles\schematic2\sim2.sim")
+      (File.PSpice.{09528990-3187-11D2-BC7B-00A0C90CBF91}
+         ".\turtlesubmersibles_schematics-pspicefiles\schematic2\sim2.sim"
+        (DisplayName "SCHEMATIC2-sim2")
         (Type "PSpice Profile")))
     (Folder "Model Libraries"
-      (Sort User))
+      (Sort User)
+      (File
+         "C:\Users\strin\Documents\University of Maryland\ENEE 408V\MCP6001_MM_G\MCP6001.lib"
+        (Type "PSpiceLibrary")
+        (DisplayName
+           "C:\Users\strin\Documents\University of Maryland\ENEE 408V\MCP6001_MM_G\MCP6001.lib")))
     (Folder "Stimulus Files"
       (Sort User))
     (Folder "Include Files"
@@ -44,13 +57,58 @@
   (Folder "Logs")
   (MPSSessionName "strin")
   (PartMRUSelector
-    (0
-      (LibraryName "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
+    (C
+      (FullPartName "C.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
       (DeviceIndex "0"))
     (R
       (FullPartName "R.Normal")
       (LibraryName
          "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
+      (DeviceIndex "0"))
+    (MbreakN3
+      (FullPartName "MbreakN3.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\BREAKOUT.OLB")
+      (DeviceIndex "0"))
+    (MbreakP3
+      (FullPartName "MbreakP3.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\BREAKOUT.OLB")
+      (DeviceIndex "0"))
+    (IRF510
+      (FullPartName "IRF510.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\IRF.OLB")
+      (DeviceIndex "0"))
+    (TLC272
+      (FullPartName "TLC272.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\ADVANLS\OPA.OLB")
+      (DeviceIndex "0"))
+    (OPAMP
+      (FullPartName "OPAMP.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
+      (DeviceIndex "0"))
+    (0
+      (LibraryName "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
+      (DeviceIndex "0"))
+    (VDC
+      (FullPartName "VDC.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\SOURCE.OLB")
+      (DeviceIndex "0"))
+    (MCP6001
+      (FullPartName "MCP6001.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\MICROCHIP_OPAMP.OLB")
+      (DeviceIndex "0"))
+    (VPULSE
+      (FullPartName "VPULSE.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\SOURCE.OLB")
       (DeviceIndex "0"))
     (GND
       (LibraryName "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
@@ -59,11 +117,6 @@
       (FullPartName "Reed Switch.Normal")
       (LibraryName
          "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\LIBRARIES\REED_SWITCH.OLB")
-      (DeviceIndex "0"))
-    (MbreakP3
-      (FullPartName "MbreakP3.Normal")
-      (LibraryName
-         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\BREAKOUT.OLB")
       (DeviceIndex "0"))
     (SC01949
       (FullPartName "SC01949.Normal")
@@ -74,11 +127,6 @@
       (FullPartName "SC0687-1.Normal")
       (LibraryName
          "C:\USERS\STRIN\APPDATA\ROAMING\SPB_DATA\CDSSETUP\ORCAD_CAPTURE\25.1.0\TEMP\DOWNLOADED_PARTS\SNAPEDA_PART_1790824319\SC0687.OLB")
-      (DeviceIndex "0"))
-    (VDC
-      (FullPartName "VDC.Normal")
-      (LibraryName
-         "C:\CADENCE\ORCADX_25.1\TOOLS\CAPTURE\LIBRARY\PSPICE\SOURCE.OLB")
       (DeviceIndex "0"))
     (SEN0140
       (FullPartName "SEN0140.Normal")
@@ -112,27 +160,31 @@
          "c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubmersibles_schematics.dsn")
       (Path "Design Resources"
          "c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubmersibles_schematics.dsn"
+         "SCHEMATIC2")
+      (Path "Design Resources"
+         "c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubmersibles_schematics.dsn"
          "SCHEMATIC1")
       (Path "Design Resources" "Library")
       (Path "Outputs")
       (Select "Design Resources"
          "c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubmersibles_schematics.dsn"
-         "SCHEMATIC1"))
+         "SCHEMATIC2" "PAGE1"))
     (HierarchyView)
     (Doc
       (Type "COrCapturePMDoc")
       (Frame
-        (Placement "44 0 1 -1 -1 -1 -1 0 200 0 1267"))
+        (Placement "44 0 1 -1 -1 -1 -1 0 200 0 1261"))
       (Tab 0))
     (Doc
       (Type "COrSchematicDoc")
       (Frame
-        (Placement "44 0 1 -1 -1 5 24 5 2314 24 1285")
-        (Scroll "-255 40")
-        (Zoom "182"))
+        (Placement "44 0 1 -1 -1 5 24 5 1028 24 1279")
+        (Scroll "0 0")
+        (Zoom "171")
+        (Occurrence "/"))
       (Path
          "C:\USERS\STRIN\DOCUMENTS\UNIVERSITY OF MARYLAND\ENEE 408V\TURTLESUBMERSIBLES\SCHEMATICS\TURTLESUBMERSIBLES_SCHEMATICS.DSN")
-      (Schematic "SCHEMATIC1")
+      (Schematic "SCHEMATIC2")
       (Page "PAGE1")))
   (LastUsedLibraryBrowseDirectory
      "C:\Users\strin\Documents\University of Maryland\ENEE 408V\TurtleSubmersibles\Schematics\Libraries"))
