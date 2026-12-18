@@ -1,5 +1,5 @@
-
-**** 11/24/26 13:34:54 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+
+**** 12/18/26 15:07:14 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
 
  ** Profile: "SCHEMATIC2-sim2"  [ c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubme
 
@@ -43,7 +43,7 @@ V_V7         N24766 0
 C_C1         N25788 N24766  10n  TC=0,0 
 V_V8         N26038 0 3.3Vdc
 M_M1         N27610 N25788 N26508 N26508 MbreakN           
-R_R2         N27614 N26038  1000k TC=0,0 
+R_R2         N27614 N26038  100k TC=0,0 
 R_R3         0 N26508  1k TC=0,0 
 R_R4         0 N25788  100k TC=0,0 
 R_R5         N27610 N27614  10k TC=0,0 
@@ -51,7 +51,7 @@ R_R5         N27610 N27614  10k TC=0,0
 **** RESUMING sim2.cir ****
 .END
 
-**** 11/24/26 13:34:54 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+**** 12/18/26 15:07:14 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
 
  ** Profile: "SCHEMATIC2-sim2"  [ c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubme
 
@@ -75,7 +75,7 @@ R_R5         N27610 N27614  10k TC=0,0
          XTI    1.000000E-15 
 
 
-**** 11/24/26 13:34:54 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+**** 12/18/26 15:07:14 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
 
  ** Profile: "SCHEMATIC2-sim2"  [ c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubme
 
@@ -124,7 +124,7 @@ WARNING(ORPSIM-15459): In device V_V3, default values (TR=1.00e-09, TF=1.00e-09)
 
 WARNING(ORPSIM-15459): In device V_V7, default values (TR=1.00e-09, TF=1.00e-09) are used for zero TR and TF. Use the DEFTR and DEFTF options to control these defaults. To disable default value usage for zero TR and TF, specify the DISABLE_DEFAULT_PULSE_PARAMS option.
 
-**** 11/24/26 13:34:54 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+**** 12/18/26 15:07:14 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
 
  ** Profile: "SCHEMATIC2-sim2"  [ c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubme
 
@@ -204,7 +204,7 @@ WARNING(ORPSIM-15459): In device V_V7, default values (TR=1.00e-09, TF=1.00e-09)
 
           JOB CONCLUDED
 
-**** 11/24/26 13:34:54 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
+**** 12/18/26 15:07:14 ***** PSpice 25.1.0 (18 July 2026) ***** ID# 0 ********
 
  ** Profile: "SCHEMATIC2-sim2"  [ c:\users\strin\documents\university of maryland\enee 408v\turtlesubmersibles\schematics\turtlesubme
 
@@ -216,5 +216,5 @@ WARNING(ORPSIM-15459): In device V_V7, default values (TR=1.00e-09, TF=1.00e-09)
 
 
 
-  Total job time (using Solver 1)   =         .09
+  Total job time (using Solver 1)   =        1.36
 

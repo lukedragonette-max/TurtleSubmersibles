@@ -601,12 +601,12 @@
             ("level"	"0")
             ("model_params"
                 ("VALUE"
-                    ("value"	"1000k")
+                    ("value"	"100k")
                     ("pspice_param"	"VALUE")
                     ("distrib"	"FLAT")
                 )
                 ("BiasValue Power"
-                    ("value"	"1.096e-18W")
+                    ("value"	"10.96e-18W")
                     ("pspice_param"	"BiasValue Power")
                 )
                 ("DIST"
