@@ -1,0 +1,42 @@
+2026-12-16 22:02:18,976 connected to ESP32 on /dev/ttyUSB0
+2026-12-16 22:02:20,977 ESP > ets Jun  8 2016 00:22:57
+2026-12-16 22:02:20,977 ESP > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-16 22:02:20,978 ESP > configsip: 0, SPIWP:0xee
+2026-12-16 22:02:20,978 ESP > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-16 22:02:20,979 ESP > mode:DIO, clock div:1
+2026-12-16 22:02:20,979 ESP > load:0x3fff0030,len:4876
+2026-12-16 22:02:20,979 ESP > ho 0 tail 12 room 4
+2026-12-16 22:02:20,980 ESP > load:0x40078000,len:16532
+2026-12-16 22:02:20,980 ESP > load:0x40080400,len:3500
+2026-12-16 22:02:20,980 ESP > entry 0x400805b4
+2026-12-16 22:02:20,980 ESP > Beginning motor
+2026-12-16 22:02:20,981 ESP > Beginning motor
+2026-12-16 22:02:20,981 ESP > Beginning motor
+2026-12-16 22:02:20,982 ESP > Beginning motor
+2026-12-16 22:02:20,983 ESP > IMU init called
+2026-12-16 22:02:20,984 ESP > Free Six IMU Init Called
+2026-12-16 22:02:20,984 ESP > Init Acc
+2026-12-16 22:02:20,985 ESP > Init Gyro
+2026-12-16 22:02:20,985 ESP > Gyro Init called
+2026-12-16 22:02:20,985 ESP > Set sample rate done
+2026-12-16 22:02:20,985 ESP > set FSRange called
+2026-12-16 22:02:20,986 ESP > Gyro DLPF_FS: 22
+2026-12-16 22:02:20,987 ESP > FS Memory Read
+2026-12-16 22:02:20,987 ESP > FS Range set
+2026-12-16 22:02:20,987 ESP > Set range done
+2026-12-16 22:02:20,988 ESP > Set filter done
+2026-12-16 22:02:20,988 ESP > Set clock source done
+2026-12-16 22:02:20,989 ESP > ITG ready done
+2026-12-16 22:02:20,990 ESP > Set raw data ready done
+2026-12-16 22:02:20,990 ESP > Gyro Init Done
+2026-12-16 22:02:20,991 ESP > Calibrate Gyro
+2026-12-16 22:02:21,538 ESP > Free Six IMU Initialized
+2026-12-16 22:02:21,549 ESP > Six DOF initialized
+2026-12-16 22:02:21,549 ESP > INFO ready baud=115200 protocol=line-v1
+2026-12-16 22:02:21,550 ESP > INFO type=help_for_commands
+2026-12-16 22:02:21,550 ESP32 startup confirmed
+2026-12-16 22:02:21,550 mission step 1: ('send', 'move down 180')
+2026-12-16 22:02:21,553 PI  > move down 180
+2026-12-16 22:02:21,553 mission step 2: ('record',)
+2026-12-16 22:02:21,553 recording ESP32 output; press Ctrl-C to stop
+2026-12-16 22:02:21,661 ESP > OK command=move direction=down speed=180 max_runtime_ms=10000000

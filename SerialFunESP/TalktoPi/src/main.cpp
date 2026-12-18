@@ -16,7 +16,7 @@ const size_t SERIAL_LINE_MAX = 96;
 
 const uint32_t SENSOR_STREAM_INTERVAL_MS = 250;
 const uint32_t IMU_STREAM_INTERVAL_MS = 250;
-const uint32_t MOTOR_MAX_RUNTIME_MS = 10000;
+const uint32_t MOTOR_MAX_RUNTIME_MS = 10000000;
 
 // Auto-depth waits for the selected sensor to produce a non-zero reading.
 // That first valid reading becomes the hold target.
@@ -572,7 +572,7 @@ void updateMotorWatchdog() {
 void runMotion(const String& motion, uint8_t speed) {
     String direction = motion;
     direction.toLowerCase();
-
+    
     if (autoDepthState != AUTODEPTH_IDLE && (direction == "up" || direction == "down")) {
         printError("BUSY", "autodepth_owns_vertical_motors");
         return;

@@ -1,0 +1,46 @@
+2026-12-16 18:52:08,448 connected to ESP32 on /dev/ttyUSB0
+2026-12-16 18:52:10,450 ESP > ets Jun  8 2016 00:22:57
+2026-12-16 18:52:10,451 ESP > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-16 18:52:10,452 ESP > configsip: 0, SPIWP:0xee
+2026-12-16 18:52:10,452 ESP > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-16 18:52:10,453 ESP > mode:DIO, clock div:1
+2026-12-16 18:52:10,454 ESP > load:0x3fff0030,len:4876
+2026-12-16 18:52:10,454 ESP > ho 0 tail 12 room 4
+2026-12-16 18:52:10,455 ESP > load:0x40078000,len:16532
+2026-12-16 18:52:10,456 ESP > load:0x40080400,len:3500
+2026-12-16 18:52:10,457 ESP > entry 0x400805b4
+2026-12-16 18:52:10,457 ESP > Beginning motor
+2026-12-16 18:52:10,459 ESP > Beginning motor
+2026-12-16 18:52:10,461 ESP > Beginning motor
+2026-12-16 18:52:10,461 ESP > Beginning motor
+2026-12-16 18:52:10,462 ESP > IMU init called
+2026-12-16 18:52:10,463 ESP > Free Six IMU Init Called
+2026-12-16 18:52:10,463 ESP > Init Acc
+2026-12-16 18:52:10,464 ESP > Init Gyro
+2026-12-16 18:52:10,465 ESP > Gyro Init called
+2026-12-16 18:52:10,465 ESP > Set sample rate done
+2026-12-16 18:52:10,466 ESP > set FSRange called
+2026-12-16 18:52:10,467 ESP > Gyro DLPF_FS: 22
+2026-12-16 18:52:10,468 ESP > FS Memory Read
+2026-12-16 18:52:10,469 ESP > FS Range set
+2026-12-16 18:52:10,470 ESP > Set range done
+2026-12-16 18:52:10,471 ESP > Set filter done
+2026-12-16 18:52:10,471 ESP > Set clock source done
+2026-12-16 18:52:10,472 ESP > ITG ready done
+2026-12-16 18:52:10,473 ESP > Set raw data ready done
+2026-12-16 18:52:10,474 ESP > Gyro Init Done
+2026-12-16 18:52:10,474 ESP > Calibrate Gyro
+2026-12-16 18:52:11,022 ESP > Free Six IMU Initialized
+2026-12-16 18:52:11,034 ESP > Six DOF initialized
+2026-12-16 18:52:11,035 ESP > INFO ready baud=115200 protocol=line-v1
+2026-12-16 18:52:11,036 ESP > INFO type=help_for_commands
+2026-12-16 18:52:11,037 ESP32 startup confirmed
+2026-12-16 18:52:11,037 mission step 1: ('send', 'acoustic on')
+2026-12-16 18:52:11,038 ESP > INFO acoustic_receiver bits_per_symbol=2 tones=4 symbol_rate_hz=10
+2026-12-16 18:52:11,041 PI  > acoustic on
+2026-12-16 18:52:11,042 mission step 2: ('record',)
+2026-12-16 18:52:11,042 recording ESP32 output; press Ctrl-C to stop
+2026-12-16 18:52:11,054 ESP > OK command=acoustic_stream state=on format=bits_with_SYNC_and_PACKET_OK_BAD_CHECKSUM_markers
+2026-12-16 18:54:01,776 received signal 2; shutting down
+2026-12-16 18:54:01,777 PI  > stop
+2026-12-16 18:54:02,134 done

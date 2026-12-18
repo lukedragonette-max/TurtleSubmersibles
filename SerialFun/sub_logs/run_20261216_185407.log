@@ -1,0 +1,45 @@
+2026-12-16 18:54:07,428 connected to ESP32 on /dev/ttyUSB0
+2026-12-16 18:54:09,429 ESP > ets Jun  8 2016 00:22:57
+2026-12-16 18:54:09,430 ESP > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-16 18:54:09,430 ESP > configsip: 0, SPIWP:0xee
+2026-12-16 18:54:09,430 ESP > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-16 18:54:09,431 ESP > mode:DIO, clock div:1
+2026-12-16 18:54:09,431 ESP > load:0x3fff0030,len:4876
+2026-12-16 18:54:09,431 ESP > ho 0 tail 12 room 4
+2026-12-16 18:54:09,432 ESP > load:0x40078000,len:16532
+2026-12-16 18:54:09,432 ESP > load:0x40080400,len:3500
+2026-12-16 18:54:09,432 ESP > entry 0x400805b4
+2026-12-16 18:54:09,432 ESP > Beginning motor
+2026-12-16 18:54:09,433 ESP > Beginning motor
+2026-12-16 18:54:09,433 ESP > Beginning motor
+2026-12-16 18:54:09,433 ESP > Beginning motor
+2026-12-16 18:54:09,433 ESP > IMU init called
+2026-12-16 18:54:09,434 ESP > Free Six IMU Init Called
+2026-12-16 18:54:09,434 ESP > Init Acc
+2026-12-16 18:54:09,434 ESP > Init Gyro
+2026-12-16 18:54:09,434 ESP > Gyro Init called
+2026-12-16 18:54:09,435 ESP > Set sample rate done
+2026-12-16 18:54:09,435 ESP > set FSRange called
+2026-12-16 18:54:09,435 ESP > Gyro DLPF_FS: 22
+2026-12-16 18:54:09,435 ESP > FS Memory Read
+2026-12-16 18:54:09,436 ESP > FS Range set
+2026-12-16 18:54:09,436 ESP > Set range done
+2026-12-16 18:54:09,436 ESP > Set filter done
+2026-12-16 18:54:09,436 ESP > Set clock source done
+2026-12-16 18:54:09,437 ESP > ITG ready done
+2026-12-16 18:54:09,437 ESP > Set raw data ready done
+2026-12-16 18:54:09,438 ESP > Gyro Init Done
+2026-12-16 18:54:09,438 ESP > Calibrate Gyro
+2026-12-16 18:54:10,003 ESP > Free Six IMU Initialized
+2026-12-16 18:54:10,014 ESP > Six DOF initialized
+2026-12-16 18:54:10,014 ESP > INFO ready baud=115200 protocol=line-v1
+2026-12-16 18:54:10,015 ESP > INFO type=help_for_commands
+2026-12-16 18:54:10,015 ESP32 startup confirmed
+2026-12-16 18:54:10,015 mission step 1: imu
+2026-12-16 18:54:10,016 unknown mission step: 'imu'
+2026-12-16 18:54:10,016 mission step 2: ('record',)
+2026-12-16 18:54:10,016 recording ESP32 output; press Ctrl-C to stop
+2026-12-16 18:54:10,026 ESP > INFO acoustic_receiver bits_per_symbol=2 tones=4 symbol_rate_hz=10
+2026-12-16 18:54:59,952 received signal 2; shutting down
+2026-12-16 18:54:59,955 PI  > stop
+2026-12-16 18:55:00,312 done

@@ -42,9 +42,10 @@ PORTS = ["/dev/ttyUSB0", "/dev/ttyUSB1", "/dev/ttyACM0"]
 
 
 MISSION = [
-    ("send", "autodepth 300"),
+    # ("send", "imu", "on"),
+    #("send", "autodepth 300"),
     # ("wait", 10),
-    # ("send", "move left 180"),
+    ("send", "move down 180"),
     # ("wait", 10),
     # ("send", "move left 180"),
     # ("wait", 10),
@@ -336,23 +337,23 @@ def find_testudo(frame):
     return cube, annotated
 
 
-def horizontal_stop(link):
+"""def horizontal_stop(link):
     link.send("motor 2 stop")
     time.sleep(0.1)
-    link.send("motor 4 stop")
+    link.send("motor 4 stop")"""
 
 
-def charge(link):
+"""def charge(link):
     try:
         link.send(f"motor 2 forward {SPEAR_SPEED}")
         time.sleep(0.1)
         link.send(f"motor 4 forward {SPEAR_SPEED}")
         link.stop_event.wait(SPEAR_DRIVE_S)
     finally:
-        horizontal_stop(link)
+        horizontal_stop(link)"""
 
 
-def turn_a_little(link):
+"""def turn_a_little(link):
     try:
         link.send(f"motor 2 forward {SPEAR_SPEED}")
         time.sleep(0.1)
@@ -361,14 +362,15 @@ def turn_a_little(link):
         link.stop_event.wait(SPEAR_TURN_S)
     finally:
         horizontal_stop(link)
-    link.stop_event.wait(SPEAR_SETTLE_S)
+    link.stop_event.wait(SPEAR_SETTLE_S)"""
 
 
-def spear(link):
+def spear1(link):
+    
     """Look -> if Testudo seen, charge SPEAR_DRIVE_S and look again.
     If not seen, turn a little and look again. Ends when Testudo fills enough
     of the frame, a cap is hit, or Ctrl-C."""
-    os.makedirs(SPEAR_IMG_DIR, exist_ok=True)
+    """ os.makedirs(SPEAR_IMG_DIR, exist_ok=True)
     spear_cam.start()
 
     misses = 0
@@ -410,8 +412,165 @@ def spear(link):
         log.info("spear: charge %d/%d", charges, SPEAR_MAX_CHARGES)
         charge(link)
         link.stop_event.wait(SPEAR_SETTLE_S)   # let the picture settle before looking
+    
+    return False """
+    pass
 
-    return False
+# --- new/changed constants ---------------------------------------------
+SPEAR_MIN_FORWARD_MM = 2   # abort a charge if sensor2 sees an obstacle closer than this
+SPEAR_SENSOR_POLL_S = 0.1   # how often to check sensor2 during a charge
+
+
+def horizontal_stop(link):
+    """Stop both horizontal motors, tolerating a failed send on either one."""
+    for cmd in ("motor 2 stop", "motor 4 stop"):
+        try:
+            link.send(cmd)
+        except Exception:
+            log.exception("horizontal_stop: failed to send %r", cmd)
+        link.stop_event.wait(0.05)
+
+
+def charge(link):
+    """Drive forward for up to SPEAR_DRIVE_S, bailing early if the forward
+    sensor (sensor2) reports an obstacle, a bad read, or the run is stopped.
+    Returns True if the full drive duration completed, False if it was cut
+    short (obstacle, stop request, or error)."""
+    link.send("sensor 2")          # start forward-distance stream
+    link.stop_event.wait(0.1)
+
+    try:
+        link.send_expect(f"motor 2 forward {SPEAR_SPEED}", "OK command=motor", 1)
+        link.stop_event.wait(0.1)
+        link.send_expect(f"motor 4 forward {SPEAR_SPEED}", "OK command=motor", 1)
+
+        deadline = time.monotonic() + SPEAR_DRIVE_S
+        while time.monotonic() < deadline:
+            if link.stop_event.is_set():
+                log.info("charge: stop requested; aborting")
+                return False
+
+            distance = link.latest.get("sensor2")
+            if distance is not None and 0 < distance < SPEAR_MIN_FORWARD_MM:
+                log.warning("charge: forward obstacle at %d mm; aborting", distance)
+                return False
+
+            link.stop_event.wait(SPEAR_SENSOR_POLL_S)
+
+        return True
+
+    except Exception:
+        log.exception("charge: error while driving forward")
+        return False
+
+    finally:
+        horizontal_stop(link)
+        try:
+            link.send("sensor off")
+        except Exception:
+            log.exception("charge: failed to stop sensor stream")
+
+
+def turn_a_little(link):
+    try:
+        link.send_expect(f"motor 2 forward {SPEAR_SPEED}", "OK command=motor", 1)
+        link.stop_event.wait(1.0)
+        link.send_expect(f"motor 4 backward {SPEAR_SPEED}", "OK command=motor", 1)
+        link.stop_event.wait(1.0)
+        link.stop_event.wait(SPEAR_TURN_S)
+    except Exception:
+        log.exception("turn_a_little: error while turning")
+    finally:
+        horizontal_stop(link)
+    link.stop_event.wait(SPEAR_SETTLE_S)
+
+
+def spear(link):
+    """Look -> if Testudo seen, charge; otherwise turn a little and look again.
+    Ends when Testudo fills enough of the frame, a cap is hit, the camera
+    fails, or Ctrl-C. Always leaves the horizontal motors stopped."""
+    os.makedirs(SPEAR_IMG_DIR, exist_ok=True)
+
+    try:
+        spear_cam.start()
+    except Exception:
+        log.exception("spear: failed to start camera; aborting")
+        return False
+
+    # Sanity check: warn (but don't block) if autodepth isn't holding.
+    try:
+        status = link.send_expect("status", "DATA status", 2)
+        if status and "autodepth=holding" not in status:
+            log.warning("spear: autodepth is not in 'holding' state (status=%r)", status)
+    except Exception:
+        log.exception("spear: could not query status before spearing")
+
+    misses = 0
+    charges = 0
+    look = 0
+
+    try:
+        while not link.stop_event.is_set():
+            look += 1
+
+            if look > SPEAR_MAX_TRIES:
+                log.warning("spear: hit max tries (%d); stopping", SPEAR_MAX_TRIES)
+                return False
+
+            try:
+                frame = spear_cam.grab()
+            except Exception:
+                log.exception("spear: camera grab failed; stopping")
+                return False
+
+            try:
+                cube, annotated = find_testudo(frame)
+                stamp = time.strftime("%H%M%S")
+                cv2.imwrite(
+                    os.path.join(SPEAR_IMG_DIR, f"{stamp}_look{look:03d}.jpg"),
+                    annotated,
+                )
+            except Exception:
+                log.exception("spear: detection/save failed on look %d; skipping", look)
+                cube = None
+
+            if cube is None:
+                misses += 1
+                if misses > SPEAR_MAX_MISSES:
+                    log.warning("spear: gave up after %d consecutive misses", misses - 1)
+                    return False
+                log.info("spear: no Testudo (miss %d/%d); turning",
+                          misses, SPEAR_MAX_MISSES)
+                turn_a_little(link)
+                continue
+
+            misses = 0
+            x, y, w, h, _box = cube
+            frac = (w * h) / float(frame.shape[0] * frame.shape[1])
+            log.info("spear: Testudo seen (bbox=%s, frame_frac=%.2f)",
+                      (x, y, w, h), frac)
+
+            if SPEAR_DONE_FRAC is not None and frac >= SPEAR_DONE_FRAC:
+                log.info("spear: close enough; done")
+                return True
+
+            if charges >= SPEAR_MAX_CHARGES:
+                log.warning("spear: hit charge cap (%d); stopping", SPEAR_MAX_CHARGES)
+                return False
+
+            charges += 1
+            log.info("spear: charge %d/%d", charges, SPEAR_MAX_CHARGES)
+
+            if not charge(link):
+                log.warning("spear: charge %d aborted early (obstacle/stop)", charges)
+
+            link.stop_event.wait(SPEAR_SETTLE_S)  # let the picture settle before looking
+
+        return False
+
+    finally:
+        horizontal_stop(link)
+
 
 def run_mission(link):
     for step_number, step in enumerate(MISSION, start=1):
